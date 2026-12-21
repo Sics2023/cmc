@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/mona-sans/wdth.css';
+import '../styles/global.css';
+import '../styles/home.css';
+import '../styles/sections.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Popup from '../components/Popup.astro';
+import { artStyle, ART, type ArtKey } from '../lib/art';
+import { SITE } from '../lib/data';
+interface Props { title: string; desc?: string; art?: ArtKey; image?: string; type?: string; noindex?: boolean }
+const { title, desc = '', art = 'curious', image = `/art/${Astro.props.art ?? 'curious'}.webp`, type = 'website', noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    {desc && <meta name="description" content={desc} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <meta name="theme-color" content={ART[art].bg} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    {desc && <meta property="og:description" content={desc} />}
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (sessionStorage.getItem('cmc-slats')) document.documentElement.classList.add('arriving');
+    </script>
+  </head>
+  <body style={artStyle(art)}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Nav />
+    <main id="main"><slot /></main>
+    <Footer />
+    <Popup />
+    <a class="talk" href={SITE.whatsapp} target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-3.6-.9-3-1.3-5-4.4-5.1-4.6-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3 0 .2 0 .8-.2 1.5Z" /></svg>
+      <span>Talk With Us</span>
+    </a>
+    <div class="curtain" aria-hidden="true">{Array.from({ length: 10 }, () => <i />)}</div>
+    <script>import '../scripts/main.js';</script>
+  </body>
+</html>

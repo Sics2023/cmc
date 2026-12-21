@@ -1,0 +1,4 @@
+---
+const { i, cls, eager, sizes } = Astro.props as { i: { u: string; w: number; h: number; alt?: string }; cls?: string; eager?: boolean; sizes?: string };
+---
+<img class={cls} src={i.u} width={i.w} height={i.h} alt={i.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" sizes={sizes} />

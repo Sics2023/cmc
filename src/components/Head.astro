@@ -1,0 +1,8 @@
+---
+const { h, row, wide, sub } = Astro.props as { h: any; row?: boolean; wide?: boolean; sub?: boolean };
+const T = (sub ? 'h3' : 'h2') as any; const n = (h.title || '').replace(/<[^>]+>/g, '').length;
+---
+<div class:list={['head', { row, wide }]}>
+  <div>{h.eyebrow && <p class="eyebrow" set:html={h.eyebrow} />}{h.title && <T class={n > 70 ? 'mid' : ''} data-words set:html={h.title} />}</div>
+  {h.b?.length > 0 && <div class="head-p">{h.b.map((x: any) => <p set:html={x.h} />)}</div>}
+</div>

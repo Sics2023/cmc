@@ -1,0 +1,11 @@
+---
+/** Marble button. A <br> or "→" in the source splits the call to action from its supporting line. */
+const { h, href, small } = Astro.props as { h: string; href?: string; small?: boolean };
+const [a, ...rest] = h.split(/<br>/); const pop = href?.includes('elementor-action');
+const long = h.replace(/<[^>]+>/g, '').length > 95 && !rest.length;
+const ext = href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
+---
+{long ? (href ? <a class="note-link" href={href} {...ext}><span set:html={h} /><i class="btn-m"></i></a> : <p class="note" set:html={h} />)
+: pop ? <button class="btn" type="button" data-pop="register"><span class="btn-t" set:html={a.trim()} />{rest.length > 0 && <small set:html={rest.join(' ')} />}<i class="btn-m"></i></button>
+: href ? <a class:list={['btn', { small }]} href={href} {...ext}><span class="btn-t" set:html={a.trim()} />{rest.length > 0 && <small set:html={rest.join(' ')} />}<i class="btn-m"></i></a>
+: <span class="btn still"><span class="btn-t" set:html={h} /></span>}

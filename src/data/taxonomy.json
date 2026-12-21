@@ -1,0 +1,896 @@
+{
+ "cats": [
+  {
+   "slug": "blog",
+   "name": "Blog",
+   "path": "/category/blog/"
+  },
+  {
+   "slug": "brand-design-identity",
+   "name": "Brand Design Identity",
+   "path": "/category/brand-design-identity/"
+  },
+  {
+   "slug": "business",
+   "name": "Business",
+   "path": "/category/business/"
+  },
+  {
+   "slug": "case-study",
+   "name": "Case Study",
+   "path": "/category/blog/case-study/"
+  },
+  {
+   "slug": "clock-fly-strategy",
+   "name": "Clock Fly Strategy",
+   "path": "/category/clock-fly-strategy/"
+  },
+  {
+   "slug": "company",
+   "name": "Company",
+   "path": "/category/company/"
+  },
+  {
+   "slug": "digital-marketing",
+   "name": "Digital Marketing",
+   "path": "/category/blog/digital-marketing/"
+  },
+  {
+   "slug": "digital-strategy",
+   "name": "Digital Strategy",
+   "path": "/category/digital-strategy/"
+  },
+  {
+   "slug": "email-marketing",
+   "name": "Email Marketing",
+   "path": "/category/email-marketing/"
+  },
+  {
+   "slug": "events",
+   "name": "Events",
+   "path": "/category/events/"
+  },
+  {
+   "slug": "industry",
+   "name": "Industry",
+   "path": "/category/industry/"
+  },
+  {
+   "slug": "lead-generation-case-study",
+   "name": "Lead Generation Case Study",
+   "path": "/category/blog/lead-generation-case-study/"
+  },
+  {
+   "slug": "marketing",
+   "name": "Marketing",
+   "path": "/category/marketing/"
+  },
+  {
+   "slug": "meta-ads-case-study",
+   "name": "Meta Ads Case Study",
+   "path": "/category/blog/meta-ads-case-study/"
+  },
+  {
+   "slug": "other",
+   "name": "Other",
+   "path": "/category/other/"
+  },
+  {
+   "slug": "tips-tricks",
+   "name": "Tips &amp; tricks",
+   "path": "/category/tips-tricks/"
+  },
+  {
+   "slug": "uncategorized",
+   "name": "Uncategorized",
+   "path": "/category/uncategorized/"
+  },
+  {
+   "slug": "web-development",
+   "name": "Web Development",
+   "path": "/category/web-development/"
+  }
+ ],
+ "tags": [
+  {
+   "slug": "3d",
+   "name": "3D"
+  },
+  {
+   "slug": "aac-block-manufacturer",
+   "name": "AAC Block Manufacturer"
+  },
+  {
+   "slug": "advertising-innovation",
+   "name": "advertising innovation"
+  },
+  {
+   "slug": "aeo",
+   "name": "AEO"
+  },
+  {
+   "slug": "affordable-ai-ads",
+   "name": "affordable ai ads"
+  },
+  {
+   "slug": "agency",
+   "name": "Agency"
+  },
+  {
+   "slug": "ai-ad-models",
+   "name": "ai ad models"
+  },
+  {
+   "slug": "ai-advertising",
+   "name": "AI Advertising"
+  },
+  {
+   "slug": "ai-advertising-2025",
+   "name": "ai advertising 2025"
+  },
+  {
+   "slug": "ai-advertising-industries",
+   "name": "ai advertising industries"
+  },
+  {
+   "slug": "ai-assistant-advertising",
+   "name": "AI Assistant Advertising"
+  },
+  {
+   "slug": "ai-assistant-recommendations",
+   "name": "ai assistant recommendations"
+  },
+  {
+   "slug": "ai-assistant-search-behavior",
+   "name": "ai assistant search behavior"
+  },
+  {
+   "slug": "ai-assistants-as-search-engines",
+   "name": "ai assistants as search engines"
+  },
+  {
+   "slug": "ai-assistants-search",
+   "name": "ai assistants search"
+  },
+  {
+   "slug": "ai-attribution-model",
+   "name": "ai attribution model"
+  },
+  {
+   "slug": "ai-competition-in-advertising",
+   "name": "ai competition in advertising"
+  },
+  {
+   "slug": "ai-content-discovery",
+   "name": "ai content discovery"
+  },
+  {
+   "slug": "ai-discovery-marketing",
+   "name": "AI discovery marketing"
+  },
+  {
+   "slug": "ai-driven-seo",
+   "name": "ai driven seo"
+  },
+  {
+   "slug": "ai-in-digital-marketing",
+   "name": "ai in digital marketing"
+  },
+  {
+   "slug": "ai-industry-benefits",
+   "name": "ai industry benefits"
+  },
+  {
+   "slug": "ai-marketing-2025",
+   "name": "ai marketing 2025"
+  },
+  {
+   "slug": "ai-marketing-blog",
+   "name": "ai marketing blog"
+  },
+  {
+   "slug": "ai-marketing-strategy",
+   "name": "ai marketing strategy"
+  },
+  {
+   "slug": "ai-marketing-trends",
+   "name": "AI marketing trends"
+  },
+  {
+   "slug": "ai-powered-search",
+   "name": "ai powered search"
+  },
+  {
+   "slug": "ai-ranking-factors",
+   "name": "AI ranking factors"
+  },
+  {
+   "slug": "ai-recommendation-systems",
+   "name": "AI recommendation systems"
+  },
+  {
+   "slug": "ai-recommendations",
+   "name": "AI Recommendations"
+  },
+  {
+   "slug": "ai-reshaping-digital-ads",
+   "name": "ai reshaping digital ads"
+  },
+  {
+   "slug": "ai-search",
+   "name": "AI search"
+  },
+  {
+   "slug": "ai-search-behavior",
+   "name": "AI Search Behavior"
+  },
+  {
+   "slug": "ai-search-engines",
+   "name": "ai search engines"
+  },
+  {
+   "slug": "ai-search-impact",
+   "name": "ai search impact"
+  },
+  {
+   "slug": "ai-search-optimization",
+   "name": "ai search optimization"
+  },
+  {
+   "slug": "ai-search-platforms",
+   "name": "AI Search Platforms"
+  },
+  {
+   "slug": "ai-search-ranking-factors",
+   "name": "ai search ranking factors"
+  },
+  {
+   "slug": "ai-search-visibility",
+   "name": "AI search visibility"
+  },
+  {
+   "slug": "ai-seo",
+   "name": "ai seo"
+  },
+  {
+   "slug": "ai-seo-tips",
+   "name": "ai seo tips"
+  },
+  {
+   "slug": "ai-visibility",
+   "name": "AI visibility"
+  },
+  {
+   "slug": "ai-visibility-strategies",
+   "name": "AI visibility strategies"
+  },
+  {
+   "slug": "ai-vs-google",
+   "name": "AI vs Google"
+  },
+  {
+   "slug": "ai-vs-ppc",
+   "name": "AI vs PPC"
+  },
+  {
+   "slug": "ai-will-change-attribution",
+   "name": "ai will change attribution"
+  },
+  {
+   "slug": "ai-driven-advertising",
+   "name": "ai-driven advertising"
+  },
+  {
+   "slug": "ai-driven-discovery",
+   "name": "ai-driven discovery"
+  },
+  {
+   "slug": "ai-driven-marketing",
+   "name": "ai-driven marketing"
+  },
+  {
+   "slug": "ai-driven-measurement",
+   "name": "ai-driven measurement"
+  },
+  {
+   "slug": "ai-driven-search",
+   "name": "ai-driven search"
+  },
+  {
+   "slug": "ai-driven-search-intent",
+   "name": "ai-driven search intent"
+  },
+  {
+   "slug": "ai-friendly-website-features",
+   "name": "ai-friendly website features"
+  },
+  {
+   "slug": "ai-generated-recommendations",
+   "name": "AI-generated recommendations"
+  },
+  {
+   "slug": "ai-powered-ads",
+   "name": "ai-powered ads"
+  },
+  {
+   "slug": "ai-powered-advertising",
+   "name": "ai-powered advertising"
+  },
+  {
+   "slug": "ai-powered-discovery",
+   "name": "AI-powered discovery"
+  },
+  {
+   "slug": "ai-powered-recommendations",
+   "name": "ai-powered recommendations"
+  },
+  {
+   "slug": "ai-powered-shopping",
+   "name": "ai-powered shopping"
+  },
+  {
+   "slug": "answer-engine-optimization",
+   "name": "answer engine optimization"
+  },
+  {
+   "slug": "art",
+   "name": "art"
+  },
+  {
+   "slug": "automotive-advertising",
+   "name": "Automotive Advertising"
+  },
+  {
+   "slug": "automotive-marketing",
+   "name": "Automotive Marketing"
+  },
+  {
+   "slug": "b2b-lead-generation",
+   "name": "B2B Lead Generation"
+  },
+  {
+   "slug": "blog",
+   "name": "blog"
+  },
+  {
+   "slug": "book",
+   "name": "book"
+  },
+  {
+   "slug": "brand-authority",
+   "name": "Brand Authority"
+  },
+  {
+   "slug": "brand-credibility",
+   "name": "brand credibility"
+  },
+  {
+   "slug": "brand-visibility",
+   "name": "brand visibility"
+  },
+  {
+   "slug": "brand-visibility-in-ai-era",
+   "name": "brand visibility in AI era"
+  },
+  {
+   "slug": "business",
+   "name": "business"
+  },
+  {
+   "slug": "case-study",
+   "name": "Case Study"
+  },
+  {
+   "slug": "catalogue-sales",
+   "name": "Catalogue Sales"
+  },
+  {
+   "slug": "chatgpt-ad",
+   "name": "chatgpt ad"
+  },
+  {
+   "slug": "chatgpt-ad-opportunities",
+   "name": "chatgpt ad opportunities"
+  },
+  {
+   "slug": "chatgpt-ads",
+   "name": "chatgpt ads"
+  },
+  {
+   "slug": "chatgpt-ads-2025",
+   "name": "chatgpt ads 2025"
+  },
+  {
+   "slug": "chatgpt-ads-explained",
+   "name": "chatgpt ads explained"
+  },
+  {
+   "slug": "chatgpt-ads-for-small-businesses",
+   "name": "chatgpt ads for small businesses"
+  },
+  {
+   "slug": "chatgpt-ads-industries-list",
+   "name": "chatgpt ads industries list"
+  },
+  {
+   "slug": "chatgpt-ads-vs-google-ads-roi",
+   "name": "chatgpt ads vs google ads roi"
+  },
+  {
+   "slug": "chatgpt-ads-vs-google-ads-user-intent",
+   "name": "chatgpt ads vs google ads user intent"
+  },
+  {
+   "slug": "chatgpt-advertising",
+   "name": "chatgpt advertising"
+  },
+  {
+   "slug": "chatgpt-advertising-model",
+   "name": "chatgpt advertising model"
+  },
+  {
+   "slug": "chatgpt-conversation-ads",
+   "name": "chatgpt conversation ads"
+  },
+  {
+   "slug": "chatgpt-for-brands",
+   "name": "chatgpt for brands"
+  },
+  {
+   "slug": "chatgpt-for-businesses",
+   "name": "chatgpt for businesses"
+  },
+  {
+   "slug": "chatgpt-marketing",
+   "name": "chatgpt marketing"
+  },
+  {
+   "slug": "chatgpt-marketing-2025",
+   "name": "chatgpt marketing 2025"
+  },
+  {
+   "slug": "chatgpt-monetization",
+   "name": "chatgpt monetization"
+  },
+  {
+   "slug": "chatgpt-optimization",
+   "name": "chatgpt optimization"
+  },
+  {
+   "slug": "chatgpt-optimization-2025",
+   "name": "chatgpt optimization 2025"
+  },
+  {
+   "slug": "chatgpt-recommendations",
+   "name": "ChatGPT recommendations"
+  },
+  {
+   "slug": "chatgpt-replacing-google",
+   "name": "ChatGPT Replacing Google"
+  },
+  {
+   "slug": "chatgpt-search",
+   "name": "ChatGPT search"
+  },
+  {
+   "slug": "chatgpt-search-engine",
+   "name": "chatgpt search engine"
+  },
+  {
+   "slug": "chatgpt-seo-checklist",
+   "name": "chatgpt seo checklist"
+  },
+  {
+   "slug": "chatgpt-seo-strategy",
+   "name": "chatgpt seo strategy"
+  },
+  {
+   "slug": "chatgpt-trust-first-ads",
+   "name": "chatgpt trust first ads"
+  },
+  {
+   "slug": "chatgpt-vs-google-competition",
+   "name": "ChatGPT vs Google Competition"
+  },
+  {
+   "slug": "industries-that-benefit-from-chatgpt-ads",
+   "name": "industries that benefit from chatgpt ads"
+  },
+  {
+   "slug": "lead-generation",
+   "name": "Lead Generation"
+  },
+  {
+   "slug": "lead-generation-case-study",
+   "name": "Lead Generation Case Study"
+  },
+  {
+   "slug": "local-business-ai-marketing",
+   "name": "local business ai marketing"
+  },
+  {
+   "slug": "local-seo",
+   "name": "Local SEO"
+  },
+  {
+   "slug": "lounge",
+   "name": "lounge"
+  },
+  {
+   "slug": "magazine",
+   "name": "magazine"
+  },
+  {
+   "slug": "marketers-prepare-for-ai",
+   "name": "marketers prepare for ai"
+  },
+  {
+   "slug": "marketing",
+   "name": "Marketing"
+  },
+  {
+   "slug": "marketing-attribution-2025",
+   "name": "marketing attribution 2025"
+  },
+  {
+   "slug": "marketing-budget-planning",
+   "name": "marketing budget planning"
+  },
+  {
+   "slug": "marketing-strategy",
+   "name": "marketing strategy"
+  },
+  {
+   "slug": "marketing-strategy-2025",
+   "name": "marketing strategy 2025"
+  },
+  {
+   "slug": "marketing-without-clicks",
+   "name": "marketing without clicks"
+  },
+  {
+   "slug": "meal",
+   "name": "meal"
+  },
+  {
+   "slug": "meta-ads",
+   "name": "Meta Ads"
+  },
+  {
+   "slug": "meta-ads-agency",
+   "name": "Meta Ads Agency"
+  },
+  {
+   "slug": "meta-ads-case-study",
+   "name": "Meta Ads Case Study"
+  },
+  {
+   "slug": "meta-advertising",
+   "name": "Meta Advertising"
+  },
+  {
+   "slug": "modern",
+   "name": "modern"
+  },
+  {
+   "slug": "multi-touch-attribution-ai",
+   "name": "multi touch attribution ai"
+  },
+  {
+   "slug": "nature",
+   "name": "nature"
+  },
+  {
+   "slug": "new",
+   "name": "new"
+  },
+  {
+   "slug": "new-attribution-metrics",
+   "name": "new attribution metrics"
+  },
+  {
+   "slug": "news",
+   "name": "news"
+  },
+  {
+   "slug": "no-click-marketing",
+   "name": "no click marketing"
+  },
+  {
+   "slug": "online-visibility",
+   "name": "Online Visibility"
+  },
+  {
+   "slug": "openai-advertising",
+   "name": "openai advertising"
+  },
+  {
+   "slug": "openai-advertising-strategy",
+   "name": "openai advertising strategy"
+  },
+  {
+   "slug": "openai-monetization",
+   "name": "openai monetization"
+  },
+  {
+   "slug": "optimize-for-ai-answers",
+   "name": "optimize for ai answers"
+  },
+  {
+   "slug": "optimize-for-ai-search",
+   "name": "optimize for ai search"
+  },
+  {
+   "slug": "organic-reach-decline",
+   "name": "organic reach decline"
+  },
+  {
+   "slug": "organic-search",
+   "name": "Organic Search"
+  },
+  {
+   "slug": "paid-media-optimization",
+   "name": "paid media optimization"
+  },
+  {
+   "slug": "paid-search-evolution",
+   "name": "paid search evolution"
+  },
+  {
+   "slug": "paid-search-future",
+   "name": "paid search future"
+  },
+  {
+   "slug": "paid-search-trends",
+   "name": "paid search trends"
+  },
+  {
+   "slug": "paid-social",
+   "name": "Paid Social"
+  },
+  {
+   "slug": "paid-social-media",
+   "name": "paid social media"
+  },
+  {
+   "slug": "performance-marketing",
+   "name": "Performance Marketing"
+  },
+  {
+   "slug": "ppc",
+   "name": "PPC"
+  },
+  {
+   "slug": "predictive-attribution",
+   "name": "predictive attribution"
+  },
+  {
+   "slug": "prepare-website-for-chatgpt-recommendations",
+   "name": "prepare website for chatgpt recommendations"
+  },
+  {
+   "slug": "product",
+   "name": "Product"
+  },
+  {
+   "slug": "responsible-ai-marketing",
+   "name": "responsible ai marketing"
+  },
+  {
+   "slug": "roas",
+   "name": "ROAS"
+  },
+  {
+   "slug": "sale",
+   "name": "sale"
+  },
+  {
+   "slug": "sam-altman-chatgpt-advertising-model",
+   "name": "sam altman chatgpt advertising model"
+  },
+  {
+   "slug": "search-advertising-trends",
+   "name": "search advertising trends"
+  },
+  {
+   "slug": "search-behavior-change",
+   "name": "search behavior change"
+  },
+  {
+   "slug": "search-engine-marketing",
+   "name": "Search Engine Marketing"
+  },
+  {
+   "slug": "search-engine-optimization",
+   "name": "Search Engine Optimization"
+  },
+  {
+   "slug": "search-engine-trends",
+   "name": "Search Engine Trends"
+  },
+  {
+   "slug": "search-intent-2025",
+   "name": "search intent 2025"
+  },
+  {
+   "slug": "search-marketing",
+   "name": "Search Marketing"
+  },
+  {
+   "slug": "search-visibility",
+   "name": "Search Visibility"
+  },
+  {
+   "slug": "sectors-for-ai-advertising",
+   "name": "sectors for ai advertising"
+  },
+  {
+   "slug": "semantic-search-optimization",
+   "name": "semantic search optimization"
+  },
+  {
+   "slug": "seo-for-ai-search",
+   "name": "seo for ai search"
+  },
+  {
+   "slug": "seo-strategy",
+   "name": "SEO Strategy"
+  },
+  {
+   "slug": "seo-trends",
+   "name": "SEO Trends"
+  },
+  {
+   "slug": "seo-without-clicks",
+   "name": "SEO Without Clicks"
+  },
+  {
+   "slug": "small-business-digital-marketing",
+   "name": "small business digital marketing"
+  },
+  {
+   "slug": "small-business-marketing-2025",
+   "name": "small business marketing 2025"
+  },
+  {
+   "slug": "smb-growth-strategies",
+   "name": "smb growth strategies"
+  },
+  {
+   "slug": "social-media-advertising",
+   "name": "social media advertising"
+  },
+  {
+   "slug": "social-media-marketing-2025",
+   "name": "social media marketing 2025"
+  },
+  {
+   "slug": "social-media-marketing-rules-2025",
+   "name": "social media marketing rules 2025"
+  },
+  {
+   "slug": "sport",
+   "name": "sport"
+  },
+  {
+   "slug": "spring",
+   "name": "spring"
+  },
+  {
+   "slug": "startup",
+   "name": "Startup"
+  },
+  {
+   "slug": "structured-data-for-ai",
+   "name": "structured data for ai"
+  },
+  {
+   "slug": "style",
+   "name": "style"
+  },
+  {
+   "slug": "technology",
+   "name": "technology"
+  },
+  {
+   "slug": "test",
+   "name": "test"
+  },
+  {
+   "slug": "the7",
+   "name": "the7"
+  },
+  {
+   "slug": "topical-authority",
+   "name": "Topical Authority"
+  },
+  {
+   "slug": "transparent-ad-models",
+   "name": "transparent ad models"
+  },
+  {
+   "slug": "trend",
+   "name": "trend"
+  },
+  {
+   "slug": "trends",
+   "name": "trends"
+  },
+  {
+   "slug": "trendy",
+   "name": "Trendy"
+  },
+  {
+   "slug": "trust-based-advertising-model",
+   "name": "trust based advertising model"
+  },
+  {
+   "slug": "trust-based-ranking",
+   "name": "trust based ranking"
+  },
+  {
+   "slug": "trust-signals",
+   "name": "trust signals"
+  },
+  {
+   "slug": "trust-first-marketing",
+   "name": "trust-first marketing"
+  },
+  {
+   "slug": "uae-marketing",
+   "name": "UAE Marketing"
+  },
+  {
+   "slug": "unbiased-ai-ads",
+   "name": "unbiased ai ads"
+  },
+  {
+   "slug": "user-intent-2025",
+   "name": "user intent 2025"
+  },
+  {
+   "slug": "user-intent-ai",
+   "name": "user intent ai"
+  },
+  {
+   "slug": "user-trust-in-ai",
+   "name": "user trust in ai"
+  },
+  {
+   "slug": "website-optimization-for-ai",
+   "name": "website optimization for ai"
+  },
+  {
+   "slug": "website-seo-2025",
+   "name": "website seo 2025"
+  },
+  {
+   "slug": "what-chatgpt-ads-mean-for-search-advertising",
+   "name": "what chatgpt ads mean for search advertising"
+  },
+  {
+   "slug": "will-chatgpt-ads-replace-google-search",
+   "name": "will chatgpt ads replace google search"
+  },
+  {
+   "slug": "wordpress",
+   "name": "wordpress"
+  },
+  {
+   "slug": "world",
+   "name": "world"
+  },
+  {
+   "slug": "yoga",
+   "name": "yoga"
+  },
+  {
+   "slug": "zero-click-ai-answers",
+   "name": "zero click ai answers"
+  },
+  {
+   "slug": "zero-click-search-behavior",
+   "name": "zero click search behavior"
+  }
+ ]
+}

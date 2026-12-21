@@ -1,0 +1,21 @@
+---
+interface Props { fields: { ty: string; label?: string; ph?: string; req?: boolean; opts?: string[] }[]; submit: string; id?: string }
+const { fields, submit, id } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 7);
+const ac: Record<string, string> = { email: 'email', tel: 'tel' };
+---
+<form class="form" id={id} data-form data-endpoint={import.meta.env.PUBLIC_FORM_ENDPOINT || ''}>
+  {fields.map((f, i) => {
+    const n = f.label || f.ph || `Field ${i + 1}`; const fid = `f${uid}${i}`;
+    return (
+      <div class:list={['field', { wide: f.ty === 'textarea', code: /^(code|country( code)?|\+91)$/i.test(n) }]}>
+        <label for={fid} set:html={n} />
+        {f.ty === 'textarea' ? <textarea id={fid} name={n} rows="4" required={f.req} placeholder=" " />
+          : f.ty === 'select' ? <select id={fid} name={n} required={f.req}>{f.opts?.map((o, k) => <option value={k ? o : ''}>{o}</option>)}</select>
+          : <input id={fid} name={n} type={f.ty === 'number' ? 'tel' : f.ty} required={f.req} autocomplete={/name/i.test(n) ? 'name' : ac[f.ty]} placeholder=" " value={f.ph && /^\d+$|^\+91$/.test(f.ph) ? f.ph : undefined} />}
+      </div>
+    );
+  })}
+  <button class="btn" type="submit"><span class="btn-t" set:html={submit} /><i class="btn-m"></i></button>
+  <p class="form-msg" role="status"></p>
+</form>

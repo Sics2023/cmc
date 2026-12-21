@@ -1,0 +1,13 @@
+---
+import Pic from './Pic.astro';
+import { CATS, POSTS, TAGS, months, monthName } from '../lib/data';
+const tags = TAGS.filter((t) => POSTS.some((p) => p.tags.includes(t.slug)));
+---
+<section class="sec side">
+  <div class="wrap side-grid">
+    <div><h2>Recent Posts</h2><ul class="recent">{POSTS.slice(0, 4).map((p) => <li><a href={`/${p.slug}/`}>{p.img && <Pic i={p.img} />}<span><time>{p.date}</time><b set:html={p.title} /></span></a></li>)}</ul></div>
+    <div><h2>Categories</h2><ul class="lines">{CATS.map((c) => <li><a href={c.path} set:html={c.name} /></li>)}</ul></div>
+    <div><h2>Archives</h2><ul class="lines">{months.map((m) => <li><a href={`/${m.replace('-', '/')}/`}>{monthName(m)}</a></li>)}</ul></div>
+    <div class="tags"><h2>Tags</h2><ul>{tags.map((t) => <li><a href={`/tag/${t.slug}/`} set:html={t.name} /></li>)}</ul></div>
+  </div>
+</section>

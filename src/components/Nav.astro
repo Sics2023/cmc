@@ -1,0 +1,52 @@
+---
+import { SITE } from '../lib/data';
+import { artStyle } from '../lib/art';
+const path = Astro.url.pathname;
+const active = (h: string, sub?: boolean) => h === path || (sub && /-agency(-in-[a-z-]+)?\/$/.test(path) && !path.startsWith('/about')) || (h === '/blog/' && /^\/(category|tag|20\d\d)/.test(path));
+const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+---
+<header class="nav" data-nav>
+  <div class="nav-cap">
+    <div class="nav-row">
+      <a class="nav-logo" href="/" aria-label={SITE.name}><img src="/art/logo.webp" width="368" height="94" alt={SITE.name} /></a>
+      <nav class="nav-links" aria-label="Main">
+        <ul>
+          {SITE.nav.map((n) => (
+            <li class:list={{ sub: 'sub' in n }}>
+              <a href={n.h} {...ext(n.h)} aria-current={active(n.h, 'sub' in n) ? 'page' : undefined}>{n.t}</a>
+              {'sub' in n && <button class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Services"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></button>}
+            </li>
+          ))}
+        </ul>
+        <img class="nav-marble" src="/art/ball.webp" width="14" height="14" alt="" />
+      </nav>
+      <button class="nav-ball" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><img src="/art/ball.webp" width="44" height="44" alt="" /><i></i><i></i></button>
+    </div>
+    <div class="nav-mega" id="mega">
+      <div>
+        <ul>
+          {SITE.services.map((s) => (
+            <li style={artStyle(s.a)}>
+              <a href={s.h}>
+                <span class="mega-img"><img src={`/art/${s.a}-s.webp`} width="800" height="450" alt="" loading="lazy" /></span>
+                <span class="mega-t">{s.t}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" inert>
+  <nav aria-label="Mobile">
+    <ul>
+      {SITE.nav.map((n) => (
+        <li>
+          <a href={n.h} {...ext(n.h)} aria-current={active(n.h) ? 'page' : undefined}><span>{n.t}</span></a>
+          {'sub' in n && <ul>{SITE.services.map((s) => <li><a href={s.h}>{s.t}</a></li>)}</ul>}
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>
