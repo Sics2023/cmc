@@ -401,3 +401,9 @@ details[open] .faq-ic { background: var(--grad); color: #fff; }
   .comp-mock .ci2, .comp-cut .ci1, .comp-cut .ci3 { left: 0; }
   .comp-cut .g1 { right: 0; }
 }
+
+
+/* case studies without the turning arc (reduced motion, or no JavaScript): every card side by side, scrollable */
+.arc.flat, html:not(.js) .arc { display: flex; gap: 22px; height: auto; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad, 20px); padding: 6px var(--pad, 20px) 18px; perspective: none; cursor: auto; user-select: auto; }
+.arc.flat .case, html:not(.js) .arc .case { position: relative; left: auto; top: auto; flex: none; margin: 0; height: clamp(330px, 30vw, 440px); transform: none !important; visibility: visible !important; scroll-snap-align: start; }
+@media (max-width: 760px) { .arc.flat .case, html:not(.js) .arc .case { height: 400px; } }

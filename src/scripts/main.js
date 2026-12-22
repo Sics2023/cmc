@@ -221,7 +221,14 @@ if (wins) {
 
 /* case studies: cards on an arc, dragged like a drum */
 const arcBox = $('[data-arc]');
-if (arcBox) {
+/* with reduced motion the cards lie flat in a row you can scroll, so none is ever parked behind the curve */
+if (arcBox && reduced) {
+  const arc = $('.arc', arcBox); arc.classList.add('flat');
+  const by = (d) => { const c = $('.case', arc); arc.scrollBy({ left: d * (c.offsetWidth + 22), behavior: 'auto' }); };
+  $('[data-prev]', arcBox).addEventListener('click', () => by(-1)); $('[data-next]', arcBox).addEventListener('click', () => by(1));
+  arc.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); by(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); by(-1); } });
+}
+if (arcBox && !reduced) {
   const arc = $('.arc', arcBox), cards = $$('.case', arc), n = cards.length; const s = { x: 0, to: 0 }; let drag = null, on = false;
   const draw = () => {
     const w = cards[0].offsetWidth + 22;
