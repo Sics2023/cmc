@@ -1,0 +1,4 @@
+---
+const { w = 60, c = '' } = Astro.props as { w?: number; c?: string };
+---
+<span class={`mk-line ${c}`} style={`width:${w}%`}></span>

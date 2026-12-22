@@ -1,0 +1,151 @@
+---
+/**
+ * Code-drawn product shots: UI cards that show what each service looks like in practice.
+ * Decorative (aria-hidden). Every figure shown comes from the site's own copy.
+ */
+import type { ArtKey } from '../lib/art';
+import L from './MkLine.astro';
+const { kind = 'performance', cls = '' } = Astro.props as { kind?: ArtKey; cls?: string };
+const k = kind;
+const bars = (n: number, seed = 3) => Array.from({ length: n }, (_, i) => 30 + ((i * 37 + seed * 17) % 60));
+const area = 'M0 70 C 20 66, 30 52, 48 54 S 78 40, 96 42 S 130 22, 150 24 S 182 8, 200 6';
+---
+<div class={`mk mk-${k} ${cls}`} aria-hidden="true" data-mk>
+  <span class="mk-glow"></span>
+
+  {(k === 'performance' || k === 'track') && k === 'performance' && (
+    <Fragment>
+      <div class="mk-card mk-main">
+        <div class="mk-head"><span class="mk-dots"><i /><i /><i /></span><L w={34} /></div>
+        <div class="mk-kpis">
+          <div><span class="mk-label">ROAS</span><b class="mk-num">14x</b></div>
+          <div><span class="mk-label">CPL</span><b class="mk-num">−15.4%</b></div>
+          <div><span class="mk-label">CPC</span><b class="mk-num">−33%</b></div>
+        </div>
+        <svg class="mk-chart" viewBox="0 0 200 80" preserveAspectRatio="none"><defs><linearGradient id="mkA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ec4899" stop-opacity=".35" /><stop offset="1" stop-color="#ec4899" stop-opacity="0" /></linearGradient></defs><path class="mk-area" d={area + ' L200 80 L0 80Z'} fill="url(#mkA)" /><path class="mk-path" d={area} /></svg>
+      </div>
+      <div class="mk-card mk-f1"><span class="mk-label">Google Ads · Meta Ads</span><div class="mk-bars">{bars(8).map((h) => <i style={`--h:${h}%`} />)}</div></div>
+      <div class="mk-card mk-f2 mk-chip"><span class="mk-ic">↗</span><span><span class="mk-label">Leads</span><L w={70} /></span></div>
+    </Fragment>
+  )}
+
+  {(k === 'google' || k === 'search') && (
+    <Fragment>
+      <div class="mk-card mk-main">
+        <div class="mk-search"><span class="mk-glass" /><L w={52} /></div>
+        <div class="mk-result hit"><span class="mk-label">{k === 'google' ? 'Sponsored · cmcpros.in' : '#1 · cmcpros.in'}</span><L w={78} c="pk" /><L w={92} /><L w={64} /></div>
+        <div class="mk-result"><L w={30} /><L w={70} c="dim" /><L w={88} /></div>
+        <div class="mk-result"><L w={26} /><L w={62} c="dim" /><L w={80} /></div>
+      </div>
+      {k === 'google'
+        ? <div class="mk-card mk-f1 mk-gauge"><svg viewBox="0 0 100 60"><path class="mk-track" d="M10 55 A40 40 0 0 1 90 55" /><path class="mk-sweep" d="M10 55 A40 40 0 0 1 90 55" /></svg><b class="mk-num">7+</b><span class="mk-label">Quality Score</span></div>
+        : <div class="mk-card mk-f1"><span class="mk-label">Page 1</span><b class="mk-num">95%</b><L w={80} /></div>}
+      <div class="mk-card mk-f2 mk-chip"><span class="mk-ic">⌕</span><span><span class="mk-label">{k === 'google' ? 'CTR' : 'Organic'}</span><b class="mk-sm">{k === 'google' ? '3.17%' : '27.6%'}</b></span></div>
+    </Fragment>
+  )}
+
+  {k === 'paid' && (
+    <Fragment>
+      <div class="mk-card mk-main mk-ad">
+        <div class="mk-head"><span class="mk-av" /><L w={36} /><span class="mk-label">Sponsored</span></div>
+        <div class="mk-shot"><img src="/art/ball.webp" width="120" height="120" alt="" /></div>
+        <div class="mk-cta"><L w={46} /><span class="mk-btn" /></div>
+      </div>
+      <div class="mk-card mk-f1"><span class="mk-label">ROAS</span><b class="mk-num">6.41x</b><svg class="mk-spark" viewBox="0 0 100 30"><path class="mk-path" d="M0 26 L18 22 L34 24 L52 14 L70 16 L86 6 L100 4" /></svg></div>
+      <div class="mk-card mk-f2 mk-chip"><span class="mk-faces"><i /><i /><i /></span><span class="mk-label">Retargeting</span></div>
+    </Fragment>
+  )}
+
+  {k === 'seo' && (
+    <Fragment>
+      <div class="mk-card mk-main">
+        <div class="mk-head"><span class="mk-dots"><i /><i /><i /></span><L w={30} /></div>
+        <ul class="mk-ranks">{[['#1', 92], ['#2', 74], ['#3', 66], ['#4', 58]].map(([r, w]) => <li><b>{r}</b><L w={w as number} c={r === '#1' ? 'pk' : ''} /></li>)}</ul>
+        <svg class="mk-chart sm" viewBox="0 0 200 60" preserveAspectRatio="none"><path class="mk-path" d="M0 54 C 40 50, 60 44, 90 36 S 150 18, 200 6" /></svg>
+      </div>
+      <div class="mk-card mk-f1"><span class="mk-label">Monthly traffic</span><b class="mk-num">33.4K</b></div>
+      <div class="mk-card mk-f2 mk-chip"><span class="mk-ic">★</span><span><span class="mk-label">Page 1</span><b class="mk-sm">95%</b></span></div>
+    </Fragment>
+  )}
+
+  {k === 'web' && (
+    <Fragment>
+      <div class="mk-card mk-main mk-browser">
+        <div class="mk-bar"><span class="mk-dots"><i /><i /><i /></span><span class="mk-url"><L w={60} /></span></div>
+        <div class="mk-page"><div class="mk-hero"><L w={60} c="wh" /><L w={40} c="wh" /><span class="mk-btn" /></div><div class="mk-cols"><i /><i /><i /></div></div>
+      </div>
+      <div class="mk-card mk-f1 mk-vitals"><span class="mk-label">Core Web Vitals</span><ul><li><b>LCP</b><span>≤ 2.5s</span></li><li><b>INP</b><span>≤ 200ms</span></li><li><b>CLS</b><span>≤ 0.1</span></li></ul></div>
+      <div class="mk-card mk-f2 mk-phone"><span class="mk-notch" /><L w={70} c="pk" /><L w={90} /><L w={60} /><span class="mk-btn" /></div>
+    </Fragment>
+  )}
+
+  {k === 'social' && (
+    <Fragment>
+      <div class="mk-card mk-main mk-post">
+        <div class="mk-head"><span class="mk-av" /><L w={40} /></div>
+        <div class="mk-shot soc"><span class="mk-heart">♥</span></div>
+        <div class="mk-actions"><span>♥</span><span>💬</span><span>↗</span><L w={30} /></div>
+      </div>
+      <div class="mk-card mk-f1 mk-bubble"><L w={90} /><L w={60} /></div>
+      <div class="mk-card mk-f2 mk-chip mk-likes"><span class="mk-ic">♥</span><span class="mk-faces"><i /><i /><i /></span></div>
+    </Fragment>
+  )}
+
+  {k === 'branding' && (
+    <Fragment>
+      <div class="mk-card mk-main mk-board">
+        <div class="mk-logo"><img src="/art/ball.webp" width="120" height="120" alt="" /><L w={55} /></div>
+        <div class="mk-swatches"><i style="--c:#db2777" /><i style="--c:#f472b6" /><i style="--c:#8b5cf6" /><i style="--c:#1a1025" /><i style="--c:#ffc24a" /></div>
+        <div class="mk-type"><b>Aa</b><span><L w={80} /><L w={60} /><L w={70} /></span></div>
+      </div>
+      <div class="mk-card mk-f1 mk-type sm"><b>Aa</b><span><L w={70} /><L w={50} /></span></div>
+      <div class="mk-card mk-f2 mk-chip"><span class="mk-swatches sm"><i style="--c:#db2777" /><i style="--c:#8b5cf6" /><i style="--c:#ffc24a" /></span></div>
+    </Fragment>
+  )}
+
+  {k === 'funnel' && (
+    <Fragment>
+      <div class="mk-card mk-main">
+        <div class="mk-head"><span class="mk-dots"><i /><i /><i /></span><L w={32} /></div>
+        <ul class="mk-funnel">{['Awareness', 'Consideration', 'Conversion', 'Retention'].map((t, i) => <li style={`--w:${100 - i * 18}%`}><span>{t}</span></li>)}</ul>
+      </div>
+      <div class="mk-card mk-f1"><span class="mk-label">Leads</span><div class="mk-bars">{bars(7, 5).map((h) => <i style={`--h:${h}%`} />)}</div></div>
+      <div class="mk-card mk-f2 mk-chip"><img class="mk-marble" src="/art/ball.webp" width="60" height="60" alt="" /><span class="mk-label">Full funnel</span></div>
+    </Fragment>
+  )}
+
+  {(k === 'curious' || k === 'track') && (
+    <Fragment>
+      <div class="mk-card mk-main">
+        <div class="mk-head"><span class="mk-dots"><i /><i /><i /></span><L w={30} /></div>
+        {k === 'track'
+          ? <ol class="mk-steps">{['Discovery & Planning', 'UI/UX Design', 'Development', 'QA & Testing', 'Launch'].map((t) => <li><i /><span>{t}</span></li>)}</ol>
+          : <div class="mk-kanban">{[3, 2, 3].map((n) => <div>{Array.from({ length: n }, (_, j) => <span>{<L w={80 - j * 14} />}<L w={50} /></span>)}</div>)}</div>}
+      </div>
+      <div class="mk-card mk-f1"><span class="mk-label">Rated</span><b class="mk-num">4.9/5</b><span class="mk-stars">★★★★★</span></div>
+      <div class="mk-card mk-f2 mk-chip"><span class="mk-ic">✓</span><span><b class="mk-sm">100+</b><span class="mk-label">Business</span></span></div>
+    </Fragment>
+  )}
+
+  {k === 'contact' && (
+    <Fragment>
+      <div class="mk-card mk-main mk-chat">
+        <div class="mk-head"><span class="mk-av" /><L w={34} /></div>
+        <div class="mk-msg in"><L w={80} /><L w={50} /></div>
+        <div class="mk-msg out"><L w={70} c="wh" /></div>
+        <div class="mk-msg in"><L w={60} /></div>
+        <div class="mk-typing"><i /><i /><i /></div>
+      </div>
+      <div class="mk-card mk-f1 mk-cal"><span class="mk-label">Mon – Fri · 9–6</span><div>{Array.from({ length: 15 }, (_, i) => <i class={i === 8 ? 'on' : ''} />)}</div></div>
+      <div class="mk-card mk-f2 mk-chip"><span class="mk-ic">☏</span><span class="mk-label">Talk With Us</span></div>
+    </Fragment>
+  )}
+
+  {k === 'blog' && (
+    <Fragment>
+      <div class="mk-card mk-main mk-articles">{[0, 1, 2].map((i) => <div class="mk-art"><span class={`mk-thumb t${i}`} /><span><L w={90} /><L w={70} /><L w={40} c="dim" /></span></div>)}</div>
+      <div class="mk-card mk-f1 mk-chip"><span class="mk-ic">✎</span><L w={60} /></div>
+      <div class="mk-card mk-f2 mk-chip"><span class="mk-ic">↗</span><L w={55} /></div>
+    </Fragment>
+  )}
+</div>

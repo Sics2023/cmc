@@ -39,14 +39,14 @@ export function trivision(root, reduced) {
   const slides = JSON.parse(root.dataset.slides);
   const canvas = root.querySelector('canvas');
   const tabs = [...root.querySelectorAll('[data-go]')];
-  const pause = root.querySelector('.hero-pause');
+  const pause = root.querySelector('.hero-pause'), counter = root.querySelector('.hero-count b');
   const fallback = root.querySelector('.hero-fallback');
   const count = slides.length;
   const DUR = 6;
   let turn = 0, visible = true, held = false, progress = { v: 0 }, clock;
 
   const paint = (i) => {
-    root.style.setProperty('--h-fg', slides[i].fg);
+    root.style.setProperty('--h-fg', slides[i].fg); if (counter) counter.textContent = String(i + 1).padStart(2, '0');
     tabs.forEach((t, k) => { t.setAttribute('aria-pressed', String(k === i)); t.style.setProperty('--p', k === i ? progress.v : 0); });
   };
 
@@ -151,6 +151,8 @@ export function trivision(root, reduced) {
     if (!visible) clock.pause();
   };
   tabs.forEach((t, i) => t.addEventListener('click', () => go(i, (i + .5) / count)));
+  root.querySelector('.hero-next')?.addEventListener('click', () => go((now() + 1) % count, 0));
+  root.querySelector('.hero-prev')?.addEventListener('click', () => go((now() + count - 1) % count, 1));
   pause.addEventListener('click', () => { held = !held; pause.setAttribute('aria-pressed', String(held)); pause.setAttribute('aria-label', held ? 'Play slides' : 'Pause slides'); held ? clock?.pause() : (clock ? clock.resume() : start()); });
   if (reduced) { held = true; pause.hidden = true; }
 

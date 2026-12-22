@@ -1,21 +1,23 @@
 /** The marble-run world: every subject has its own set, colour and foreground. */
 export type ArtKey = 'google' | 'search' | 'branding' | 'funnel' | 'performance' | 'seo' | 'paid' | 'web' | 'social' | 'curious' | 'contact' | 'blog' | 'track';
 
-export const ART: Record<ArtKey, { bg: string; fg: string; deep: string }> = {
-  google: { bg: '#1c32ed', fg: '#ffffff', deep: '#1022b4' },
-  search: { bg: '#055b42', fg: '#ffffff', deep: '#033f2e' },
-  branding: { bg: '#f67fa5', fg: '#15131f', deep: '#ea6a94' },
-  funnel: { bg: '#f6513b', fg: '#15131f', deep: '#dd3a24' },
-  performance: { bg: '#a893f6', fg: '#15131f', deep: '#8d74ec' },
-  seo: { bg: '#053528', fg: '#ffffff', deep: '#02241b' },
-  paid: { bg: '#f6a43a', fg: '#15131f', deep: '#e88f1c' },
-  web: { bg: '#410ed8', fg: '#ffffff', deep: '#2f079f' },
-  social: { bg: '#f65582', fg: '#15131f', deep: '#e63d6d' },
-  curious: { bg: '#0b081a', fg: '#ffffff', deep: '#050310' },
-  contact: { bg: '#172ee9', fg: '#ffffff', deep: '#0d1fb0' },
-  blog: { bg: '#f6a53c', fg: '#15131f', deep: '#e88f1c' },
-  track: { bg: '#0f0c21', fg: '#ffffff', deep: '#050310' },
+export const ART: Record<ArtKey, { bg: string; fg: string; deep: string; light: string }> = {
+  google: { bg: '#0369a1', fg: '#ffffff', deep: '#075985', light: '#d6ecfd' },
+  search: { bg: '#0369a1', fg: '#ffffff', deep: '#075985', light: '#d6ecfd' },
+  branding: { bg: '#db2777', fg: '#ffffff', deep: '#be185d', light: '#f9cce0' },
+  funnel: { bg: '#db2777', fg: '#ffffff', deep: '#be185d', light: '#fad0e2' },
+  performance: { bg: '#7c3aed', fg: '#ffffff', deep: '#6d28d9', light: '#e4d3ff' },
+  seo: { bg: '#0369a1', fg: '#ffffff', deep: '#075985', light: '#d6ecfd' },
+  paid: { bg: '#db2777', fg: '#ffffff', deep: '#be185d', light: '#fbd5e6' },
+  web: { bg: '#7c3aed', fg: '#ffffff', deep: '#6d28d9', light: '#d6ecfd' },
+  social: { bg: '#be185d', fg: '#ffffff', deep: '#9d174d', light: '#f9cbdf' },
+  curious: { bg: '#7c3aed', fg: '#ffffff', deep: '#6d28d9', light: '#f4cfe2' },
+  contact: { bg: '#0369a1', fg: '#ffffff', deep: '#075985', light: '#d6ecfd' },
+  blog: { bg: '#a21caf', fg: '#ffffff', deep: '#86198f', light: '#fbd5e6' },
+  track: { bg: '#7c3aed', fg: '#ffffff', deep: '#6d28d9', light: '#f4cfe2' },
 };
+/** Which scenes are rendered in the sky-blue set. */
+export const SKY: ArtKey[] = ['google', 'search', 'seo', 'web', 'contact'];
 
 const RULES: [RegExp, ArtKey][] = [
   [/thank-you/, 'contact'],
@@ -44,22 +46,5 @@ const PAIRS: Record<ArtKey, ArtKey[]> = {
   curious: ['track', 'funnel', 'google'], contact: ['curious', 'track', 'funnel'], blog: ['curious', 'search', 'track'], track: ['funnel', 'search', 'curious'],
 };
 export const supportArt = (a: ArtKey, i: number): ArtKey => PAIRS[a][i % PAIRS[a].length];
-/** Free-licence (CC0) photos of people at work, matched to each subject. Credits: public/people/CREDITS.txt */
-const PEOPLE: Record<ArtKey, string[]> = {
-  google: ['numbers', 'plan', 'team'], search: ['focus', 'desk', 'screen'], branding: ['brainstorm', 'plan', 'studio'],
-  funnel: ['team', 'notes', 'plan'], performance: ['numbers', 'plan', 'notes'], seo: ['focus', 'desk', 'screen'],
-  paid: ['numbers', 'phone', 'team'], web: ['screen', 'pair', 'focus'], social: ['phone', 'laptop', 'brainstorm'],
-  curious: ['studio', 'team', 'notes'], contact: ['laptop', 'phone', 'team'], blog: ['desk', 'focus', 'laptop'], track: ['team', 'studio', 'notes'],
-};
-export const peopleFor = (a: ArtKey) => PEOPLE[a];
-const HERO: Record<ArtKey, string[]> = {
-  web: ['duo', 'consult', 'screen', 'office', 'pair'], branding: ['brandlady', 'ideas', 'brainstorm', 'plan'],
-  seo: ['growth', 'focus', 'review', 'desk'], search: ['growth', 'review', 'focus'],
-  performance: ['consult', 'numbers', 'review', 'growth'], social: ['phone', 'happy', 'cafe', 'laptop'],
-  paid: ['market', 'numbers', 'deal', 'consult'], google: ['market', 'deal', 'numbers'],
-  funnel: ['strategy', 'ideas', 'team', 'market'], curious: ['office', 'team', 'strategy', 'happy'],
-  contact: ['laptop', 'deal', 'phone'], track: ['strategy', 'notes', 'ideas'], blog: ['desk', 'focus', 'cafe'],
-};
-export const heroPhoto = (a: ArtKey, slug: string) => { const l = HERO[a]; const h = [...slug].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 7); return `/people/h-${l[h % l.length]}.webp`; };
-export const artStyle = (a: ArtKey) => `--ac:${ART[a].bg};--ac-fg:${ART[a].fg};--ac-deep:${ART[a].deep}`;
+export const artStyle = (a: ArtKey) => `--ac:${ART[a].bg};--ac-fg:${ART[a].fg};--ac-deep:${ART[a].deep};--ac-light:${ART[a].light}`;
 export const strip = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/\s+/g, ' ').trim();

@@ -25,7 +25,10 @@ npm run preview   # serves dist/
 | Hero billboard (WebGL) | `src/scripts/trivision.js` |
 | All other motion | `src/scripts/main.js` |
 | Site images | `public/media/` |
-| 3D artwork | `public/art/`, rendered from `tools/scenes.py` with Blender |
+| Colours, fonts, shadows | `src/styles/theme.css` (pink, sky and violet; loaded last) |
+| Code-drawn UI mockups | `src/components/Mockup.astro`, `src/styles/mockup.css` |
+| Home page guide robot | `src/components/Robot.astro` |
+| 3D artwork | `public/art/`, rendered with Blender from `tools/scenes.py` + `tools/scenes-pink.py` |
 
 URLs match the current site, so existing links and search rankings carry over.
 

@@ -143,3 +143,7 @@ h3, .rows h3, .faq h3, .slide-b h3, .card h3, .n1 .card h3, .post h3 { font-size
 /* buttons glow softly in their own colour */
 .btn:not(.still) { box-shadow: 0 16px 32px -14px rgb(15 12 29 / .55); }
 :is(.problem, .dark, .foot) .btn:not(.still) { box-shadow: 0 16px 34px -12px rgb(255 194 74 / .55); }
+
+/* expertise cards: reading sizes (overrides the old full-screen panel sizes) */
+.exp .exp-b h3 { font-size: var(--h3); line-height: 1.25; letter-spacing: -.015em; margin-bottom: 10px; }
+.exp .exp-b p { font-size: .98rem; line-height: 1.55; }

@@ -4,6 +4,7 @@ import Quotes from '../components/Quotes.astro';
 import Logos from '../components/Logos.astro';
 import PostCard from '../components/PostCard.astro';
 import Pic from '../components/Pic.astro';
+import Robot from '../components/Robot.astro';
 import { page, POSTS } from '../lib/data';
 import { artStyle, ART, type ArtKey } from '../lib/art';
 const p = page('index');
@@ -18,15 +19,26 @@ const wins = g(s3, 'slides').items; const cases = g(s4, 'slides').items;
 const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.webp`;
 ---
 <Base title={p.title} desc={p.desc} art="google">
+  <Robot />
+
   <!-- 01 trivision billboard hero -->
-  <section class="hero" data-hero style={artStyle('google')} data-slides={JSON.stringify(arts.map((a) => ({ a, bg: ART[a].bg, fg: ART[a].fg })))}>
+  <section class="hero" data-hero style={artStyle('google')} data-slides={JSON.stringify(arts.map((a) => ({ a, bg: ART[a].light, fg: '#2b1338' })))}>
     <img class="hero-fallback" src="/art/google.webp" width="1600" height="900" alt="" fetchpriority="high" />
     <canvas aria-hidden="true"></canvas>
     <div class="wrap hero-in">
-      <h1 class="hero-t" data-hero-title set:html={hero.title} />
-      <div class="hero-tabs" role="group" aria-label="Slides">
-        {slides.map((t: string, i: number) => <button data-go={i} aria-pressed={i === 0 ? 'true' : 'false'}><i></i><span set:html={t} /></button>)}
-        <button class="hero-pause" aria-label="Pause slides" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16"><path class="pa" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /><path class="pl" d="M5 3l8 5-8 5z" fill="currentColor" /></svg></button>
+      <div class="hero-copy">
+        <h1 class="hero-t" data-hero-title set:html={hero.title} />
+        <div class="hero-tabs" role="group" aria-label="Slides">
+          {slides.map((t: string, i: number) => <button data-go={i} aria-pressed={i === 0 ? 'true' : 'false'}><i></i><span set:html={t} /></button>)}
+        </div>
+        <div class="hero-ctl">
+          <p class="hero-count" aria-hidden="true"><b>01</b> / {String(slides.length).padStart(2, '0')}</p>
+          <div class="arrows">
+            <button class="hero-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <button class="hero-pause" aria-label="Pause slides" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16"><path class="pa" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /><path class="pl" d="M5 3l8 5-8 5z" fill="currentColor" /></svg></button>
+            <button class="hero-next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -68,17 +80,23 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
 
   <!-- 04 expertise: six sets, one marble run -->
   <section class="exp" data-exp>
-    <h2 class="exp-h" set:html={g(s2, 'head').title} />
-    <div class="exp-row">
-      {exp.map((c, i) => (
-        <article class="exp-p" style={artStyle(expArt[i])}>
-          <img src={`/art/${expArt[i]}.webp`} srcset={`/art/${expArt[i]}-s.webp 800w, /art/${expArt[i]}.webp 1600w`} sizes="100vw" width="1600" height="900" alt="" loading="lazy" />
-          <div class="exp-b"><h3><a href={expHref[i]} set:html={c.title} /></h3><p set:html={c.b[0].h} /></div>
-        </article>
-      ))}
-      <svg class="exp-track" viewBox="0 0 6000 300" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="run-done"><rect x="0" y="-200" width="0" height="700" /></clipPath></defs><path class="bg" /><g clip-path="url(#run-done)"><path class="fg" /></g></svg>
+    <div class="exp-pin">
+      <div class="wrap exp-top"><h2 data-words set:html={g(s2, 'head').title} /><p class="exp-count" aria-hidden="true"><b>01</b> / {String(exp.length).padStart(2, '0')}</p></div>
+      <div class="exp-rail">
+        <div class="exp-row">
+          {exp.map((c, i) => (
+            <article class="exp-p" style={artStyle(expArt[i])}>
+              <a href={expHref[i]}>
+                <div class="exp-img"><img src={`/art/${expArt[i]}-s.webp`} srcset={`/art/${expArt[i]}-s.webp 800w, /art/${expArt[i]}.webp 1600w`} sizes="420px" width="800" height="450" alt="" loading="lazy" /></div>
+                <div class="exp-b"><h3 set:html={c.title} /><p set:html={c.b[0].h} /><span class="exp-go" aria-hidden="true"></span></div>
+              </a>
+            </article>
+          ))}
+          <svg class="exp-track" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="run-done"><rect x="0" y="-200" width="0" height="700" /></clipPath></defs><path class="bg" /><g clip-path="url(#run-done)"><path class="fg" /></g></svg>
+        </div>
+        <img class="exp-ball" src="/art/ball.webp" width="56" height="56" alt="" loading="lazy" />
+      </div>
     </div>
-    <img class="exp-ball" src="/art/ball.webp" width="84" height="84" alt="" loading="lazy" />
   </section>
 
   <!-- 05 achievements -->

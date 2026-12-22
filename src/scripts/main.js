@@ -176,35 +176,38 @@ if (!reduced) {
   }
 }
 
-/* expertise: the page scrolls down, the marble runs across */
+/* expertise: cards slide sideways as the page scrolls; the marble rolls along the track beneath */
 const exp = $('[data-exp]');
 if (exp) {
-  const row = $('.exp-row', exp), panels = $$('.exp-p', exp), ball = $('.exp-ball', exp), svg = $('.exp-track', exp), [bg, fg] = $$('path', svg), done = $('clipPath rect', svg);
-  const n = panels.length, W = n * 1000;
-  let d = 'M0 40';
-  for (let i = 0; i < n; i++) { const x = i * 1000; const up = i % 2 ? 70 : 210; d += ` C ${x + 260} ${i ? 20 : 40}, ${x + 300} ${up + 70}, ${x + 520} ${up + 40} S ${x + 820} ${i % 2 ? 230 : 40}, ${x + 1000} ${i % 2 ? 60 : 90}`; }
-  svg.setAttribute('viewBox', `0 0 ${W} 300`); bg.setAttribute('d', d); fg.setAttribute('d', d);
-  const L = fg.getTotalLength();
-  // x -> length lookup, so the marble sits at an exact screen position
-  const pts = Array.from({ length: 1201 }, (_, i) => fg.getPointAtLength((L * i) / 1200));
-  const place = (p) => {
-    const sr = svg.getBoundingClientRect(), er = exp.getBoundingClientRect(), r = ball.offsetWidth;
-    const sx = innerWidth * (.1 + .78 * p); const target = ((sx - sr.left) / sr.width) * W;
-    let i = pts.findIndex((q) => q.x >= target); if (i < 0) i = pts.length - 1;
-    const y = sr.top - er.top + (pts[i].y / 300) * sr.height;
-    ball.style.transform = `translate(${sx - r / 2}px, ${y - r - 3}px) rotate(${(target / W) * n * innerWidth / r * 57.3 * 1.2}deg)`;
-    done.setAttribute('width', String(target));
+  const rail = $('.exp-rail', exp), row = $('.exp-row', exp), cards = $$('.exp-p', exp), ball = $('.exp-ball', exp), svg = $('.exp-track', exp), [bg, fg] = $$('path', svg), done = $('clipPath rect', svg), count = $('.exp-count b', exp);
+  let W = 1, pts = [];
+  const build = () => {
+    W = row.scrollWidth; svg.setAttribute('viewBox', `0 0 ${W} 110`);
+    let d = 'M0 60'; const step = W / cards.length;
+    cards.forEach((_, i) => { const x = i * step; d += ` C ${x + step * .3} ${i % 2 ? 20 : 96}, ${x + step * .7} ${i % 2 ? 96 : 20}, ${x + step} 60`; });
+    bg.setAttribute('d', d); fg.setAttribute('d', d);
+    const L = fg.getTotalLength(); pts = Array.from({ length: 801 }, (_, i) => fg.getPointAtLength((L * i) / 800));
   };
-  if (reduced) { row.style.width = '100%'; row.style.overflowX = 'auto'; ball.hidden = true; }
-  else {
-    const dist = () => row.scrollWidth - innerWidth;
-    const st = gsap.to(row, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: exp, start: 'top top', end: () => '+=' + dist() * .85, pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1 }, onUpdate() { place(this.progress()); } });
-    place(0); ScrollTrigger.addEventListener('refresh', () => place(st.progress()));
-    panels.forEach((p, i) => {
-      gsap.fromTo($('img', p), { xPercent: i ? 9 : 0 }, { xPercent: -9, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: st, start: i ? 'left right' : 'left left', end: 'right left', scrub: true } });
-      if (i) gsap.from($$('.exp-b > *', p), { x: 160, autoAlpha: 0, stagger: .1, ease: 'power2.out', scrollTrigger: { trigger: p, containerAnimation: st, start: 'left 78%', end: 'left 22%', scrub: true } });
-    });
-  }
+  const place = (p) => {
+    const sr = svg.getBoundingClientRect(), rr = rail.getBoundingClientRect(), r = ball.offsetWidth;
+    const sx = rr.width * (.12 + .76 * p); const target = ((sx - (sr.left - rr.left)) / sr.width) * W;
+    let i = pts.findIndex((q) => q.x >= target); if (i < 0) i = pts.length - 1;
+    const y = sr.top - rr.top + (pts[i]?.y || 60) * (sr.height / 110);
+    ball.style.transform = `translate(${sx - r / 2}px, ${y - r + 4}px) rotate(${target * .9}deg)`;
+    done.setAttribute('width', String(target));
+    if (count) count.textContent = String(Math.min(cards.length, 1 + Math.floor(p * cards.length * .999))).padStart(2, '0');
+  };
+  build();
+  const mm2 = gsap.matchMedia();
+  mm2.add('(min-width: 801px) and (prefers-reduced-motion: no-preference)', () => {
+    const dist = () => Math.max(0, row.scrollWidth - innerWidth);
+    const st = gsap.to(row, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: exp, start: 'top top', end: () => '+=' + dist() * 1.1, pin: true, scrub: .6, invalidateOnRefresh: true, anticipatePin: 1, onRefresh: (self) => { build(); place(self.progress); } }, onUpdate() { place(this.progress()); } });
+    place(0);
+    gsap.from(cards, { y: 80, autoAlpha: 0, rotate: (i) => (i % 2 ? 3 : -3), stagger: .08, duration: 1, ease: 'power3.out', clearProps: 'opacity,visibility,rotate', scrollTrigger: { trigger: exp, start: 'top 70%' } });
+    cards.forEach((c) => gsap.fromTo($('.exp-img img', c), { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: st, start: 'left right', end: 'right left', scrub: true } }));
+    return () => { row.style.transform = ''; };
+  });
+  addEventListener('resize', build);
 }
 
 /* achievements: three frames turning in depth */
@@ -332,6 +335,40 @@ if (!reduced) $$('[data-row]').forEach((row) => {
     row.scrollTo({ left: row.scrollLeft + w >= row.scrollWidth - row.clientWidth + 4 ? 0 : row.scrollLeft + w, behavior: 'smooth' });
   }, 3800);
 });
+
+/* home: the guide robot walks down its rail and points at each section's heading */
+{
+  const rail = $('[data-bot]');
+  if (rail && !reduced && matchMedia('(min-width: 1100px)').matches) {
+    const bot = $('.bot', rail);
+    const marks = $$('main section h2, main .trustbar').filter((h) => !h.closest('.hero'));
+    let y = innerHeight * .3, target = y, moving = false, still = 0, cur = null;
+    const H = () => bot.offsetHeight || 120;
+    const pick = () => {
+      const mid = innerHeight * .5; let best = null, bd = 1e9;
+      for (const h of marks) { const r = h.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) continue; const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = h; } }
+      return best;
+    };
+    const tick = () => {
+      const h = pick(); const top = 96, bottom = innerHeight - H() - 96;
+      if (h) { const r = h.getBoundingClientRect(); target = Math.min(bottom, Math.max(top, r.top + r.height / 2 - H() * .55)); }
+      else target = Math.min(bottom, Math.max(top, top + (bottom - top) * (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))));
+      const dy = target - y; y += dy * .08; moving = Math.abs(dy) > 1.5;
+      bot.style.transform = `translate3d(0, ${y}px, 0)`;
+      bot.classList.toggle('walk', moving);
+      if (moving) { still = 0; bot.classList.remove('point'); } else if (++still > 12) bot.classList.toggle('point', !!h);
+      if (h !== cur && h && !moving) { cur = h; bot.classList.remove('wave'); void bot.offsetWidth; bot.classList.add('wave'); }
+    };
+    gsap.ticker.add(tick);
+    setTimeout(() => { bot.classList.add('on', 'wave'); }, 900);
+  }
+}
+
+/* code-drawn mockups: settle in and draw their data when they arrive */
+{
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
+  $$('[data-mk]').forEach((m) => (reduced ? m.classList.add('in') : io.observe(m)));
+}
 
 /* drag to scroll + lightbox */
 $$('[data-drag]').forEach((g) => {

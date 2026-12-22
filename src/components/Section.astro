@@ -8,8 +8,9 @@ import Head from './Head.astro';
 import Logos from './Logos.astro';
 import Quotes from './Quotes.astro';
 import Table from './Table.astro';
+import Mockup from './Mockup.astro';
 import { classify } from '../lib/compose';
-import { ART, artStyle, supportArt, peopleFor, strip, type ArtKey } from '../lib/art';
+import { ART, artStyle, supportArt, strip, type ArtKey } from '../lib/art';
 interface Props { s: any[]; i: number; art: ArtKey; last?: boolean }
 const { s, i, art, last } = Astro.props;
 const kind = classify(s);
@@ -26,8 +27,7 @@ const headFirst = s.findIndex((b) => b.k === 'head') < s.findIndex((b) => b.k ==
 const problem = heads.some((h) => /familiar/i.test(h.title || ''));
 const body = s.filter((b) => ['text', 'list', 'btn'].includes(b.k));
 const len = (h: any) => strip(h?.title).length;
-/* people photos go where a section talks about the visitor or the team */
-const person = (k: number) => peopleFor(art)[k % 3];
+
 ---
 {kind === 'takeaways' && s.map((t) => (
   <section class="sec take">
@@ -46,7 +46,7 @@ const person = (k: number) => peopleFor(art)[k % 3];
     <div class="wrap">
       {heads.map((h) => <Head h={h} row />)}
       <div class="talk-ring" data-bubbles>
-        <figure class="talk-img"><img src={`/people/${person(i)}.webp`} width="1600" height="1067" alt="" loading="lazy" /></figure>
+        <figure class="talk-img"><Mockup kind={art} /></figure>
         {lists.map((l) => <ul class={`doubts n${l.items.length}`}>{l.items.map((x: string) => <li set:html={x} />)}</ul>)}
       </div>
       <div class="problem-end">{texts.map((t) => <div class="copy"><Atoms b={t.b} /></div>)}{btns.map((b) => <Btn {...b} />)}</div>
@@ -57,7 +57,7 @@ const person = (k: number) => peopleFor(art)[k % 3];
 {kind === 'split' && !problem && (
   <section class:list={['sec split', { flip: headFirst, tint: i % 3 === 0 }]} style={artStyle(side)}>
     <div class="wrap split-grid">
-      <div class:list={['split-img', { own: imgs[0]?.w > 420 && imgs[0].w > imgs[0].h }]} data-slats>{imgs[0] && imgs[0].w > 420 ? <Pic i={imgs[0]} /> : <img src={i % 2 ? `/art/${side}.webp` : `/people/${person(i)}.webp`} width="1600" height="900" alt="" loading="lazy" />}</div>
+      <div class:list={['split-img', { own: imgs[0]?.w > 420 && imgs[0].w > imgs[0].h }]} data-slats>{imgs[0] && imgs[0].w > 420 ? <Pic i={imgs[0]} /> : (i % 2 ? <img src={`/art/${side}.webp`} width="1600" height="900" alt="" loading="lazy" /> : <Mockup kind={side} cls="in-split" />)}</div>
       <div class="split-b">
         {heads.map((h) => <Head h={h} />)}
         {body.map((b) => b.k === 'text' ? <div class="copy"><Atoms b={b.b} /></div> : b.k === 'list' ? (b.items.length === 1 ? <p class="lede" set:html={b.items[0]} /> : <ul class="run">{b.items.map((x: string) => <li set:html={x} />)}</ul>) : <Btn {...b} />)}
@@ -76,7 +76,7 @@ const person = (k: number) => peopleFor(art)[k % 3];
         <div class="lede"><Atoms b={a.b} /></div>
       </div>
       <div class={`hub-map n${a.list.length}`} data-hub>
-        <figure class="hub-img"><img src={`/people/${person(i + 1)}.webp`} width="1600" height="1067" alt="" loading="lazy" /><img class="hub-ball" src="/art/ball.webp" width="64" height="64" alt="" loading="lazy" /></figure>
+        <figure class="hub-img"><img src={`/art/${art}-s.webp`} width="800" height="450" alt="" loading="lazy" /><img class="hub-ball" src="/art/ball.webp" width="64" height="64" alt="" loading="lazy" /></figure>
         <ul>{a.list.map((x: string) => <li set:html={x} />)}</ul>
       </div>
       {a.links?.length > 0 && <div class="hub-end">{a.links.map((l: any) => <Btn {...l} />)}</div>}
@@ -85,7 +85,7 @@ const person = (k: number) => peopleFor(art)[k % 3];
 ) : (
   <section class:list={['sec about', { dark: dark(art) }]} style={artStyle(art)}>
     <div class="wrap about-grid">
-      <div class="about-h"><h2 data-words set:html={(a.title || '').replace(/ \?/g, '&nbsp;?')} /><figure class="thumb" data-slats><img src={`/people/${person(i + 1)}.webp`} width="1600" height="1067" alt="" loading="lazy" /></figure></div>
+      <div class="about-h"><h2 data-words set:html={(a.title || '').replace(/ \?/g, '&nbsp;?')} /><figure class="thumb" data-slats><img src={`/art/${side}.webp`} width="1600" height="900" alt="" loading="lazy" /></figure></div>
       <div class="about-b">
         <div class="lede"><Atoms b={a.b} /></div>
         {a.list?.length > 0 && <ul class="run">{a.list.map((x: string) => <li set:html={x} />)}</ul>}
@@ -262,7 +262,7 @@ const person = (k: number) => peopleFor(art)[k % 3];
         {heads.map((h, k) => <Fragment>{h.eyebrow && <p class="eyebrow" set:html={h.eyebrow} />}{k === 0 ? <h2 class={len(h) > 90 ? 'mid' : ''} data-fill set:html={h.title} /> : <p class="state-sub" set:html={h.title} />}{h.b?.map((x: any) => <p class="lede" set:html={x.h} />)}</Fragment>)}
         {btns.length > 0 && <div class="btns">{btns.map((b) => <Btn {...b} />)}</div>}
       </div>
-      {!last && i % 2 === 0 && <figure class="thumb" data-slats style={artStyle(side)}><img src={i % 4 ? `/art/${side}.webp` : `/people/${person(i)}.webp`} width="1600" height="900" alt="" loading="lazy" /></figure>}
+      {!last && i % 2 === 0 && <figure class="thumb" data-slats style={artStyle(side)}><img src={`/art/${side}.webp`} width="1600" height="900" alt="" loading="lazy" /></figure>}
     </div>
   </section>
 )}

@@ -5,17 +5,16 @@
  *  - compare: two columns ("what we do" / "why it matters") -> paired rows
  *  - cards:   three or more columns -> one card per row, with the column names as labels
  */
-import { artStyle, peopleFor, supportArt, strip, type ArtKey } from '../lib/art';
+import { artStyle, supportArt, strip, type ArtKey } from '../lib/art';
 const { t, art } = Astro.props as { t: { head: string[]; rows: string[][] }; art: ArtKey };
 const h = t.head.map(strip);
 const steps = /^(phase|month|step)/i.test(h[0]) || t.rows.every((r) => /^(phase|month|week)/i.test(strip(r[0])));
 const mode = steps ? 'steps' : t.head.length === 2 ? 'compare' : 'cards';
-const people = peopleFor(art);
-const thumb = (k: number) => (k % 2 ? { src: `/art/${supportArt(art, k)}-s.webp`, w: 800, h: 450, ac: supportArt(art, k) } : { src: `/people/${people[(k / 2) % people.length | 0]}-s.webp`, w: 640, h: 427, ac: art });
+const thumb = (k: number) => { const a = k % 2 ? supportArt(art, k) : art; return { src: `/art/${a}-s.webp`, w: 800, h: 450, ac: a }; };
 ---
 {mode === 'steps' && (
   <div class="road" style={artStyle(art)}>
-    <figure class="road-img" aria-hidden="true"><img src={`/people/${people[0]}.webp`} width="1600" height="1067" alt="" loading="lazy" /></figure>
+    <figure class="road-img" aria-hidden="true"><img src={`/art/${art}.webp`} width="1600" height="900" alt="" loading="lazy" /></figure>
     <div class="steps-wrap">
     <img class="steps-ball" src="/art/ball.webp" width="44" height="44" alt="" loading="lazy" />
     <ol class="steps" data-steps>
