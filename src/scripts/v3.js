@@ -26,20 +26,39 @@ $$('[data-cards]').forEach((g) => {
   }, { threshold: .12 });
 });
 
-/* presenter: he steps in, then each point pops up in a speech bubble as it scrolls in, and he points at it */
+/* presenter: he steps in, each point pops up in a speech bubble as it scrolls in,
+   and his arm aims at whichever revealed bubble is nearest the middle of the screen */
 $$('[data-presenter]').forEach((sec) => {
   const guide = sec.querySelector('.pres-guide');
+  const svg = guide.querySelector('svg');
   const bubbles = $$('.pres-bubbles li', sec);
-  const narrow = matchMedia('(max-width: 820px)');
   once([guide], () => guide.classList.add('on'), { threshold: .05 });
-  const point = (li) => { guide.dataset.point = narrow.matches ? 'r' : li.classList.contains('l') ? 'l' : 'r'; };
   if (reduced) { bubbles.forEach((b) => b.classList.add('in')); return; }
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add('in'); point(e.target); io.unobserve(e.target);
-  }), { rootMargin: '0px 0px -28% 0px', threshold: .4 });
-  bubbles.forEach((b) => { io.observe(b); b.addEventListener('pointerenter', () => point(b)); });
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -28% 0px', threshold: .4 });
+  bubbles.forEach((b) => io.observe(b));
+  let raf = 0, hovered = null;
+  bubbles.forEach((b) => { b.addEventListener('pointerenter', () => { hovered = b; aim(); }); b.addEventListener('pointerleave', () => { hovered = null; aim(); }); });
+  const aim = () => {
+    raf = 0;
+    const g = svg.getBoundingClientRect(); if (g.bottom < 0 || g.top > innerHeight) return;
+    const mid = innerHeight / 2; let best = hovered, bd = 1e9;
+    if (!best) for (const b of bubbles) { if (!b.classList.contains('in')) continue; const r = b.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = b; } }
+    if (!best) return;
+    const r = best.getBoundingClientRect(), bx = r.left + r.width / 2, by = r.top + r.height / 2;
+    const left = bx < g.left + g.width / 2;
+    const sx = g.left + (left ? 75 : 145) / 220 * g.width, sy = g.top + 166 / 400 * g.height;
+    const tx = left ? r.right : r.left;
+    let deg = Math.atan2(-(tx - sx), by - sy) * 180 / Math.PI;
+    deg = left ? Math.min(160, Math.max(35, deg)) : Math.max(-160, Math.min(-35, deg));
+    guide.dataset.point = left ? 'l' : 'r'; guide.style.setProperty('--aim', deg.toFixed(1) + 'deg');
+    bubbles.forEach((b) => b.classList.toggle('focus', b === best));
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(aim); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(aim); });
 });
+
+/* ring: the PNGs pop in the middle, then the points pop round them one after another */
+once($$('[data-ring]'), (el) => el.classList.add('in'), { threshold: .25 });
 
 /* collages drift apart a little as they pass (desktop pointers only) */
 if (!reduced && matchMedia('(min-width: 861px)').matches) {
@@ -103,3 +122,52 @@ import { iconFor, svg } from '../lib/icons';
 
 /* home burn section: the points slide in one after another */
 once($$('.burn-copy'), (el) => el.classList.add('in'), { threshold: .3 });
+
+
+/* table cards on touch screens: a tap turns the pages, another tap turns them back */
+if (matchMedia('(hover: none)').matches) $$('.tcards article.flip').forEach((a) => a.addEventListener('click', () => a.classList.toggle('open')));
+
+
+/* topic scenes: loop only while on screen */
+{
+  const live = new Set();
+  const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? live.add(e.target) : live.delete(e.target))), { threshold: .2 });
+  $$('[data-scene]').forEach((el) => io.observe(el));
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  $$('[data-scene="serp"]').forEach(async (el) => {
+    const q = el.dataset.q || '', out = el.querySelector('.sb-q');
+    if (reduced) { out.textContent = q; el.classList.add('loaded', 'climb'); return; }
+    for (;;) {
+      if (!live.has(el)) { await wait(500); continue; }
+      el.classList.remove('loaded', 'climb'); out.textContent = '';
+      await wait(500);
+      for (let k = 1; k <= q.length; k++) { out.textContent = q.slice(0, k); await wait(70 + Math.random() * 60); }
+      await wait(350); el.classList.add('loaded');
+      await wait(1100); el.classList.add('climb');
+      await wait(3600);
+    }
+  });
+  const jiggle = () => $$('[data-scene] .scn-bars i, [data-scene] .ch-plot > i').forEach((b) => { if (live.has(b.closest('[data-scene]'))) b.style.setProperty('--h', Math.round(30 + Math.random() * 68) + '%'); });
+  if (!reduced) setInterval(jiggle, 1300);
+}
+
+
+/* hero badge chips: each pops in, then its words type out, one chip after another */
+{
+  const chips = $$('.phero .chips li');
+  if (chips.length && !reduced) {
+    const parts = chips.map((li) => { const t = li.querySelector('span:last-child'); return { li, t, html: t.innerHTML, text: t.textContent }; });
+    parts.forEach((p) => { p.li.style.minWidth = p.li.offsetWidth + 'px'; p.li.classList.add('chip-wait'); p.t.textContent = ''; });
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      await wait(900);
+      for (const p of parts) {
+        p.li.classList.remove('chip-wait'); p.li.classList.add('chip-in', 'chip-typing');
+        await wait(220);
+        for (let k = 1; k <= p.text.length; k++) { p.t.textContent = p.text.slice(0, k); await wait(32 + Math.random() * 30); }
+        p.t.innerHTML = p.html; p.li.classList.remove('chip-typing'); p.li.style.minWidth = '';
+        await wait(120);
+      }
+    })();
+  }
+}

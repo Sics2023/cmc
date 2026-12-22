@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { trivision } from './trivision.js';
-import { marbles } from './marbles.js';
+import { footviz } from './footviz.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s, c = document) => c.querySelector(s);
@@ -439,7 +439,7 @@ $$('[data-form]').forEach((f) => f.addEventListener('submit', async (e) => {
 }));
 
 /* ---------- footer ---------- */
-const foot = $('.foot-marbles'); if (foot && !reduced) marbles(foot);
+const foot = $('.foot-viz'); if (foot && !reduced) footviz(foot);
 
 document.fonts.ready.then(() => ScrollTrigger.refresh());
 addEventListener('load', () => ScrollTrigger.refresh());

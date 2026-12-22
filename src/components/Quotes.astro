@@ -1,9 +1,10 @@
 ---
+import { tone } from '../lib/tone';
 const { title, items } = Astro.props as { title?: any; items: any[] };
 ---
 <section class="sec quotes" data-quotes>
   <div class="wrap">
-    {title && <h2 class="quotes-h" data-words set:html={title.title} />}
+    {title && <h2 class="quotes-h" data-words set:html={tone(title.title)} />}
     <div class="quotes-stage">
       {items.map((q, i) => <blockquote class:list={{ on: i === 0 }} id={`q${i}`}><p set:html={q.text} /></blockquote>)}
     </div>

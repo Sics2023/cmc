@@ -7,7 +7,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icons')
 os.makedirs(OUT, exist_ok=True)
 COLORS = {'pink': '#ec4899', 'violet': '#8b5cf6', 'sky': '#38bdf8', 'rose': '#fb7185', 'fuchsia': '#d946ef', 'blue': '#3b82f6'}
 SECOND = {'pink': '#a855f7', 'violet': '#38bdf8', 'sky': '#ec4899', 'rose': '#8b5cf6', 'fuchsia': '#38bdf8', 'blue': '#ec4899'}
-ANGLES = {'a': (8, 0, -22), 'b': (14, 0, 24)}
+ANGLES = {'a': (8, 0, -22), 'b': (14, 0, 24), 'c': (-4, 0, 42), 'd': (22, 0, -44)}
 
 def lin(h):
     h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
@@ -231,13 +231,14 @@ def render(name, cname, aname):
     sc.render.filepath = os.path.join(OUT, f'{name}-{cname}-{aname}.png')
     bpy.ops.render.render(write_still=True)
 
-if os.environ.get('ONE'): COLORS = {k: COLORS[k] for k in os.environ['ONE'].split(',')}; ANGLES = {'a': ANGLES['a']}
-names = sys.argv[1:] or list(SHAPES)
-for n in names:
-    for cn in COLORS:
-        for an in ANGLES:
-            if os.path.exists(os.path.join(OUT, f'{n}-{cn}-{an}.png')): continue
-            t = time.time()
-            try: render(n, cn, an); print('DONE', n, cn, an, round(time.time() - t, 1), flush=True)
-            except Exception as ex: print('FAIL', n, cn, an, ex, flush=True)
-print('ALLDONE', flush=True)
+if __name__ == '__main__':
+    if os.environ.get('ONE'): COLORS = {k: COLORS[k] for k in os.environ['ONE'].split(',')}; ANGLES = {'a': ANGLES['a']}
+    names = sys.argv[1:] or list(SHAPES)
+    for n in names:
+        for cn in COLORS:
+            for an in ANGLES:
+                if os.path.exists(os.path.join(OUT, f'{n}-{cn}-{an}.png')): continue
+                t = time.time()
+                try: render(n, cn, an); print('DONE', n, cn, an, round(time.time() - t, 1), flush=True)
+                except Exception as ex: print('FAIL', n, cn, an, ex, flush=True)
+    print('ALLDONE', flush=True)

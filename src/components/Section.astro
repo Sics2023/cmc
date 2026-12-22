@@ -1,4 +1,5 @@
 ---
+import { tone } from '../lib/tone';
 import Atoms from './Atoms.astro';
 import Btn from './Btn.astro';
 import Pic from './Pic.astro';
@@ -9,6 +10,7 @@ import Quotes from './Quotes.astro';
 import Table from './Table.astro';
 import Visual from './Visual.astro';
 import Guide from './Guide.astro';
+import Scene from './Scene.astro';
 import Run from './Run.astro';
 import Block from './Block.astro';
 import { plan, ownCardImg } from '../lib/layout';
@@ -16,8 +18,8 @@ import { artStyle, supportArt, strip, type ArtKey } from '../lib/art';
 import { taker, type Visual as V } from '../lib/pool';
 import { iconFor, svg } from '../lib/icons';
 import { SITE } from '../lib/data';
-interface Props { s: any[]; i: number; art: ArtKey; last?: boolean; vis?: (V | null)[] }
-const { s, i, art, last = false, vis } = Astro.props;
+interface Props { s: any[]; i: number; art: ArtKey; last?: boolean; vis?: (V | null)[]; slug?: string }
+const { s, i, art, last = false, vis, slug = '' } = Astro.props;
 const { kind, variant } = plan(s, i, last);
 const take = taker(vis);
 const get = (k: string) => s.filter((b) => b.k === k);
@@ -30,21 +32,26 @@ const len = (h: any) => strip(h?.title).length;
 const num = (k: number) => String(k + 1).padStart(2, '0');
 const ownPic = imgs[0] && imgs[0].w > 420 ? imgs[0] : null;
 const ic = (x: string, f = 'spark') => svg(iconFor(x, f));
+const seoPage = art === 'seo' || art === 'search';
+const query = slug.replace(/\/.*/, '').replace(/-/g, ' ').replace(/\bagency\b/, 'agency') || 'digital marketing agency';
+/* SEO pages: the first picture-beside-text section shows the magnifier scene */
+const lensHere = seoPage && variant === 'pv-left' && i % 6 === 0;
+const svcItems: { t: string; b: any[]; href?: string }[] = variant !== 'svc' ? [] : kind === 'cards' ? cards.map((c) => ({ t: c.title, b: c.b })) : kind === 'rows' ? get('rows').flatMap((r) => r.items).map((r: any) => ({ t: r.t, b: r.b, href: r.href })) : texts.map((t) => ({ t: t.b[0].h.replace(/<\/?strong>/g, ''), b: t.b.slice(1) }));
 /* presenter: the long list becomes speech bubbles; a first item that ends in a colon introduces them */
 const pList = variant === 'presenter' ? lists.reduce((a, l) => (l.items.length > a.items.length ? l : a), lists[0]) : null;
 const pItems: string[] = pList ? [...pList.items] : [];
 const pLead = pItems.length && /:\s*(<\/[a-z]+>)?\s*$/.test(pItems[0]) ? pItems.shift() : null;
 const before = pList ? body.slice(0, body.indexOf(pList)) : [], after = pList ? body.slice(body.indexOf(pList) + 1) : [];
-const orbitList = variant === 'orbit' ? lists.reduce((a, l) => (l.items.length > a.items.length ? l : a), lists[0]) : null;
+const orbitList = variant === 'orbit' || variant === 'ring' ? lists.reduce((a, l) => (l.items.length > a.items.length ? l : a), lists[0]) : null;
 const oItems: string[] = orbitList ? [...orbitList.items] : [];
-const oLead = oItems.length > 3 && /:\s*(<\/[a-z]+>)?\s*$/.test(oItems[0]) ? oItems.shift() : null;
+const oLead = oItems.length >= 3 && /:\s*(<\/[a-z]+>)?\s*$/.test(oItems[0]) ? oItems.shift() : null;
 const oBefore = orbitList ? body.slice(0, body.indexOf(orbitList)) : [], oAfter = orbitList ? body.slice(body.indexOf(orbitList) + 1) : [];
 const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }));
 ---
 {kind === 'takeaways' && s.map((t) => (
   <section class="sec take">
     <div class="wrap take-grid">
-      <div class="take-h"><h2 data-words set:html={t.title} /><img class="take-ball" src="/v2/ball.webp" width="256" height="256" alt="" loading="lazy" data-roll /></div>
+      <div class="take-h"><h2 data-words set:html={tone(t.title)} /><Scene kind={seoPage ? 'serp' : 'bars'} q={query} /></div>
       <div class="take-b">
         {t.b.filter((x: any) => x.t !== 'ul').map((x: any) => <p class="lede" set:html={x.h} />)}
         <Run items={t.b.filter((x: any) => x.t === 'ul').flatMap((x: any) => x.items)} />
@@ -86,13 +93,20 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
   </section>
 )}
 
-{variant === 'orbit' && (
-  <section class="sec orbit" style={artStyle(side)}>
+{variant === 'ring' && orbitList && (
+  <section class="sec ring" style={artStyle(side)}>
     <div class="wrap">
       <div class="hub-head">{heads.map((h) => <Head h={h} />)}{oBefore.map((b) => <Block b={b} />)}{oLead && <p class="pres-lead" set:html={oLead} />}</div>
-      <div class={`hub-map n${oItems.length}`} data-hub>
-        <figure class="hub-img"><Visual v={take()} small /><img class="hub-ball" src="/v2/ball.webp" width="64" height="64" alt="" loading="lazy" /></figure>
-        <ul>{oItems.map((x: string) => <li><span class="ic" set:html={ic(x, 'check')} /><span set:html={x} /></li>)}</ul>
+      <div class={`ring-stage n${oItems.length}`} data-ring style={`--n:${oItems.length}`}>
+        <svg class="ring-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="38" ry="38" /></svg>
+        <div class="ring-core" aria-hidden="true">
+          <span class="ring-glow"></span>
+          {[take(), take(), take()].map((v, k) => v && <span class={`ring-png rp${k + 1}`}><Visual v={v} small /></span>)}
+        </div>
+        <ol class="ring-pts">
+          {oItems.map((x: string, k: number) => { const a = -90 + 180 / oItems.length + (360 / oItems.length) * k; return (
+            <li style={`--a:${a}deg;--k:${k}`} class:list={[{ left: Math.cos((a * Math.PI) / 180) < -0.2, right: Math.cos((a * Math.PI) / 180) > 0.2 }]}><span class="ic" set:html={ic(x, 'check')} /><span set:html={x} /></li>); })}
+        </ol>
       </div>
       {oAfter.length > 0 && <div class="pres-end">{oAfter.map((b) => <Block b={b} />)}</div>}
     </div>
@@ -123,7 +137,7 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
   <section class="sec about hub" style={artStyle(art)}>
     <div class="wrap">
       <div class="hub-head">
-        <h2 data-words set:html={(a.title || '').replace(/ \?/g, '&nbsp;?')} />
+        <h2 data-words set:html={tone((a.title || '').replace(/ \?/g, '&nbsp;?'))} />
         <div class="lede"><Atoms b={a.b} /></div>
       </div>
       <div class={`hub-map n${a.list.length}`} data-hub>
@@ -144,7 +158,7 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
         </div>
       </div>
       <div class="split-b">
-        <h2 data-words set:html={(a.title || '').replace(/ \?/g, '&nbsp;?')} />
+        <h2 data-words set:html={tone((a.title || '').replace(/ \?/g, '&nbsp;?'))} />
         <div class="lede"><Atoms b={a.b} /></div>
         {a.list?.length > 0 && <Run items={a.list} />}
         {a.links?.map((l: any) => <Btn {...l} />)}
@@ -168,7 +182,38 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
   </section>
 ))}
 
-{kind === 'cards' && (
+{variant === 'svc' && (
+  <section class="sec svc" style={artStyle(art)}>
+    <div class="wrap svc-grid">
+      <div class="svc-l">
+        {heads.map((h) => <Head h={h} />)}
+        {kind === 'cards' && texts.map((t) => <div class="copy"><Atoms b={t.b} /></div>)}
+        <div class="svc-cards" data-cards>
+          {svcItems.map((c, k) => (
+            <article class="svc-card" style={artStyle(supportArt(art, k + i))}>
+              <span class="svc-ic" aria-hidden="true" set:html={ic(strip(c.t) + ' ' + strip(c.b?.[0]?.h || ''))} />
+              <div class="svc-b"><h3>{c.href ? <a href={c.href} set:html={c.t} /> : <Fragment set:html={c.t} />}</h3><Atoms b={c.b} start={4} /></div>
+            </article>
+          ))}
+        </div>
+        {btns.length > 0 && <div class="btns">{btns.map((b) => <Btn {...b} />)}</div>}
+      </div>
+      <aside class="svc-r">
+        <div class="svc-photo">
+          <span class="svc-blob" aria-hidden="true"></span><span class="svc-dots" aria-hidden="true"></span>
+          <figure class="svc-pic" data-reveal="rise"><Visual v={take()} /></figure>
+        </div>
+        <div class="svc-float" aria-hidden="true">
+          <div class="svc-float-h"><span class="svc-ic" set:html={svg('layers')} /><b>{svcItems.length}</b></div>
+          <ul>{svcItems.map((c) => <li><span set:html={ic(strip(c.t))} /><em set:html={strip(c.t)} /><i set:html={svg('arrow')} /></li>)}</ul>
+        </div>
+      </aside>
+    </div>
+    {kind === 'cards' && imgs.map((x: any) => <div class="wrap"><figure class="wide-fig" data-reveal="wipe"><Pic i={x} /></figure></div>)}
+  </section>
+)}
+
+{kind === 'cards' && variant !== 'svc' && (
   <section class="sec cards">
     <div class="wrap">
       {heads.map((h) => <Head h={h} row />)}
@@ -188,7 +233,7 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
   </section>
 )}
 
-{kind === 'textcards' && (
+{kind === 'textcards' && variant !== 'svc' && (
   <section class="sec cards">
     <div class="wrap">
       {heads.map((h) => <Head h={h} row />)}
@@ -215,7 +260,7 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
 {kind === 'objections' && s.filter((b) => b.k === 'objections').map((o) => (
   <section class="sec chat" style={artStyle(art)}>
     <div class="wrap chat-grid">
-      <h2 data-words set:html={o.title} />
+      <h2 data-words set:html={tone(o.title)} />
       <ol>
         {o.items.map((q: any) => <li><p class="ask" set:html={q.q} /><div class="ans"><img src="/v2/ball.webp" width="40" height="40" alt="" loading="lazy" /><div><Atoms b={q.a} /></div></div></li>)}
       </ol>
@@ -241,7 +286,7 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
   </section>
 ))}
 
-{kind === 'rows' && (
+{kind === 'rows' && variant !== 'svc' && (
   <section class="sec rows">
     <div class="wrap">
       {heads.map((h) => <Head h={h} row />)}
@@ -268,7 +313,7 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
       <div class="panel" data-panel>
         <div class="panel-b">
           {c.eyebrow && <p class="eyebrow" set:html={c.eyebrow} />}
-          <h2 data-words set:html={c.title} />
+          <h2 data-words set:html={tone(c.title)} />
           {c.b.map((x: any) => <p class="lede" set:html={x.h} />)}
           {c.links.map((l: any) => <Btn {...l} />)}
         </div>
@@ -340,7 +385,7 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
     <div class="wrap">
       <div class="panel" data-panel>
         <div class="panel-b">
-          {heads.map((h, k) => <Fragment>{h.eyebrow && <p class="eyebrow" set:html={h.eyebrow} />}{k === 0 ? <h2 class={len(h) > 90 ? 'mid' : ''} data-words set:html={h.title} /> : <p class="state-sub" set:html={h.title} />}{h.b?.map((x: any) => <p class="lede" set:html={x.h} />)}</Fragment>)}
+          {heads.map((h, k) => <Fragment>{h.eyebrow && <p class="eyebrow" set:html={h.eyebrow} />}{k === 0 ? <h2 class={len(h) > 90 ? 'mid' : ''} data-words set:html={tone(h.title)} /> : <p class="state-sub" set:html={h.title} />}{h.b?.map((x: any) => <p class="lede" set:html={x.h} />)}</Fragment>)}
           {btns.length > 0 && <div class="btns">{btns.map((b) => <Btn {...b} />)}</div>}
         </div>
         <figure class="panel-img" data-reveal="wipe"><Visual v={take()} /><span class="p-chip p1" set:html={svg('rocket')} /><span class="p-chip p2" set:html={svg('trend')} /></figure>
@@ -351,15 +396,33 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
   <section class:list={['sec state', { band: variant === 'band' }]} style={artStyle(side)}>
     <div class="wrap state-grid">
       <div>
-        {heads.map((h, k) => <Fragment>{h.eyebrow && <p class="eyebrow" set:html={h.eyebrow} />}{k === 0 ? <h2 class={len(h) > 90 ? 'mid' : ''} data-fill set:html={h.title} /> : <p class="state-sub" set:html={h.title} />}{h.b?.map((x: any) => <p class="lede" set:html={x.h} />)}</Fragment>)}
+        {heads.map((h, k) => <Fragment>{h.eyebrow && <p class="eyebrow" set:html={h.eyebrow} />}{k === 0 ? <h2 class={len(h) > 90 ? 'mid' : ''} data-fill set:html={tone(h.title)} /> : <p class="state-sub" set:html={h.title} />}{h.b?.map((x: any) => <p class="lede" set:html={x.h} />)}</Fragment>)}
         {btns.length > 0 && <div class="btns">{btns.map((b) => <Btn {...b} />)}</div>}
       </div>
       {variant === 'band' && <figure class="thumb" data-reveal="wipe"><Visual v={take()} /></figure>}
+      {variant === 'plain' && (() => { const v = take(); return v && (v.type === 'img' && v.kind === 'photo' ? <figure class="thumb st-photo" data-reveal="wipe"><Visual v={v} /></figure> : <figure class="st-png" data-reveal="rise"><span class="pv-blob" aria-hidden="true"></span><span class="pv-png"><Visual v={v} /></span></figure>); })()}
     </div>
   </section>
 ))}
 
-{kind === 'prose' && (
+{kind === 'prose' && variant.startsWith('pv-') && (() => { const v = take(); const v2 = variant === 'pv-center' ? null : take(); const has = !!v || lensHere; const photo = v?.type === 'img' && v.kind === 'photo'; return (
+  <section class:list={['sec prose pv', variant, { bare: !has }]} style={artStyle(side)}>
+    <div class="wrap pv-grid">
+      {has && (
+        <figure class="pv-fig" data-reveal="rise">
+          <span class="pv-blob" aria-hidden="true"></span><span class="pv-dots" aria-hidden="true"></span>
+          {lensHere ? <Scene kind="lens" /> : photo ? <Fragment><span class="pv-photo"><Visual v={v} /></span>{v2 && <span class="pv-photo2"><Visual v={v2} small /></span>}<span class="pv-chip" aria-hidden="true" set:html={ic(strip(heads[0]?.title))} /></Fragment> : <span class="pv-png"><Visual v={v} /></span>}
+        </figure>
+      )}
+      <div class="pv-b">
+        {heads.length > 0 && <Head h={heads[0]} />}
+        {s.filter((b) => b !== heads[0]).map((b) => b.k === 'head' ? <Head h={b} sub /> : b.k === 'text' ? <div class="copy"><Atoms b={b.b} /></div> : b.k === 'list' ? <Run items={b.items} /> : b.k === 'btn' ? <Btn {...b} /> : null)}
+      </div>
+    </div>
+  </section>
+); })()}
+
+{kind === 'prose' && !variant.startsWith('pv-') && (
   <section class:list={['sec prose', { alt: i % 2 === 0, solo: !heads.length }]} style={artStyle(side)}>
     <div class="wrap prose-grid">
       {heads.length > 0 && <div class="prose-h"><span class="g-ic" aria-hidden="true" set:html={ic(strip(heads[0].title))} /><Head h={heads[0]} /></div>}

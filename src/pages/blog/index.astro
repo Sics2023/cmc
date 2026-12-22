@@ -4,6 +4,7 @@ import PostCard from '../../components/PostCard.astro';
 import BlogSide from '../../components/BlogSide.astro';
 import PageHero from '../../components/PageHero.astro';
 import { HERO_NOTE } from '../../lib/extra';
+import { BLOG_HERO } from '../../lib/pool';
 import { page, POSTS } from '../../lib/data';
 const p = page('blog'); const [a, b] = p.secs[0]; const by = (s: string) => POSTS.find((x) => x.slug === s);
 const listed = a.slugs.map((s: string, i: number) => ({ p: by(s), t: a.titles[i] })).filter((x: any) => x.p);
@@ -11,7 +12,7 @@ const extra = b.slugs.map((s: string, i: number) => ({ p: by(s), t: b.titles[i],
 const more = POSTS.filter((x) => !a.slugs.includes(x.slug) && !b.slugs.includes(x.slug));
 ---
 <Base title={p.title} desc={p.desc} art="blog">
-  <PageHero s={[]} art="blog" title="Blog" compact img3d="/v2/blog.webp" note={HERO_NOTE.blog} />
+  <PageHero s={[]} art="blog" title="Blog" vis={BLOG_HERO} note={HERO_NOTE.blog} />
   <section class="sec blog" data-blog>
     <div class="wrap">
       <form class="find" role="search" onsubmit="return false"><label for="q">Search</label><input id="q" type="search" placeholder="Search..." autocomplete="off" /></form>

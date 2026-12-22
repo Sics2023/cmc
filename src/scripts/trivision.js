@@ -47,10 +47,11 @@ export function trivision(root, reduced) {
 
   const paint = (i) => {
     root.style.setProperty('--h-fg', slides[i].fg); if (counter) counter.textContent = String(i + 1).padStart(2, '0');
+    root.querySelectorAll('.ha-slide').forEach((el, k) => el.classList.toggle('on', k === i));
     tabs.forEach((t, k) => { t.setAttribute('aria-pressed', String(k === i)); t.style.setProperty('--p', k === i ? progress.v : 0); });
   };
 
-  const gl = reduced ? null : canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+  const gl = reduced || !canvas ? null : canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   let api = null;
   if (gl) {
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
@@ -141,7 +142,7 @@ export function trivision(root, reduced) {
     let d = i - now(); if (d > count / 2) d -= count; if (d < -count / 2) d += count;
     if (!d) return;
     turn += d; progress.v = 0; paint(i);
-    if (api) api.turnTo(turn, from); else fallback.src = `/v2/${slides[i].a}.webp`;
+    if (api) api.turnTo(turn, from); else if (fallback) fallback.src = `/v2/${slides[i].a}.webp`;
     start();
   };
   const start = () => {

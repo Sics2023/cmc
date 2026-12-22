@@ -3,7 +3,7 @@ import { SITE } from '../lib/data';
 const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
 ---
 <footer class="foot">
-  <canvas class="foot-marbles" aria-hidden="true"></canvas>
+  <div class="foot-viz" aria-hidden="true"><canvas></canvas><div class="fv-react"></div></div>
   <div class="wrap foot-grid">
     <div class="foot-main">
       <img class="foot-logo" src="/v2/logo.webp" width="368" height="94" alt={SITE.name} loading="lazy" />

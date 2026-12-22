@@ -1,4 +1,5 @@
 ---
+import { tone } from '../lib/tone';
 import Base from '../layouts/Base.astro';
 import Quotes from '../components/Quotes.astro';
 import Logos from '../components/Logos.astro';
@@ -6,7 +7,7 @@ import PostCard from '../components/PostCard.astro';
 import Pic from '../components/Pic.astro';
 import Robot from '../components/Robot.astro';
 import Run from '../components/Run.astro';
-import { HOME_ICONS } from '../lib/pool';
+import { HOME_ICONS, HOME_CUTS, HOME_PHOTOS } from '../lib/pool';
 import { page, POSTS } from '../lib/data';
 import { artStyle, ART, type ArtKey } from '../lib/art';
 const p = page('index');
@@ -23,13 +24,11 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
 <Base title={p.title} desc={p.desc} art="google">
   <Robot />
 
-  <!-- 01 trivision billboard hero -->
-  <section class="hero" data-hero style={artStyle('google')} data-slides={JSON.stringify(arts.map((a) => ({ a, bg: ART[a].light, fg: '#2b1338' })))}>
-    <img class="hero-fallback" src="/v2/google.webp" width="1600" height="900" alt="" fetchpriority="high" />
-    <canvas aria-hidden="true"></canvas>
+  <!-- 01 hero: wide copy left; right, a person cut out over soft pastel shapes, one per slide -->
+  <section class="hero hero2" data-hero style={artStyle('google')} data-slides={JSON.stringify(arts.map((a) => ({ a, bg: ART[a].light, fg: '#2b1338' })))}>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <h1 class="hero-t" data-hero-title set:html={hero.title} />
+        <h1 class="hero-t" data-hero-title set:html={tone(hero.title)} />
         <div class="hero-tabs" role="group" aria-label="Slides">
           {slides.map((t: string, i: number) => <button data-go={i} aria-pressed={i === 0 ? 'true' : 'false'}><i></i><span set:html={t} /></button>)}
         </div>
@@ -41,6 +40,16 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
             <button class="hero-next" aria-label="Next slide"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
           </div>
         </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        {HOME_CUTS.map((c, i) => (
+          <div class:list={['ha-slide', { on: i === 0 }]} style={`--c1:${ART[arts[i]].light};--c2:${['#fbcfe8', '#bae6fd', '#ddd6fe', '#fecdd3'][i]};--c3:${['#ec4899', '#38bdf8', '#8b5cf6', '#fb7185'][i]}`}>
+            <span class="ha-blob"></span><span class="ha-circle"></span><span class="ha-dot d1"></span><span class="ha-dot d2"></span><span class="ha-grid"></span>
+            <img class="ha-person" src={`/v2/c/${c.id}.webp`} width={c.w} height={c.h} alt="" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} />
+            <img class="ha-ic a" src={`/v2/i/${HOME_ICONS[4 + i * 2]}.webp`} width="360" height="360" alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+            <img class="ha-ic b" src={`/v2/i/${HOME_ICONS[5 + i * 2]}.webp`} width="360" height="360" alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -75,7 +84,7 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
       </div>
       <div class="burn-copy">
         <p class="eyebrow" set:html={burn.eyebrow} />
-        <h2 data-fill set:html={burn.title} />
+        <h2 data-fill set:html={tone(burn.title)} />
         <p class="lede" set:html={burn.b[0].h} />
         <Run items={pts.b.map((x: any) => x.h)} cls="burn-run" />
       </div>
@@ -85,13 +94,13 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
   <!-- 04 expertise: six sets, one marble run -->
   <section class="exp" data-exp>
     <div class="exp-pin">
-      <div class="wrap exp-top"><h2 data-words set:html={g(s2, 'head').title} /><p class="exp-count" aria-hidden="true"><b>01</b> / {String(exp.length).padStart(2, '0')}</p></div>
+      <div class="wrap exp-top"><h2 data-words set:html={tone(g(s2, 'head').title)} /><p class="exp-count" aria-hidden="true"><b>01</b> / {String(exp.length).padStart(2, '0')}</p></div>
       <div class="exp-rail">
         <div class="exp-row">
           {exp.map((c, i) => (
             <article class="exp-p" style={artStyle(expArt[i])}>
               <a href={expHref[i]}>
-                <div class="exp-img"><img src={`/v2/${expArt[i]}-s.webp`} srcset={`/v2/${expArt[i]}-s.webp 800w, /v2/${expArt[i]}.webp 1600w`} sizes="420px" width="800" height="450" alt="" loading="lazy" /></div>
+                <div class="exp-img"><img src={`/v2/s/${HOME_PHOTOS[i]}-s.webp`} srcset={`/v2/s/${HOME_PHOTOS[i]}-s.webp 640w, /v2/s/${HOME_PHOTOS[i]}.webp 1200w`} sizes="420px" width="640" height="427" alt="" loading="lazy" /></div>
                 <div class="exp-b"><h3 set:html={c.title} /><p set:html={c.b[0].h} /><span class="exp-go" aria-hidden="true"></span></div>
               </a>
             </article>
@@ -108,7 +117,7 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
     <div class="wrap wins-grid">
       <div class="wins-img">{wins.map((w: any, i: number) => <figure class:list={{ on: i === 0 }}><Pic i={w.img} /></figure>)}</div>
       <div class="wins-b">
-        <h2 data-words set:html={wins[0].b.find((x: any) => x.t === 'h').h} />
+        <h2 data-words set:html={tone(wins[0].b.find((x: any) => x.t === 'h').h)} />
         <div class="copy">{wins[0].b.filter((x: any) => x.t === 'p').flatMap((x: any) => x.h.split(/(?:<br>\s*)+/)).map((t: string) => <p set:html={t} />)}</div>
         <div class="arrows"><button data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M19 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button><button data-next aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h14m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button></div>
       </div>
@@ -117,7 +126,7 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
 
   <!-- 06 case studies: draggable arc -->
   <section class="cases" data-arc>
-    <div class="wrap cases-h"><h2 data-words set:html={g(s4, 'head').title} />
+    <div class="wrap cases-h"><h2 data-words set:html={tone(g(s4, 'head').title)} />
       <div class="arrows"><button data-prev aria-label="Previous case"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M19 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button><button data-next aria-label="Next case"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h14m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button></div>
     </div>
     <div class="arc" tabindex="0" role="group" aria-label="Case Studies">
@@ -132,7 +141,7 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
   <!-- 08 journal -->
   <section class="sec news">
     <div class="wrap">
-      <h2 data-words set:html={g(s6, 'head').title} />
+      <h2 data-words set:html={tone(g(s6, 'head').title)} />
       <div class="posts three">{grid.slugs.map((s: string, i: number) => { const q = POSTS.find((x) => x.slug === s); return q && <PostCard p={{ ...q, author: '' }} title={grid.titles[i]} i={i} />; })}</div>
     </div>
   </section>

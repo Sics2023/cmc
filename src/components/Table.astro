@@ -6,7 +6,7 @@
  *  - cards:   three or more columns -> one white card per row, column names as labels
  */
 import Visual from './Visual.astro';
-import { artStyle, supportArt, type ArtKey } from '../lib/art';
+import { artStyle, supportArt, strip, type ArtKey } from '../lib/art';
 import { tableMode } from '../lib/layout';
 import { iconFor, svg } from '../lib/icons';
 import type { Visual as V } from '../lib/pool';
@@ -55,13 +55,16 @@ const num = (k: number) => String(k + 1).padStart(2, '0');
 
 {mode === 'cards' && (
   <div class={`tcards n${t.rows.length}`} data-deal>
-    {t.rows.map((r, k) => (
-      <article class="gcard" style={artStyle(supportArt(art, k))}>
+    {t.rows.map((r, k) => { const v = take(); return (
+      <article class:list={['gcard', { flip: !!v }]} style={artStyle(supportArt(art, k))} tabindex={v ? 0 : undefined}>
         <span class="g-ic" aria-hidden="true" set:html={ic(r.join(' '))} /><span class="row-n" aria-hidden="true">{num(k)}</span>
         <p class="lab" set:html={t.head[0]} />
         <h3 set:html={r[0]} />
         <dl>{r.slice(1).map((c, j) => <div><dt set:html={t.head[j + 1]} /><dd set:html={c} /></div>)}</dl>
-      </article>
-    ))}
+        {v && <Fragment>
+          <span class="tc-page p1" aria-hidden="true"></span><span class="tc-page p2" aria-hidden="true"></span>
+          <span class="tc-page tc-pic" aria-hidden="true"><Visual v={v} small /><b set:html={strip(r[0])} /></span>
+        </Fragment>}
+      </article>); })}
   </div>
 )}

@@ -1,11 +1,12 @@
 ---
+import { tone } from '../lib/tone';
 import Pic from './Pic.astro';
 const { title, imgs } = Astro.props as { title?: any; imgs: any[] };
 const name = (u: string) => u.split('/').pop()!.replace(/^[0-9a-f]{7}-|\.webp$/g, '').replace(/-/g, ' ');
 const half = Math.ceil(imgs.length / 2); const rows = imgs.length > 10 ? [imgs.slice(0, half), imgs.slice(half)] : [imgs];
 ---
 <section class="logos">
-  {title && <div class="wrap"><h2 class="logos-h" data-words set:html={title.title} />{title.b?.map((x: any) => <p set:html={x.h} />)}</div>}
+  {title && <div class="wrap"><h2 class="logos-h" data-words set:html={tone(title.title)} />{title.b?.map((x: any) => <p set:html={x.h} />)}</div>}
   {rows.map((r, k) => (
     <div class="mq" data-mq={k ? '1' : '-1'}>
       <ul>{r.map((x) => <li><Pic i={{ ...x, alt: x.alt || name(x.u) }} /></li>)}</ul>

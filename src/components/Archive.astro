@@ -4,10 +4,11 @@ import PageHero from './PageHero.astro';
 import PostCard from './PostCard.astro';
 import BlogSide from './BlogSide.astro';
 import { archiveNote } from '../lib/extra';
-const { title, posts, meta, kind = 'category', name = title } = Astro.props;
+const { title, posts, meta, kind = 'category', name = title, akey } = Astro.props;
+import { archiveHero } from '../lib/pool';
 ---
 <Base title={meta} art="blog">
-  <PageHero s={[]} art="blog" title={title} compact note={archiveNote(kind, name)} />
+  <PageHero s={[]} art="blog" title={title} vis={archiveHero(akey)} note={archiveNote(kind, name)} />
   {posts.length > 0 && <section class="sec blog"><div class="wrap"><div class="posts">{posts.map((p: any, i: number) => <PostCard p={p} i={i} />)}</div></div></section>}
   <BlogSide />
 </Base>

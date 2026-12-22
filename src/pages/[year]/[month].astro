@@ -4,4 +4,4 @@ import { months, monthName, POSTS, SITE } from '../../lib/data';
 export const getStaticPaths = () => months.map((m) => ({ params: { year: m.slice(0, 4), month: m.slice(5) }, props: { m } }));
 const { m } = Astro.props;
 ---
-<Archive kind="month" name={monthName(m)} title={monthName(m)} meta={`${monthName(m)} - ${SITE.name}`} posts={POSTS.filter((p) => p.iso.startsWith(m))} />
+<Archive akey={'m:' + m} kind="month" name={monthName(m)} title={monthName(m)} meta={`${monthName(m)} - ${SITE.name}`} posts={POSTS.filter((p) => p.iso.startsWith(m))} />

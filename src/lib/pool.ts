@@ -12,6 +12,8 @@ import type { ArtKey } from './art';
 import PHOTOS from '../data/photos.json';
 import CUTS from '../data/cutouts.json';
 import ICONS3D from '../data/icons3d.json';
+import COMPS from '../data/comps.json';
+import { CATS, TAGS, months } from './data';
 
 export type Visual = { type: 'img'; src: string; small: string; w: number; h: number; kind: '3d' | 'photo' } | { type: 'mock'; kind: ArtKey };
 
@@ -20,7 +22,12 @@ export const HOME_3D: ArtKey[] = ['google', 'search', 'branding', 'funnel', 'tra
 /** the blog index opens on this one */
 export const BLOG_3D: ArtKey = 'blog';
 /** 3D icons the home page shows itself */
-export const HOME_ICONS = ['rocket-violet-b', 'chart-sky-b'];
+export const HOME_ICONS = ['rocket-violet-b', 'chart-sky-b', 'chat-violet-d', 'bulb-pink-d',
+  'megaphone-pink-c', 'coin-sky-c', 'search-violet-c', 'cursor-pink-c', 'bulb-fuchsia-c', 'star-sky-c', 'target-rose-c', 'chart-violet-c'];
+/** stock photos for the home expertise cards, in card order: performance, SEO, paid ads, digital marketing, web, social */
+export const HOME_PHOTOS = ['a29da56619', '53828222b7', 'c64077879d', '5e89d564eb', 'b937d1860e', '66de44b2a6'];
+/** people cut out for the four home hero slides (Google Ads, Search & Display, Branding, Digital Marketing) */
+export const HOME_CUTS = [{ id: 'ecb66f5384', w: 617, h: 883 }, { id: '3168b62fd8', w: 804, h: 932 }, { id: 'fdfea2fc1c', w: 705, h: 857 }, { id: 'f594afd6ee', w: 566, h: 740 }];
 const ALL_3D: ArtKey[] = ['google', 'search', 'branding', 'funnel', 'performance', 'seo', 'paid', 'web', 'social', 'curious', 'contact', 'blog', 'track'];
 const MOCKS: ArtKey[] = ['performance', 'seo', 'paid', 'web', 'social', 'branding', 'funnel', 'google', 'search', 'curious', 'track', 'contact', 'blog'];
 const FIT: Record<ArtKey, string[]> = {
@@ -40,12 +47,25 @@ const FIT: Record<ArtKey, string[]> = {
 };
 const prio = (slug: string) => (/thank/.test(slug) ? 4 : /-in-/.test(slug) ? 3 : /(^|-)lp|landing|seo-services|real-estate/.test(slug) ? 2 : 1);
 
-const used = new Set<string>([...HOME_3D.map((k) => '3d:' + k), '3d:' + BLOG_3D, ...HOME_ICONS.map((k) => 'i:' + k)]);
+const used = new Set<string>([...HOME_3D.map((k) => '3d:' + k), '3d:' + BLOG_3D, ...HOME_ICONS.map((k) => 'i:' + k), ...HOME_PHOTOS.map((k) => 'p:' + k)]);
 const photos = PHOTOS as { id: string; topic: string; w: number; h: number }[];
 const img3d = (k: ArtKey): Visual => ({ type: 'img', src: `/v2/${k}.webp`, small: `/v2/${k}-s.webp`, w: 1600, h: 900, kind: '3d' });
 const imgPhoto = (p: { id: string; w: number; h: number }): Visual => ({ type: 'img', src: `/v2/s/${p.id}.webp`, small: `/v2/s/${p.id}-s.webp`, w: p.w, h: p.h, kind: 'photo' });
 
-function pick(want: Want, art: ArtKey): Visual | null {
+const comps = COMPS as { id: string; art: string }[];
+function pickPhoto(art: ArtKey): Visual | null {
+  const fit = FIT[art];
+  const p = photos.find((x) => !used.has('p:' + x.id) && fit.includes(x.topic)) ?? photos.find((x) => !used.has('p:' + x.id));
+  if (!p) return null; used.add('p:' + p.id); return imgPhoto(p);
+}
+function pickComp(art: ArtKey): Visual | null {
+  const c = comps.find((x) => x.art === art && !used.has('k:' + x.id)) ?? comps.find((x) => !used.has('k:' + x.id));
+  if (!c) return null; used.add('k:' + c.id); return { type: 'img', src: `/v2/k/${c.id}.webp`, small: `/v2/k/${c.id}-s.webp`, w: 900, h: 900, kind: '3d' };
+}
+function pick(want: Want, art: ArtKey, avoidShapes: string[] = []): Visual | null {
+  if (want === 'comp') return pickComp(art) ?? pick('icon', art, avoidShapes);
+  if (want === 'icon') { const [src] = pickIcons(art, 1, avoidShapes); return src ? { type: 'img', src, small: src, w: 360, h: 360, kind: '3d' } : null; }
+  if (want === 'photo') { const v = pickPhoto(art); if (v) return v; return pick('3d', art) ?? pickComp(art); }
   const order: Want[] = want === 'mock' ? ['mock', '3d', 'photo'] : want === '3d' ? ['3d', 'photo'] : ['photo', '3d'];
   for (const w of order) {
     if (w === 'mock') { const k = [art, ...MOCKS].find((x) => !used.has('m:' + x)); if (k) { used.add('m:' + k); return { type: 'mock', kind: k }; } }
@@ -61,7 +81,7 @@ function pick(want: Want, art: ArtKey): Visual | null {
 
 /* ---------- hero compositions: a photo or mockup, a cut-out person, floating 3D icons ---------- */
 export type Cut = { src: string; w: number; h: number };
-export type Hero = { variant: 'mock' | 'comp' | 'stack' | 'full'; main: Visual | null; back: Visual | null; cut: Cut | null; icons: string[] };
+export type Hero = { variant: 'mock' | 'comp' | 'stack' | 'full' | 'blog'; main: Visual | null; back: Visual | null; cut: Cut | null; icons: string[]; deco?: string[] };
 const ICON_FIT: Record<ArtKey, string[]> = {
   contact: ['phone', 'pin', 'chat', 'mail', 'headset'], web: ['code', 'cursor', 'phone', 'gear'], seo: ['search', 'chart', 'target', 'star'],
   search: ['search', 'cursor', 'chart'], performance: ['chart', 'target', 'rocket', 'coin'], paid: ['megaphone', 'coin', 'cursor', 'target'],
@@ -70,8 +90,8 @@ const ICON_FIT: Record<ArtKey, string[]> = {
 };
 const icons3d = ICONS3D as { id: string; shape: string }[];
 const cuts = CUTS as { id: string; w: number; h: number; tag: string }[];
-function pickIcons(art: ArtKey, n: number): string[] {
-  const out: string[] = [], shapes = new Set<string>();
+function pickIcons(art: ArtKey, n: number, avoid: string[] = []): string[] {
+  const out: string[] = [], shapes = new Set<string>(avoid.map((u) => u.split('/').pop()!.split('-')[0]));
   for (let k = 0; k < n; k++) {
     const ok = (x: { id: string; shape: string }) => !used.has('i:' + x.id) && !shapes.has(x.shape);
     const fit = ICON_FIT[art];
@@ -105,11 +125,21 @@ const order = PAGES.filter((p: any) => p.slug !== 'index' && p.slug !== 'blog').
 for (const { p } of order) {
   const { S, art, lastText, stage } = parts(p);
   const hero = stage ? pickHero(p.slug, art) : null;
-  const secs = S.map((s, i) => plan(s, i, i === lastText).wants.map((w) => pick(w, art)));
+  if (hero) hero.deco = pickIcons(art, 2, hero.icons);
+  const secs = S.map((s, i) => { const got: string[] = []; return plan(s, i, i === lastText).wants.map((w) => { const v = pick(w, art, got); if (v?.type === 'img' && w === 'icon') got.push(v.src); return v; }); });
   ALLOC.set(p.slug, { hero, secs });
 }
 
 export const allocFor = (slug: string): Alloc => ALLOC.get(slug) ?? { hero: null, secs: [] };
+
+/* blog index and archive pages: a hero like the home page, each with its own picture */
+export const BLOG_HERO: Hero = { variant: 'blog', main: null, back: null, cut: { src: '/v2/c/c28cacf349.webp', w: 1000, h: 682 }, icons: [`/v2/i/${HOME_ICONS[2]}.webp`, `/v2/i/${HOME_ICONS[3]}.webp`] };
+const ARCH = new Map<string, Hero>();
+for (const key of [...CATS.map((c) => 'c:' + c.slug), ...TAGS.map((t) => 't:' + t.slug), ...months.map((m) => 'm:' + m)]) {
+  const main = pickComp('blog') ?? pick('icon', 'blog');
+  ARCH.set(key, { variant: 'blog', main, back: null, cut: null, icons: pickIcons('blog', 2) });
+}
+export const archiveHero = (key: string): Hero | null => ARCH.get(key) ?? null;
 /** hands out a section's reserved images in the order its layout asks for them */
 export const taker = (list: (Visual | null)[] = []) => { let c = 0; return () => list[c++] ?? null; };
 export const stats = () => ({ used: used.size, photos: photos.length, photosUsed: [...used].filter((x) => x.startsWith('p:')).length });
