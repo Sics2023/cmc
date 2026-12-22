@@ -12,3 +12,6 @@ plan.webp: "Free business woman laptop plans" by unknown, CC0, https://www.rawpi
 screen.webp: "Coding Programming" by Startup Stock Photos, CC0, https://stocksnap.io/photo/coding-programming-SCC00WCQ3I
 studio.webp: "Woman Working" by Helena Lopes, CC0, https://stocksnap.io/photo/woman-working-8LHTBAZW32
 team.webp: "Team Meeting" by Startup Stock Photos, CC0, https://stocksnap.io/photo/team-meeting-VQXYE2ZEHC
+
+h-office, h-deal, h-strategy, h-review, h-duo, h-consult, h-ideas, h-growth, h-brandlady, h-market, h-happy, h-cafe: crops of images already used on cmcpros.in.
+Other h- files: square crops of the CC0 photos above.

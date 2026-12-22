@@ -52,5 +52,14 @@ const PEOPLE: Record<ArtKey, string[]> = {
   curious: ['studio', 'team', 'notes'], contact: ['laptop', 'phone', 'team'], blog: ['desk', 'focus', 'laptop'], track: ['team', 'studio', 'notes'],
 };
 export const peopleFor = (a: ArtKey) => PEOPLE[a];
+const HERO: Record<ArtKey, string[]> = {
+  web: ['duo', 'consult', 'screen', 'office', 'pair'], branding: ['brandlady', 'ideas', 'brainstorm', 'plan'],
+  seo: ['growth', 'focus', 'review', 'desk'], search: ['growth', 'review', 'focus'],
+  performance: ['consult', 'numbers', 'review', 'growth'], social: ['phone', 'happy', 'cafe', 'laptop'],
+  paid: ['market', 'numbers', 'deal', 'consult'], google: ['market', 'deal', 'numbers'],
+  funnel: ['strategy', 'ideas', 'team', 'market'], curious: ['office', 'team', 'strategy', 'happy'],
+  contact: ['laptop', 'deal', 'phone'], track: ['strategy', 'notes', 'ideas'], blog: ['desk', 'focus', 'cafe'],
+};
+export const heroPhoto = (a: ArtKey, slug: string) => { const l = HERO[a]; const h = [...slug].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 7); return `/people/h-${l[h % l.length]}.webp`; };
 export const artStyle = (a: ArtKey) => `--ac:${ART[a].bg};--ac-fg:${ART[a].fg};--ac-deep:${ART[a].deep}`;
 export const strip = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/\s+/g, ' ').trim();

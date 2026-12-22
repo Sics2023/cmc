@@ -6,9 +6,11 @@ const plain = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
 export function explode(b: B[]): B[][] {
   const chunks: B[][] = [[]];
   let seenHead = false, inForm = false;
-  for (const x of b) {
+  const lastField = b.map((x) => x.t).lastIndexOf('field');
+  for (const [i, x] of b.entries()) {
     if (x.t === 'field') inForm = true;
     if (x.t === 'h' && x.l <= 2) { if (seenHead && !(chunks.length === 1 && !inForm)) chunks.push([]); seenHead = true; }
+    else if (x.t === 'h' && seenHead && i > lastField && chunks.at(-1)!.some((y) => y.t === 'a')) chunks.push([]);
     chunks.at(-1)!.push(x);
   }
   return chunks.map((c) => {
