@@ -1,0 +1,8 @@
+---
+/** One body block of a section: a paragraph group, a list of points or a button. */
+import Atoms from './Atoms.astro';
+import Btn from './Btn.astro';
+import Run from './Run.astro';
+const { b } = Astro.props as { b: any };
+---
+{b.k === 'text' ? <div class="copy"><Atoms b={b.b} /></div> : b.k === 'list' ? (b.items.length === 1 ? <p class="lede" set:html={b.items[0]} /> : <Run items={b.items} />) : b.k === 'btn' ? <Btn {...b} /> : null}

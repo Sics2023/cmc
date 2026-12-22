@@ -1,43 +1,78 @@
 ---
 /**
- * Page opening. Copy always sits on clean colour on the left; the right holds an animated stage:
- *   clip  — a looping 3D render of the page's scene (main pages)
- *   zoom  — the still slowly breathing in and out
- *   tilt  — the still turning towards the pointer and floating
- *   orbit — the still in a porthole with a marble circling it
+ * Page opening. Copy on the left; on the right a composition the allocator reserved for this page alone:
+ *   mock  — a live UI mockup with floating 3D icons
+ *   comp  — a cut-out person standing in front of an arched photo, 3D icons floating round them
+ *   stack — two photos overlapping, 3D icons on the corners
+ *   full  — the photo fills the hero behind a plum-to-pink wash, white copy, glass icon cards
  * Pages with a form put the form on the right instead. The first heading becomes the h1.
  */
 import Atoms from './Atoms.astro';
 import Btn from './Btn.astro';
 import Form from './Form.astro';
 import Pic from './Pic.astro';
-import Mockup from './Mockup.astro';
+import Visual from './Visual.astro';
 import { artStyle, strip, type ArtKey } from '../lib/art';
-const { s, art, title, strip: top, compact, slug = '' } = Astro.props as { s: any[]; art: ArtKey; title?: string; strip?: any[]; compact?: boolean; slug?: string };
+import { iconFor, svg } from '../lib/icons';
+import type { Hero } from '../lib/pool';
+const { s, art, title, strip: top, compact, vis, img3d, note } = Astro.props as { s: any[]; art: ArtKey; title?: string; strip?: any[]; compact?: boolean; slug?: string; vis?: Hero | null; img3d?: string; note?: string };
 const heads = s.filter((b) => b.k === 'head'); const h1 = title ? null : heads[0]; const rest = s.filter((b) => b !== h1 && b.k !== 'img' && b.k !== 'gallery' && b.k !== 'imgbox' && b.k !== 'form');
 const form = s.find((b) => b.k === 'form'); const imgs = form ? s.filter((b) => b.k === 'img').flatMap((b) => b.imgs).filter((x: any) => !/mind-lgo/.test(x.u)) : [];
 const badges = (top || []).flatMap((b: any) => (b.k === 'img' || b.k === 'logos' ? b.imgs : [])).filter((x: any) => !/mind-lgo|wbsite\.cmc/i.test(x.u));
 const n = strip(title || h1?.title).length; const size = n < 28 ? 'xl' : n < 70 ? 'lg' : 'md';
-const FX = ['zoom', 'tilt'] as const;
-const hash = [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
-const fx = FX[hash % FX.length];
-const MOCK = ['performance', 'seo', 'search', 'paid', 'google', 'web', 'funnel', 'branding', 'social'];
-const useMock = MOCK.includes(art) && (!/-in-/.test(slug) || hash % 2 === 0);
+const h = !compact && !form ? vis : null;
+const full = h?.variant === 'full' && h.main?.type === 'img';
+const words = strip(title || h1?.title || '');
+const glass = [iconFor(words, 'spark'), 'trend', 'shield'].filter((x, k, a) => a.indexOf(x) === k).slice(0, 2);
+const fullSrc = full && h!.main!.type === 'img' ? h!.main!.src : '';
 ---
-<section class:list={['phero', `t-${size}`, { compact, hasform: !!form, split: !compact && !form }]} style={artStyle(art)} data-phero>
-  {compact && <figure class="phero-card" data-slats><img src={`/art/${art}.webp`} width="1600" height="900" alt="" fetchpriority="high" /></figure>}
+<section class:list={['phero', `t-${size}`, { compact, hasform: !!form, split: !compact && !form, full, bare: !compact && !form && !h }]} style={artStyle(art)} data-phero>
+  {full && <div class="phero-bg" aria-hidden="true"><img src={fullSrc} width="1200" height="800" alt="" fetchpriority="high" /></div>}
+  {compact && img3d && <figure class="phero-card"><img src={img3d} width="1600" height="900" alt="" fetchpriority="high" /></figure>}
   <div class="wrap phero-in">
     {top && top.length > 0 && <div class="phero-strip">{top.map((b) => b.k === 'head' ? <p class="eyebrow" set:html={b.title || b.b?.[0]?.h} /> : b.k === 'list' ? b.items.map((x: string) => <p set:html={x} />) : b.k === 'text' ? b.b.map((x: any) => <p set:html={x.h} />) : null)}</div>}
     <div class="phero-c">
       {h1?.eyebrow && <p class="eyebrow" set:html={h1.eyebrow} />}
       <h1 data-chars set:html={title || h1?.title} />
       {h1?.b?.length > 0 && <div class="lede"><Atoms b={h1.b} start={2} /></div>}
-      {rest.map((b) => b.k === 'head' ? <p class="phero-sub" set:html={b.title || b.b?.[0]?.h} /> : b.k === 'text' ? <div class="copy"><Atoms b={b.b} start={2} /></div> : b.k === 'list' ? <ul class="chips">{b.items.map((x: string) => <li set:html={x} />)}</ul> : b.k === 'btn' ? <Btn {...b} /> : null)}
+      {note && <p class="lede hero-note">{note}</p>}
+      {rest.map((b) => b.k === 'head' ? <p class="phero-sub" set:html={b.title || b.b?.[0]?.h} /> : b.k === 'text' ? <div class="copy"><Atoms b={b.b} start={2} /></div> : b.k === 'list' ? <ul class="chips">{b.items.map((x: string) => <li><span class="ic" set:html={svg(iconFor(x, 'check'))} /><span set:html={x} /></li>)}</ul> : b.k === 'btn' ? <Btn {...b} /> : null)}
     </div>
     {form && <div class="phero-form" id="form"><Form fields={form.fields} submit={form.submit} id="top-form" />{imgs.length > 0 && <div class="badges">{imgs.map((x: any) => <Pic i={x} />)}</div>}</div>}
-    {!compact && !form && (useMock
-        ? <div class="stage" data-stage="mockup"><Mockup kind={art} /></div>
-        : <div class={`stage stage-3d fx-${fx}`} data-stage={fx} aria-hidden="true"><div class="stage-frame"><img src={`/art/${art}.webp`} srcset={`/art/${art}-s.webp 800w, /art/${art}.webp 1600w`} sizes="(max-width: 900px) 90vw, 46vw" width="1600" height="900" alt="" fetchpriority="high" /></div>{fx === 'orbit' && <svg class="stage-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" /></svg>}<img class="stage-ball" src="/art/ball.webp" width="64" height="64" alt="" /></div>)}
+
+    {h?.variant === 'mock' && (
+      <div class="comp comp-mock" data-comp aria-hidden="true">
+        <div class="comp-blob" data-depth="10"></div>
+        <div class="comp-main" data-depth="-8"><Visual v={h.main} eager /></div>
+        {h.icons.map((src, k) => <img class={`comp-ic ci${k + 1}`} src={src} width="320" height="320" alt="" data-depth={String(26 + k * 14)} />)}
+      </div>
+    )}
+
+    {h?.variant === 'comp' && (
+      <div class="comp comp-cut" data-comp aria-hidden="true">
+        <div class="comp-arch" data-depth="8"><Visual v={h.main} eager /></div>
+        <svg class="comp-ring" viewBox="0 0 200 200" data-depth="14"><circle cx="100" cy="100" r="96" /></svg>
+        {h.cut && <img class="comp-person" src={h.cut.src} width={h.cut.w} height={h.cut.h} alt="" fetchpriority="high" data-depth="-6" />}
+        {h.icons.map((src, k) => <img class={`comp-ic ci${k + 1}`} src={src} width="320" height="320" alt="" data-depth={String(24 + k * 12)} />)}
+        <span class="comp-glass g1" data-depth="30"><i set:html={svg(glass[0])} /><b></b><b></b></span>
+      </div>
+    )}
+
+    {h?.variant === 'stack' && (
+      <div class="comp comp-stack" data-comp aria-hidden="true">
+        <div class="comp-back" data-depth="10"><Visual v={h.back ?? h.main} small /></div>
+        <div class="comp-front" data-depth="-8"><Visual v={h.back ? h.main : null} eager /></div>
+        {h.icons.map((src, k) => <img class={`comp-ic ci${k + 1}`} src={src} width="320" height="320" alt="" data-depth={String(26 + k * 14)} />)}
+        <span class="comp-glass g2" data-depth="30"><i set:html={svg(glass[0])} /><b></b><b></b></span>
+      </div>
+    )}
+
+    {full && (
+      <div class="comp comp-full" data-comp aria-hidden="true">
+        {glass.map((g, k) => <span class={`comp-glass big g${k + 1}`} data-depth={String(18 + k * 12)}><i set:html={svg(g)} /><b></b><b></b></span>)}
+        {h!.icons.map((src, k) => <img class={`comp-ic ci${k + 1}`} src={src} width="320" height="320" alt="" data-depth={String(30 + k * 14)} />)}
+      </div>
+    )}
   </div>
 </section>
 {badges.length > 0 && <div class="wrap trustbar"><ul>{badges.map((x: any) => <li><Pic i={x} eager /></li>)}</ul></div>}

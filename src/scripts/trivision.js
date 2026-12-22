@@ -95,7 +95,7 @@ export function trivision(root, reduced) {
           gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
           res();
         };
-        im.onerror = res; im.src = `/art/${s.a}.webp`;
+        im.onerror = res; im.src = `/v2/${s.a}.webp`;
       });
       return ready;
     });
@@ -141,7 +141,7 @@ export function trivision(root, reduced) {
     let d = i - now(); if (d > count / 2) d -= count; if (d < -count / 2) d += count;
     if (!d) return;
     turn += d; progress.v = 0; paint(i);
-    if (api) api.turnTo(turn, from); else fallback.src = `/art/${slides[i].a}.webp`;
+    if (api) api.turnTo(turn, from); else fallback.src = `/v2/${slides[i].a}.webp`;
     start();
   };
   const start = () => {

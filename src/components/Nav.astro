@@ -1,6 +1,8 @@
 ---
 import { SITE } from '../lib/data';
 import { artStyle } from '../lib/art';
+import { svg } from '../lib/icons';
+const MICO: Record<string, string> = { web: 'code', branding: 'bulb', seo: 'search', performance: 'trend', social: 'heart', paid: 'megaphone', funnel: 'layers', google: 'megaphone' };
 const path = Astro.url.pathname;
 const active = (h: string, sub?: boolean) => h === path || (sub && /-agency(-in-[a-z-]+)?\/$/.test(path) && !path.startsWith('/about')) || (h === '/blog/' && /^\/(category|tag|20\d\d)/.test(path));
 const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
@@ -8,7 +10,7 @@ const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noo
 <header class="nav" data-nav>
   <div class="nav-cap">
     <div class="nav-row">
-      <a class="nav-logo" href="/" aria-label={SITE.name}><img src="/art/logo.webp" width="368" height="94" alt={SITE.name} /></a>
+      <a class="nav-logo" href="/" aria-label={SITE.name}><img src="/v2/logo.webp" width="368" height="94" alt={SITE.name} /></a>
       <nav class="nav-links" aria-label="Main">
         <ul>
           {SITE.nav.map((n) => (
@@ -18,9 +20,9 @@ const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noo
             </li>
           ))}
         </ul>
-        <img class="nav-marble" src="/art/ball.webp" width="14" height="14" alt="" />
+        <img class="nav-marble" src="/v2/ball.webp" width="14" height="14" alt="" />
       </nav>
-      <button class="nav-ball" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><img src="/art/ball.webp" width="44" height="44" alt="" /><i></i><i></i></button>
+      <button class="nav-ball" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><img src="/v2/ball.webp" width="44" height="44" alt="" /><i></i><i></i></button>
     </div>
     <div class="nav-mega" id="mega">
       <div>
@@ -28,8 +30,9 @@ const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noo
           {SITE.services.map((s) => (
             <li style={artStyle(s.a)}>
               <a href={s.h}>
-                <span class="mega-img"><img src={`/art/${s.a}-s.webp`} width="800" height="450" alt="" loading="lazy" /></span>
+                <span class="g-ic" aria-hidden="true" set:html={svg(MICO[s.a] ?? 'spark')} />
                 <span class="mega-t">{s.t}</span>
+                <span class="mega-go" aria-hidden="true" set:html={svg('arrow')} />
               </a>
             </li>
           ))}

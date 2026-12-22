@@ -5,6 +5,8 @@ import Logos from '../components/Logos.astro';
 import PostCard from '../components/PostCard.astro';
 import Pic from '../components/Pic.astro';
 import Robot from '../components/Robot.astro';
+import Run from '../components/Run.astro';
+import { HOME_ICONS } from '../lib/pool';
 import { page, POSTS } from '../lib/data';
 import { artStyle, ART, type ArtKey } from '../lib/art';
 const p = page('index');
@@ -13,7 +15,7 @@ const hero = s0[0]; const g = (s: any[], k: string) => s.find((b) => b.k === k);
 const slides = hero.b[0].h.split('<br>').map((x: string) => x.trim());
 const arts: ArtKey[] = ['google', 'search', 'branding', 'funnel'];
 const trust = g(s1, 'trusted').b.map((x: any) => x.h); const burn = g(s1, 'head'); const pts = g(s1, 'imgbox');
-const exp = s2.filter((b) => b.k === 'card'); const expArt: ArtKey[] = ['performance', 'seo', 'paid', 'funnel', 'web', 'social'];
+const exp = s2.filter((b) => b.k === 'card'); const expArt: ArtKey[] = ['performance', 'seo', 'paid', 'curious', 'web', 'social'];
 const expHref = ['/performance-marketing-agency/', '/seo-agency/', '/paid-ads-agency/', '/digital-marketing-agency/', '/web-development-agency/', '/social-media-marketing-agency/'];
 const wins = g(s3, 'slides').items; const cases = g(s4, 'slides').items;
 const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.webp`;
@@ -23,7 +25,7 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
 
   <!-- 01 trivision billboard hero -->
   <section class="hero" data-hero style={artStyle('google')} data-slides={JSON.stringify(arts.map((a) => ({ a, bg: ART[a].light, fg: '#2b1338' })))}>
-    <img class="hero-fallback" src="/art/google.webp" width="1600" height="900" alt="" fetchpriority="high" />
+    <img class="hero-fallback" src="/v2/google.webp" width="1600" height="900" alt="" fetchpriority="high" />
     <canvas aria-hidden="true"></canvas>
     <div class="wrap hero-in">
       <div class="hero-copy">
@@ -59,21 +61,23 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
       <div class="t-person"><img src={badge('person')} width="420" height="601" alt="" loading="lazy" data-rise /></div>
       <div class="t-rate"><h3 set:html={trust[2]} /></div>
       <div class="t-traf"><div><h3 set:html={trust[3]} /><p class="num" data-count set:html={trust[4]} /><p set:html={trust[5]} /></div>
-        <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true" data-graph><defs><clipPath id="graph-done"><rect x="0" y="-20" width="600" height="300" /></clipPath></defs><path clip-path="url(#graph-done)" d="M0 238C60 232 84 196 140 200S210 232 262 170S330 120 380 138S458 118 492 66S560 30 600 14" fill="none" /></svg><img class="t-ball" src="/art/ball.webp" width="44" height="44" alt="" loading="lazy" /></div>
+        <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true" data-graph><defs><clipPath id="graph-done"><rect x="0" y="-20" width="600" height="300" /></clipPath></defs><path clip-path="url(#graph-done)" d="M0 238C60 232 84 196 140 200S210 232 262 170S330 120 380 138S458 118 492 66S560 30 600 14" fill="none" /></svg><img class="t-ball" src="/v2/ball.webp" width="44" height="44" alt="" loading="lazy" /></div>
     </div>
   </section>
 
-  <!-- 03 burn your competition -->
-  <section class="burn">
-    <div class="wrap">
-      <p class="eyebrow" set:html={burn.eyebrow} />
-      <h2 data-fill set:html={burn.title} />
-    </div>
-    <div class="burn-stage" data-grow style={artStyle('track')}>
-      <img src="/art/track.webp" width="1600" height="900" alt="" loading="lazy" />
-      <div class="burn-in">
+  <!-- 03 burn your competition: framed picture left, copy and points right -->
+  <section class="burn burn2" style={artStyle('track')}>
+    <div class="wrap burn-grid">
+      <div class="burn-media">
+        <figure class="burn-img" data-reveal="wipe"><img src="/v2/track.webp" width="1600" height="900" alt="" loading="lazy" /></figure>
+        <img class="burn-ic b1" src={`/v2/i/${HOME_ICONS[0]}.webp`} width="360" height="360" alt="" loading="lazy" />
+        <img class="burn-ic b2" src={`/v2/i/${HOME_ICONS[1]}.webp`} width="360" height="360" alt="" loading="lazy" />
+      </div>
+      <div class="burn-copy">
+        <p class="eyebrow" set:html={burn.eyebrow} />
+        <h2 data-fill set:html={burn.title} />
         <p class="lede" set:html={burn.b[0].h} />
-        <ul>{pts.b.map((x: any) => <li><img src="/art/ball.webp" width="34" height="34" alt="" loading="lazy" /><span set:html={x.h} /></li>)}</ul>
+        <Run items={pts.b.map((x: any) => x.h)} cls="burn-run" />
       </div>
     </div>
   </section>
@@ -87,14 +91,14 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
           {exp.map((c, i) => (
             <article class="exp-p" style={artStyle(expArt[i])}>
               <a href={expHref[i]}>
-                <div class="exp-img"><img src={`/art/${expArt[i]}-s.webp`} srcset={`/art/${expArt[i]}-s.webp 800w, /art/${expArt[i]}.webp 1600w`} sizes="420px" width="800" height="450" alt="" loading="lazy" /></div>
+                <div class="exp-img"><img src={`/v2/${expArt[i]}-s.webp`} srcset={`/v2/${expArt[i]}-s.webp 800w, /v2/${expArt[i]}.webp 1600w`} sizes="420px" width="800" height="450" alt="" loading="lazy" /></div>
                 <div class="exp-b"><h3 set:html={c.title} /><p set:html={c.b[0].h} /><span class="exp-go" aria-hidden="true"></span></div>
               </a>
             </article>
           ))}
           <svg class="exp-track" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="run-done"><rect x="0" y="-200" width="0" height="700" /></clipPath></defs><path class="bg" /><g clip-path="url(#run-done)"><path class="fg" /></g></svg>
         </div>
-        <img class="exp-ball" src="/art/ball.webp" width="56" height="56" alt="" loading="lazy" />
+        <img class="exp-ball" src="/v2/ball.webp" width="56" height="56" alt="" loading="lazy" />
       </div>
     </div>
   </section>

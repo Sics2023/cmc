@@ -21,14 +21,20 @@ npm run preview   # serves dist/
 | Blog posts | `src/data/posts.json` |
 | Menu, footer, contact links | `src/lib/data.ts` |
 | Colours and artwork per subject | `src/lib/art.ts` |
-| Page layouts for each kind of content | `src/components/Section.astro` |
+| Page layouts for each kind of content | `src/components/Section.astro`, chosen in `src/lib/layout.ts` |
+| Which image goes where (every image used once, site-wide) | `src/lib/pool.ts` |
+| Hero compositions (mockup, cut-out person, photo stacks, full photo) | `src/components/PageHero.astro` |
+| Icons and the words that pick them | `src/lib/icons.ts` |
+| Hero descriptions added for Contact, Blog and archives (not from cmcpros.in) | `src/lib/extra.ts` |
 | Hero billboard (WebGL) | `src/scripts/trivision.js` |
-| All other motion | `src/scripts/main.js` |
+| All other motion | `src/scripts/main.js`, `src/scripts/v3.js` (reveals, scroll presenter, typed hero labels) |
 | Site images | `public/media/` |
-| Colours, fonts, shadows | `src/styles/theme.css` (pink, sky and violet; loaded last) |
+| Colours, fonts, shadows | `src/styles/theme.css` (pink, sky and violet), `src/styles/v3.css` (cards, collages, presenter, heroes; loaded last) |
 | Code-drawn UI mockups | `src/components/Mockup.astro`, `src/styles/mockup.css` |
 | Home page guide robot | `src/components/Robot.astro` |
-| 3D artwork | `public/art/`, rendered with Blender from `tools/scenes.py` + `tools/scenes-pink.py` |
+| 3D scenes | `public/v2/`, rendered with Blender from `tools/scenes.py` + `tools/scenes-pink.py` |
+| 3D icons (transparent) | `public/v2/i/`, rendered with Blender from `tools/icons3d.py` |
+| Stock photos and cut-outs | `public/v2/s/`, `public/v2/c/`; all CC0 from Wikimedia Commons, sources in `tools/photo-sources.json` |
 
 URLs match the current site, so existing links and search rankings carry over.
 

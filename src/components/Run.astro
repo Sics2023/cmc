@@ -1,0 +1,6 @@
+---
+/** A list of points, each with an icon picked from its own words. */
+import { iconFor, svg } from '../lib/icons';
+const { items, cls = '' } = Astro.props as { items: string[]; cls?: string };
+---
+<ul class:list={['run ico-run', cls]}>{items.map((x) => <li><span class="ic" set:html={svg(iconFor(x, 'check'))} /><span class="t" set:html={x} /></li>)}</ul>

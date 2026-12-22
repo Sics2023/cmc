@@ -33,7 +33,7 @@ h3, .rows h3, .faq h3, .slide-b h3, .card h3, .n1 .card h3, .post h3 { font-size
 .lede, .phero-sub, .state-sub { font-size: var(--lede); line-height: 1.6; letter-spacing: -.005em; font-weight: 440; }
 .phero-sub, .state-sub { font-weight: 560; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .72rem; font-weight: 650; letter-spacing: .22em; text-transform: uppercase; line-height: 1.5; margin-bottom: 16px; }
-.eyebrow::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: url(/art/ball.webp) center / contain; }
+.eyebrow::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: url(/v2/ball.webp) center / contain; }
 .head { margin-bottom: clamp(24px, 2.6vw, 40px); }
 .head.row { margin-bottom: clamp(28px, 3.6vw, 56px); }
 .head-p { margin-top: 16px; }

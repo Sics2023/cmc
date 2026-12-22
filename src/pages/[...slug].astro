@@ -6,7 +6,9 @@ import Atoms from '../components/Atoms.astro';
 import PostCard from '../components/PostCard.astro';
 import Pic from '../components/Pic.astro';
 import { PAGES, POSTS, CATS } from '../lib/data';
-import { sections } from '../lib/compose';
+import { parts } from '../lib/page';
+import { allocFor } from '../lib/pool';
+import { HERO_NOTE } from '../lib/extra';
 import { artFor, artStyle, type ArtKey } from '../lib/art';
 export function getStaticPaths() {
   return [
@@ -15,45 +17,22 @@ export function getStaticPaths() {
   ];
 }
 const { p, post, i: pi = 0 } = Astro.props as any;
-let S: any[][] = [], hero: any[] = [], top: any[] = [], legal: any[] | null = null, art: ArtKey = 'curious', title: string | undefined;
-if (p) {
-  art = artFor(p.slug); S = sections(p);
-  if (/^(privacy|terms)/.test(p.slug)) { legal = p.secs.flat().filter((b) => b.k === 'text').flatMap((b) => b.b); title = p.slug.startsWith('privacy') ? 'Privacy Policy' : 'Terms & Conditions'; S = []; }
-  else {
-    // landing pages: a slim partner strip sits above the section that holds the form
-    if (S[1]?.some((b) => b.k === 'form') && !S[0].some((b) => b.k === 'form') && /lp|seo-services|real-estate|best-digital/.test(p.slug)) top = S.shift()!;
-    hero = S.shift()!;
-    // contact: the title opens the page; the form, map and details follow as their own section
-    if (hero.some((b) => b.k === 'info')) { S.unshift(hero.slice(1)); hero = [hero[0]]; }
-    if (!hero.some((b) => b.k === 'head')) { top = [...top, ...hero]; hero = S.shift()!; }
-    if (!hero.some((b) => b.k === 'head')) {
-      const t = hero.find((b) => b.k === 'text' && b.b.some((x: any) => x.t === 'h')); const x = t?.b.find((x: any) => x.t === 'h');
-      if (x) hero = [{ k: 'head', title: x.h, eyebrow: t.b.slice(0, t.b.indexOf(x)).map((y: any) => y.h).join(' ') || undefined, b: t.b.slice(t.b.indexOf(x) + 1) }, ...hero.filter((b) => b !== t)];
-    } else {
-      // a line that leads into the main title ("Are you looking for a…") reads as its eyebrow
-      const m = hero.findIndex((b) => b.k === 'head' && b.l === 1);
-      if (m > 0) { const lead = hero.slice(0, m); const l = lead.filter((b) => b.k === 'head'); hero = [{ ...hero[m], eyebrow: l.map((b) => b.title).join(' ') || undefined }, ...lead.filter((b) => b.k !== 'head'), ...hero.slice(m + 1)]; }
-      const f = hero.find((b) => b.k === 'head'); if (f && !f.title && f.b?.length) { f.title = f.b[0].h; f.b = f.b.slice(1); }
-    }
-  }
-  // anything the opening set does not show itself moves to its own section directly below
-  const rest = hero.filter((b) => !['head', 'text', 'list', 'btn', 'form', 'img', 'gallery', 'imgbox'].includes(b.k) && !(p.slug.startsWith('about') && b.k === 'logos'));
-  if (rest.length) { hero = hero.filter((b) => !rest.includes(b)); S.unshift(rest); }
-}
+let S: any[][] = [], hero: any[] = [], top: any[] = [], legal: any[] | null = null, art: ArtKey = 'curious', title: string | undefined, lastText: number | undefined;
+if (p) ({ S, hero, top, legal, title, art, lastText } = parts(p));
+const alloc = p ? allocFor(p.slug) : null;
 const isAbout = p?.slug.startsWith('about');
 const POOL: ArtKey[] = ['google', 'paid', 'performance', 'branding', 'search', 'funnel'];
 if (post) art = POOL[pi % POOL.length];
 const rel = post ? POSTS.filter((x) => x.slug !== post.slug && x.cats.some((c: string) => post.cats.includes(c))).slice(0, 3) : [];
 if (post && !rel.length) rel.push(...POSTS.filter((x) => x.slug !== post.slug && x.cats.includes('blog')).slice(0, 3));
 const cat = (s: string) => CATS.find((c) => c.slug === s);
-const lastText = S.map((s, k) => (s.some((b) => b.k === 'cities') ? -1 : k)).filter((k) => k >= 0).at(-1);
 ---
 {p && (
   <Base title={p.title} desc={p.desc} art={art} noindex={/thank-you/.test(p.slug)}>
-    {isAbout ? <PageHero s={hero.filter((b) => b.k !== 'logos')} art={art} strip={[]} slug={p.slug} /> : <PageHero s={hero} art={art} title={title} strip={top} compact={!!legal} slug={p.slug} />}
+    {isAbout ? <PageHero s={hero.filter((b) => b.k !== 'logos')} art={art} strip={[]} slug={p.slug} vis={alloc?.hero} /> : <PageHero s={hero} art={art} title={title} strip={top} compact={!!legal} slug={p.slug} vis={alloc?.hero} note={HERO_NOTE[p.slug]} />}
     {isAbout && <div class="wrap trustbar"><ul>{hero.filter((b) => b.k === 'logos').flatMap((b) => b.imgs).map((x: any) => <li><Pic i={x} /></li>)}</ul></div>}
     {legal && <section class="sec legal"><div class="wrap copy"><Atoms b={legal} start={2} /></div></section>}
-    {S.map((s, k) => <Section s={s} i={k} art={art} last={k === lastText} />)}
+    {S.map((s, k) => <Section s={s} i={k} art={art} last={k === lastText} vis={alloc?.secs[k]} />)}
   </Base>
 )}
 {post && (

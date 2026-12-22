@@ -4,4 +4,4 @@ import { CATS, POSTS, SITE } from '../../lib/data';
 export const getStaticPaths = () => CATS.map((c) => ({ params: { path: c.path.replace(/^\/category\/|\/$/g, '') }, props: { c } }));
 const { c } = Astro.props;
 ---
-<Archive title={`${c.name} category`} meta={`${c.name.replace('&amp;', '&')} - ${SITE.name}`} posts={POSTS.filter((p) => p.cats.includes(c.slug))} />
+<Archive kind="category" name={c.name} title={`${c.name} category`} meta={`${c.name.replace('&amp;', '&')} - ${SITE.name}`} posts={POSTS.filter((p) => p.cats.includes(c.slug))} />

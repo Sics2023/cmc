@@ -1,36 +1,39 @@
 ---
 /**
  * Data tables, redesigned by what they hold. Every cell's text is shown; only the layout changes.
- *  - steps:   phases or months -> a timeline the marble rolls down
- *  - compare: two columns ("what we do" / "why it matters") -> paired rows
- *  - cards:   three or more columns -> one card per row, with the column names as labels
+ *  - steps:   phases or months -> a photo fading into the page with the roadmap beside it
+ *  - compare: two columns ("what we do" / "why it matters") -> paired rows with numbered chips
+ *  - cards:   three or more columns -> one white card per row, column names as labels
  */
-import { artStyle, supportArt, strip, type ArtKey } from '../lib/art';
-const { t, art } = Astro.props as { t: { head: string[]; rows: string[][] }; art: ArtKey };
-const h = t.head.map(strip);
-const steps = /^(phase|month|step)/i.test(h[0]) || t.rows.every((r) => /^(phase|month|week)/i.test(strip(r[0])));
-const mode = steps ? 'steps' : t.head.length === 2 ? 'compare' : 'cards';
-const thumb = (k: number) => { const a = k % 2 ? supportArt(art, k) : art; return { src: `/art/${a}-s.webp`, w: 800, h: 450, ac: a }; };
+import Visual from './Visual.astro';
+import { artStyle, supportArt, type ArtKey } from '../lib/art';
+import { tableMode } from '../lib/layout';
+import { iconFor, svg } from '../lib/icons';
+import type { Visual as V } from '../lib/pool';
+const { t, art, take } = Astro.props as { t: { head: string[]; rows: string[][] }; art: ArtKey; take: () => V | null };
+const mode = tableMode(t);
+const ic = (x: string) => svg(iconFor(x));
+const num = (k: number) => String(k + 1).padStart(2, '0');
 ---
 {mode === 'steps' && (
   <div class="road" style={artStyle(art)}>
-    <figure class="road-img" aria-hidden="true"><img src={`/art/${art}.webp`} width="1600" height="900" alt="" loading="lazy" /></figure>
+    <figure class="road-img" aria-hidden="true"><Visual v={take()} /></figure>
     <div class="steps-wrap">
-    <img class="steps-ball" src="/art/ball.webp" width="44" height="44" alt="" loading="lazy" />
-    <ol class="steps" data-steps>
-      {t.rows.map((r) => (
-        <li>
-          <span class="steps-dot" aria-hidden="true"></span>
-          <div class="steps-card">
-            <p class="lab" set:html={t.head[0]} />
-            <h3 set:html={r[0]} />
-            {r.length > 2 && <p class="pill"><span set:html={t.head[1]} /> <b set:html={r[1]} /></p>}
-            <p class="lab" set:html={t.head.at(-1)} />
-            <p set:html={r.at(-1)} />
-          </div>
-        </li>
-      ))}
-    </ol>
+      <img class="steps-ball" src="/v2/ball.webp" width="44" height="44" alt="" loading="lazy" />
+      <ol class="steps" data-steps>
+        {t.rows.map((r) => (
+          <li>
+            <span class="steps-dot" aria-hidden="true" set:html={ic(r.join(' '))} />
+            <div class="steps-card gcard">
+              <p class="lab" set:html={t.head[0]} />
+              <h3 set:html={r[0]} />
+              {r.length > 2 && <p class="pill"><span set:html={t.head[1]} /> <b set:html={r[1]} /></p>}
+              <p class="lab" set:html={t.head.at(-1)} />
+              <p set:html={r.at(-1)} />
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </div>
 )}
@@ -39,26 +42,26 @@ const thumb = (k: number) => { const a = k % 2 ? supportArt(art, k) : art; retur
   <div class="cmp" style={artStyle(art)}>
     <p class="cmp-h" aria-hidden="true"><span set:html={t.head[0]} /><span set:html={t.head[1]} /></p>
     <ul>
-      {t.rows.map((r, k) => { const th = thumb(k); return (
-        <li>
-          <div class="cmp-a"><img src={th.src} width={th.w} height={th.h} alt="" loading="lazy" style={artStyle(th.ac)} /><h3><span class="vh" set:html={t.head[0] + ': '} /><Fragment set:html={r[0]} /></h3></div>
+      {t.rows.map((r, k) => (
+        <li class="gcard" style={artStyle(supportArt(art, k))}>
+          <div class="cmp-a"><span class="g-ic" aria-hidden="true" set:html={ic(r[0] + ' ' + r[1])} /><h3><span class="vh" set:html={t.head[0] + ': '} /><Fragment set:html={r[0]} /></h3></div>
           <i class="cmp-link" aria-hidden="true"></i>
           <p><span class="vh" set:html={t.head[1] + ': '} /><Fragment set:html={r[1]} /></p>
         </li>
-      ); })}
+      ))}
     </ul>
   </div>
 )}
 
 {mode === 'cards' && (
   <div class={`tcards n${t.rows.length}`} data-deal>
-    {t.rows.map((r, k) => { const th = thumb(k); return (
-      <article style={artStyle(k % 3 === 0 ? art : supportArt(art, k))}>
-        <img class="tcards-img" src={th.src} width={th.w} height={th.h} alt="" loading="lazy" />
+    {t.rows.map((r, k) => (
+      <article class="gcard" style={artStyle(supportArt(art, k))}>
+        <span class="g-ic" aria-hidden="true" set:html={ic(r.join(' '))} /><span class="row-n" aria-hidden="true">{num(k)}</span>
         <p class="lab" set:html={t.head[0]} />
         <h3 set:html={r[0]} />
         <dl>{r.slice(1).map((c, j) => <div><dt set:html={t.head[j + 1]} /><dd set:html={c} /></div>)}</dl>
       </article>
-    ); })}
+    ))}
   </div>
 )}

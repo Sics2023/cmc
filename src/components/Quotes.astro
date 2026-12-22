@@ -8,7 +8,7 @@ const { title, items } = Astro.props as { title?: any; items: any[] };
       {items.map((q, i) => <blockquote class:list={{ on: i === 0 }} id={`q${i}`}><p set:html={q.text} /></blockquote>)}
     </div>
     <div class="quotes-n">
-      {items.map((q, i) => <button aria-controls={`q${i}`} aria-pressed={i === 0 ? 'true' : 'false'}><img src="/art/ball.webp" width="22" height="22" alt="" loading="lazy" /><span>{q.co ? <><b set:html={q.name} /> <em set:html={q.co} /></> : <b set:html={q.name} />}</span></button>)}
+      {items.map((q, i) => <button aria-controls={`q${i}`} aria-pressed={i === 0 ? 'true' : 'false'}><img src="/v2/ball.webp" width="22" height="22" alt="" loading="lazy" /><span>{q.co ? <><b set:html={q.name} /> <em set:html={q.co} /></> : <b set:html={q.name} />}</span></button>)}
     </div>
   </div>
 </section>

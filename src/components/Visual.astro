@@ -1,0 +1,9 @@
+---
+/** Renders an image the site-wide allocator reserved: a 3D scene, a stock photo, or a live mockup. Renders nothing for null. */
+import Mockup from './Mockup.astro';
+import type { Visual } from '../lib/pool';
+const { v, small, cls = '', eager } = Astro.props as { v: Visual | null; small?: boolean; cls?: string; eager?: boolean };
+---
+{v && (v.type === 'mock'
+  ? <div class:list={['vis vis-mock', cls]}><Mockup kind={v.kind} /></div>
+  : <img class:list={['vis', `vis-${v.kind}`, cls]} src={small ? v.small : v.src} srcset={`${v.small} 640w, ${v.src} ${v.w}w`} sizes={small ? '(max-width: 760px) 90vw, 420px' : '(max-width: 860px) 92vw, 50vw'} width={v.w} height={v.h} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />)}

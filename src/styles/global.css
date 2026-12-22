@@ -48,7 +48,7 @@ h4 { font-size: 1.2em; line-height: 1.25; letter-spacing: -.015em; }
 .run > li, .ticks > li { position: relative; padding-left: 2.1em; }
 .run > li { padding-block: 1.05em; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 .run > li:last-child { border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
-.run > li::before, .ticks > li::before { content: ''; position: absolute; left: 0; top: 1.22em; width: 1.15em; height: 1.15em; background: url(/art/ball.webp) center / contain no-repeat; }
+.run > li::before, .ticks > li::before { content: ''; position: absolute; left: 0; top: 1.22em; width: 1.15em; height: 1.15em; background: url(/v2/ball.webp) center / contain no-repeat; }
 .ticks > li { padding-left: 1.5em; }
 .ticks > li + li { margin-top: .5em; }
 .ticks > li::before { top: .38em; width: .85em; height: .85em; }
@@ -60,7 +60,7 @@ h4 { font-size: 1.2em; line-height: 1.25; letter-spacing: -.015em; }
   line-height: 1.25; text-align: left; isolation: isolate; overflow: hidden; transition: padding .55s var(--out), color .3s;
 }
 .btn small { flex-basis: 100%; font-size: .8em; font-weight: 420; opacity: .85; margin-top: 3px; }
-.btn-m { position: absolute; right: 9px; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: url(/art/ball.webp) center / contain no-repeat; transition: right .65s var(--out), rotate .65s var(--out); }
+.btn-m { position: absolute; right: 9px; top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: url(/v2/ball.webp) center / contain no-repeat; transition: right .65s var(--out), rotate .65s var(--out); }
 .btn.still { padding-right: 28px; background: transparent; color: inherit; border: 1.5px solid; }
 @media (hover: hover) {
   .btn:not(.still):hover { padding: 13px 28px 13px 74px; }
@@ -118,7 +118,7 @@ h4 { font-size: 1.2em; line-height: 1.25; letter-spacing: -.015em; }
 
 @media (min-width: 1001px) {
   .nav-row { overflow: hidden; }
-  .nav-row::after { content: ''; position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; background: url(/art/ball.webp) center / contain; translate: 80px 0; rotate: 360deg; transition: translate .7s var(--out); pointer-events: none; }
+  .nav-row::after { content: ''; position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; background: url(/v2/ball.webp) center / contain; translate: 80px 0; rotate: 360deg; transition: translate .7s var(--out); pointer-events: none; }
   .nav.slim:not(.open, :hover, :focus-within) .nav-cap { width: 240px; }
   .nav.slim:not(.open, :hover, :focus-within) .nav-links { opacity: 0; visibility: hidden; translate: 30px 0; }
   .nav.slim:not(.open, :hover, :focus-within) .nav-row::after { translate: 0; rotate: var(--roll, 0deg); }

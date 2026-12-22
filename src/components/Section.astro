@@ -2,51 +2,63 @@
 import Atoms from './Atoms.astro';
 import Btn from './Btn.astro';
 import Pic from './Pic.astro';
-import Art from './Art.astro';
 import Form from './Form.astro';
 import Head from './Head.astro';
 import Logos from './Logos.astro';
 import Quotes from './Quotes.astro';
 import Table from './Table.astro';
-import Mockup from './Mockup.astro';
-import { classify } from '../lib/compose';
-import { ART, artStyle, supportArt, strip, type ArtKey } from '../lib/art';
-interface Props { s: any[]; i: number; art: ArtKey; last?: boolean }
-const { s, i, art, last } = Astro.props;
-const kind = classify(s);
+import Visual from './Visual.astro';
+import Guide from './Guide.astro';
+import Run from './Run.astro';
+import Block from './Block.astro';
+import { plan, ownCardImg } from '../lib/layout';
+import { artStyle, supportArt, strip, type ArtKey } from '../lib/art';
+import { taker, type Visual as V } from '../lib/pool';
+import { iconFor, svg } from '../lib/icons';
+import { SITE } from '../lib/data';
+interface Props { s: any[]; i: number; art: ArtKey; last?: boolean; vis?: (V | null)[] }
+const { s, i, art, last = false, vis } = Astro.props;
+const { kind, variant } = plan(s, i, last);
+const take = taker(vis);
 const get = (k: string) => s.filter((b) => b.k === k);
 const heads = get('head'), btns = get('btn'), lists = get('list'), texts = get('text'), cards = get('card');
 const imgs = s.filter((b) => b.k === 'imgbox' || b.k === 'img').flatMap((b) => b.imgs || []);
 const side = supportArt(art, i);
-const dark = (a: ArtKey) => ['curious', 'track'].includes(a);
-/* the old round stock thumbnails repeat across services; the marble-run sets replace them */
-const own = (c: any) => c.img && !(c.img.w === 500 && c.img.h === 500);
-const WORLD: ArtKey[] = ['web', 'google', 'curious', 'paid', 'performance', 'social', 'search', 'branding', 'funnel'];
 const headFirst = s.findIndex((b) => b.k === 'head') < s.findIndex((b) => b.k === 'imgbox' || b.k === 'img');
-/* a split block opens on ink when it names the visitor's problem */
-const problem = heads.some((h) => /familiar/i.test(h.title || ''));
 const body = s.filter((b) => ['text', 'list', 'btn'].includes(b.k));
 const len = (h: any) => strip(h?.title).length;
-
+const num = (k: number) => String(k + 1).padStart(2, '0');
+const ownPic = imgs[0] && imgs[0].w > 420 ? imgs[0] : null;
+const ic = (x: string, f = 'spark') => svg(iconFor(x, f));
+/* presenter: the long list becomes speech bubbles; a first item that ends in a colon introduces them */
+const pList = variant === 'presenter' ? lists.reduce((a, l) => (l.items.length > a.items.length ? l : a), lists[0]) : null;
+const pItems: string[] = pList ? [...pList.items] : [];
+const pLead = pItems.length && /:\s*(<\/[a-z]+>)?\s*$/.test(pItems[0]) ? pItems.shift() : null;
+const before = pList ? body.slice(0, body.indexOf(pList)) : [], after = pList ? body.slice(body.indexOf(pList) + 1) : [];
+const orbitList = variant === 'orbit' ? lists.reduce((a, l) => (l.items.length > a.items.length ? l : a), lists[0]) : null;
+const oItems: string[] = orbitList ? [...orbitList.items] : [];
+const oLead = oItems.length > 3 && /:\s*(<\/[a-z]+>)?\s*$/.test(oItems[0]) ? oItems.shift() : null;
+const oBefore = orbitList ? body.slice(0, body.indexOf(orbitList)) : [], oAfter = orbitList ? body.slice(body.indexOf(orbitList) + 1) : [];
+const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }));
 ---
 {kind === 'takeaways' && s.map((t) => (
   <section class="sec take">
     <div class="wrap take-grid">
-      <div class="take-h"><h2 data-words set:html={t.title} /><img class="take-ball" src="/art/ball.webp" width="256" height="256" alt="" loading="lazy" data-roll /></div>
+      <div class="take-h"><h2 data-words set:html={t.title} /><img class="take-ball" src="/v2/ball.webp" width="256" height="256" alt="" loading="lazy" data-roll /></div>
       <div class="take-b">
         {t.b.filter((x: any) => x.t !== 'ul').map((x: any) => <p class="lede" set:html={x.h} />)}
-        <ul class="run">{t.b.filter((x: any) => x.t === 'ul').flatMap((x: any) => x.items).map((x: string) => <li set:html={x} />)}</ul>
+        <Run items={t.b.filter((x: any) => x.t === 'ul').flatMap((x: any) => x.items)} />
       </div>
     </div>
   </section>
 ))}
 
-{kind === 'split' && problem && (
+{variant === 'problem' && (
   <section class="sec problem">
     <div class="wrap">
       {heads.map((h) => <Head h={h} row />)}
       <div class="talk-ring" data-bubbles>
-        <figure class="talk-img"><Mockup kind={art} /></figure>
+        <figure class="talk-img"><Visual v={take()} /></figure>
         {lists.map((l) => <ul class={`doubts n${l.items.length}`}>{l.items.map((x: string) => <li set:html={x} />)}</ul>)}
       </div>
       <div class="problem-end">{texts.map((t) => <div class="copy"><Atoms b={t.b} /></div>)}{btns.map((b) => <Btn {...b} />)}</div>
@@ -54,13 +66,52 @@ const len = (h: any) => strip(h?.title).length;
   </section>
 )}
 
-{kind === 'split' && !problem && (
-  <section class:list={['sec split', { flip: headFirst, tint: i % 3 === 0 }]} style={artStyle(side)}>
-    <div class="wrap split-grid">
-      <div class:list={['split-img', { own: imgs[0]?.w > 420 && imgs[0].w > imgs[0].h }]} data-slats>{imgs[0] && imgs[0].w > 420 ? <Pic i={imgs[0]} /> : (i % 2 ? <img src={`/art/${side}.webp`} width="1600" height="900" alt="" loading="lazy" /> : <Mockup kind={side} cls="in-split" />)}</div>
+{variant === 'presenter' && (
+  <section class="sec presenter" style={artStyle(side)} data-presenter>
+    <div class="wrap">
+      <div class="pres-head">
+        {heads.map((h) => <Head h={h} />)}
+        {before.map((b) => <Block b={b} />)}
+        {pLead && <p class="pres-lead" set:html={pLead} />}
+      </div>
+      <div class="pres-stage" style={`--n:${pItems.length}`}>
+        <div class="pres-guide" data-point="" style={`grid-row:1 / span ${pItems.length + 1}`}><div class="pres-sticky"><Guide id={`g${i}`} /></div></div>
+        <ol class="pres-bubbles">
+          {pItems.map((x, k) => <li class={k % 2 ? 'r' : 'l'} style={`--row:${k + 1}`}><span class="b-ic" set:html={ic(x)} /><span class="b-t" set:html={x} /></li>)}
+        </ol>
+      </div>
+      {after.length > 0 && <div class="pres-end">{after.map((b) => <Block b={b} />)}</div>}
+      {get('logos').length > 0 && <div class="badges">{get('logos').flatMap((l) => l.imgs).map((x: any) => <Pic i={x} />)}</div>}
+    </div>
+  </section>
+)}
+
+{variant === 'orbit' && (
+  <section class="sec orbit" style={artStyle(side)}>
+    <div class="wrap">
+      <div class="hub-head">{heads.map((h) => <Head h={h} />)}{oBefore.map((b) => <Block b={b} />)}{oLead && <p class="pres-lead" set:html={oLead} />}</div>
+      <div class={`hub-map n${oItems.length}`} data-hub>
+        <figure class="hub-img"><Visual v={take()} small /><img class="hub-ball" src="/v2/ball.webp" width="64" height="64" alt="" loading="lazy" /></figure>
+        <ul>{oItems.map((x: string) => <li><span class="ic" set:html={ic(x, 'check')} /><span set:html={x} /></li>)}</ul>
+      </div>
+      {oAfter.length > 0 && <div class="pres-end">{oAfter.map((b) => <Block b={b} />)}</div>}
+    </div>
+  </section>
+)}
+
+{variant === 'collage' && (
+  <section class:list={['sec duo', { flip: headFirst, tint: i % 3 === 0 }]} style={artStyle(side)}>
+    <div class="wrap duo-grid">
+      <div class="collage" data-collage>
+        <div class="collage-in">
+          <figure class="c-a" data-reveal="wipe">{ownPic ? <Pic i={ownPic} /> : <Visual v={take()} />}</figure>
+          <figure class="c-b" data-reveal="rise"><Visual v={take()} small /></figure>
+          <span class="c-chip" aria-hidden="true" set:html={ic(strip(heads[0]?.title))} />
+        </div>
+      </div>
       <div class="split-b">
         {heads.map((h) => <Head h={h} />)}
-        {body.map((b) => b.k === 'text' ? <div class="copy"><Atoms b={b.b} /></div> : b.k === 'list' ? (b.items.length === 1 ? <p class="lede" set:html={b.items[0]} /> : <ul class="run">{b.items.map((x: string) => <li set:html={x} />)}</ul>) : <Btn {...b} />)}
+        {body.map((b) => <Block b={b} />)}
         {get('logos').length > 0 && <div class="badges">{get('logos').flatMap((l) => l.imgs).map((x: any) => <Pic i={x} />)}</div>}
         {imgs.length > 1 && <div class="badges">{imgs.slice(1).map((x: any) => <Pic i={x} />)}</div>}
       </div>
@@ -68,7 +119,7 @@ const len = (h: any) => strip(h?.title).length;
   </section>
 )}
 
-{kind === 'about' && s.filter((b) => b.k === 'about').map((a) => a.list?.length > 2 ? (
+{kind === 'about' && s.filter((b) => b.k === 'about').map((a) => variant === 'hub' ? (
   <section class="sec about hub" style={artStyle(art)}>
     <div class="wrap">
       <div class="hub-head">
@@ -76,19 +127,26 @@ const len = (h: any) => strip(h?.title).length;
         <div class="lede"><Atoms b={a.b} /></div>
       </div>
       <div class={`hub-map n${a.list.length}`} data-hub>
-        <figure class="hub-img"><img src={`/art/${art}-s.webp`} width="800" height="450" alt="" loading="lazy" /><img class="hub-ball" src="/art/ball.webp" width="64" height="64" alt="" loading="lazy" /></figure>
-        <ul>{a.list.map((x: string) => <li set:html={x} />)}</ul>
+        <figure class="hub-img"><Visual v={take()} small /><img class="hub-ball" src="/v2/ball.webp" width="64" height="64" alt="" loading="lazy" /></figure>
+        <ul>{a.list.map((x: string) => <li><span class="ic" set:html={ic(x, 'check')} /><span set:html={x} /></li>)}</ul>
       </div>
       {a.links?.length > 0 && <div class="hub-end">{a.links.map((l: any) => <Btn {...l} />)}</div>}
     </div>
   </section>
 ) : (
-  <section class:list={['sec about', { dark: dark(art) }]} style={artStyle(art)}>
-    <div class="wrap about-grid">
-      <div class="about-h"><h2 data-words set:html={(a.title || '').replace(/ \?/g, '&nbsp;?')} /><figure class="thumb" data-slats><img src={`/art/${side}.webp`} width="1600" height="900" alt="" loading="lazy" /></figure></div>
-      <div class="about-b">
+  <section class="sec duo values" style={artStyle(art)}>
+    <div class="wrap duo-grid">
+      <div class="collage" data-collage>
+        <div class="collage-in">
+          <figure class="c-a" data-reveal="wipe"><Visual v={take()} /></figure>
+          <figure class="c-b" data-reveal="rise"><Visual v={take()} small /></figure>
+          <span class="c-chip" aria-hidden="true" set:html={svg('heart')} />
+        </div>
+      </div>
+      <div class="split-b">
+        <h2 data-words set:html={(a.title || '').replace(/ \?/g, '&nbsp;?')} />
         <div class="lede"><Atoms b={a.b} /></div>
-        {a.list?.length > 0 && <ul class="run">{a.list.map((x: string) => <li set:html={x} />)}</ul>}
+        {a.list?.length > 0 && <Run items={a.list} />}
         {a.links?.map((l: any) => <Btn {...l} />)}
       </div>
     </div>
@@ -100,9 +158,9 @@ const len = (h: any) => strip(h?.title).length;
     <div class="slides-pin">
       <div class="wrap slides-head">{heads.map((h) => <Head h={h} />)}<Head h={{ title: sl.title, b: sl.intro }} wide /></div>
       <ol class="slides-row" data-row>
-        {sl.items.map((it: any, k: number) => { const a = supportArt(art, k); const t = it.b.find((x: any) => x.t === 'h' || (x.t === 'x' && it.b.length > 1)); return (
-          <li class="slide" style={artStyle(a)}>
-            <div class="slide-img"><img src={`/art/${a}-s.webp`} width="800" height="450" alt="" loading="lazy" /></div>
+        {sl.items.map((it: any, k: number) => { const t = it.b.find((x: any) => x.t === 'h' || (x.t === 'x' && it.b.length > 1)); const v = take(); return (
+          <li class="slide gcard" style={artStyle(supportArt(art, k))}>
+            {v ? <div class="slide-img"><Visual v={v} small /><span class="g-ic" set:html={ic(t?.h || '')} /></div> : <span class="g-ic solo" set:html={ic(t?.h || '')} />}
             <div class="slide-b">{t && <h3 set:html={t.h} />}<Atoms b={it.b.filter((x: any) => x !== t)} start={4} /></div>
           </li>); })}
       </ol>
@@ -115,15 +173,16 @@ const len = (h: any) => strip(h?.title).length;
     <div class="wrap">
       {heads.map((h) => <Head h={h} row />)}
       {texts.map((t) => <div class="copy"><Atoms b={t.b} /></div>)}
-      <div class={`cards-grid n${cards.length}`}>
-        {cards.map((c, k) => { const a = supportArt(art, k + i); return (
-          <article class="card" style={artStyle(k % 4 === 0 ? art : a)} data-tilt>
-            {(c.img || cards.length <= 4) && <div class="card-img" data-slats style={own(c) ? undefined : artStyle(cards.length > 4 ? WORLD[k % 9] : a)}>{own(c) ? <Pic i={c.img} /> : <img src={`/art/${cards.length > 4 ? WORLD[k % 9] : a}-s.webp`} width="800" height="450" alt="" loading="lazy" />}</div>}
+      <div class={`cards-grid n${cards.length}`} data-cards>
+        {cards.map((c, k) => { const v = !ownCardImg(c) && cards.length <= 4 ? take() : null; return (
+          <article class="card gcard" style={artStyle(supportArt(art, k + i))} data-tilt>
+            {ownCardImg(c) ? <div class="card-img"><Pic i={c.img} /></div> : v ? <div class="card-img"><Visual v={v} small /></div> : null}
+            <span class="g-ic" aria-hidden="true" set:html={ic(c.title + ' ' + (c.b?.[0]?.h || ''))} />
             <h3 class={/\d/.test(c.title || '') && strip(c.title).length < 7 ? 'stat' : undefined} set:html={c.title} />
             <Atoms b={c.b} start={4} />
           </article>); })}
       </div>
-      {imgs.map((x: any) => <figure class="wide-fig" data-slats><Pic i={x} /></figure>)}
+      {imgs.map((x: any) => <figure class="wide-fig" data-reveal="wipe"><Pic i={x} /></figure>)}
       {btns.length > 0 && <div class="btns">{btns.map((b) => <Btn {...b} />)}</div>}
     </div>
   </section>
@@ -133,8 +192,8 @@ const len = (h: any) => strip(h?.title).length;
   <section class="sec cards">
     <div class="wrap">
       {heads.map((h) => <Head h={h} row />)}
-      <div class={`cards-grid n${texts.length}`}>
-        {texts.map((t, k) => <article class="card" style={artStyle(k % 4 === 0 ? art : supportArt(art, k + i))} data-tilt><h3 set:html={t.b[0].h.replace(/<\/?strong>/g, '')} /><Atoms b={t.b.slice(1)} start={4} /></article>)}
+      <div class={`cards-grid n${texts.length}`} data-cards>
+        {texts.map((t, k) => <article class="card gcard" style={artStyle(supportArt(art, k + i))} data-tilt><span class="g-ic" aria-hidden="true" set:html={ic(t.b[0].h)} /><h3 set:html={t.b[0].h.replace(/<\/?strong>/g, '')} /><Atoms b={t.b.slice(1)} start={4} /></article>)}
       </div>
       {btns.map((b) => <Btn {...b} />)}
     </div>
@@ -145,9 +204,9 @@ const len = (h: any) => strip(h?.title).length;
   <section class="sec tables">
     <div class="wrap">
       {heads.map((h, k) => k === 0 ? <Head h={h} row /> : <p class="sub-h" set:html={h.title} />)}
-      {lists.map((l) => l.items.length === 1 ? <p class="lede" set:html={l.items[0]} /> : <ul class="run">{l.items.map((x: string) => <li set:html={x} />)}</ul>)}
+      {lists.map((l) => l.items.length === 1 ? <p class="lede" set:html={l.items[0]} /> : <Run items={l.items} />)}
       {texts.map((t) => <div class="copy"><Atoms b={t.b} /></div>)}
-      {get('table').map((t) => <Table t={t} art={art} />)}
+      {get('table').map((t) => <Table t={t} art={art} take={take} />)}
       {btns.map((b) => <Btn {...b} />)}
     </div>
   </section>
@@ -158,7 +217,7 @@ const len = (h: any) => strip(h?.title).length;
     <div class="wrap chat-grid">
       <h2 data-words set:html={o.title} />
       <ol>
-        {o.items.map((q: any) => <li><p class="ask" set:html={q.q} /><div class="ans"><img src="/art/ball.webp" width="40" height="40" alt="" loading="lazy" /><div><Atoms b={q.a} /></div></div></li>)}
+        {o.items.map((q: any) => <li><p class="ask" set:html={q.q} /><div class="ans"><img src="/v2/ball.webp" width="40" height="40" alt="" loading="lazy" /><div><Atoms b={q.a} /></div></div></li>)}
       </ol>
       {btns.map((b) => <Btn {...b} />)}
     </div>
@@ -170,7 +229,7 @@ const len = (h: any) => strip(h?.title).length;
     <div class="wrap faq-grid">
       <div class="faq-h">{heads.map((h) => <Head h={h} />)}{btns.map((b) => <Btn {...b} />)}</div>
       <div class="faq-l">
-        {get('faq').flatMap((f) => f.items).map((q: any, k: number) => <details name={`faq${i}`} open={k === 0}><summary><h3 set:html={q.q} /><span class="tog"><img src="/art/ball.webp" width="26" height="26" alt="" loading="lazy" /></span></summary><div class="faq-a"><Atoms b={q.a} start={4} /></div></details>)}
+        {get('faq').flatMap((f) => f.items).map((q: any, k: number) => <details name={`faq${i}`} open={k === 0}><summary><span class="faq-ic" set:html={ic(q.q, 'chat')} /><h3 set:html={q.q} /><span class="tog"><img src="/v2/ball.webp" width="26" height="26" alt="" loading="lazy" /></span></summary><div class="faq-a"><Atoms b={q.a} start={4} /></div></details>)}
       </div>
     </div>
   </section>
@@ -178,7 +237,7 @@ const len = (h: any) => strip(h?.title).length;
 
 {kind === 'cities' && get('cities').map((c) => (
   <section class="sec cities" style={artStyle(art)}>
-    <div class="wrap"><ul>{c.items.map((x: any) => <li><a href={x.href}><span set:html={x.h} /><img src="/art/ball.webp" width="40" height="40" alt="" loading="lazy" /></a></li>)}</ul></div>
+    <div class="wrap"><ul>{c.items.map((x: any) => <li><a href={x.href}><span class="ic" set:html={svg('pin')} /><span set:html={x.h} /><i class="city-go" aria-hidden="true" set:html={svg('arrow')} /></a></li>)}</ul></div>
   </section>
 ))}
 
@@ -188,10 +247,13 @@ const len = (h: any) => strip(h?.title).length;
       {heads.map((h) => <Head h={h} row />)}
       <ol>
         {get('rows').flatMap((r) => r.items).map((r: any, k: number) => (
-          <li style={artStyle(supportArt(art, k))}>
-            {r.t && <h3>{r.href ? <a href={r.href} set:html={r.t} /> : <Fragment set:html={r.t} />}</h3>}
-            <div class="copy"><Atoms b={r.b} start={4} /></div>
-            <img class="row-img" src={`/art/${supportArt(art, k)}-s.webp`} width="800" height="450" alt="" loading="lazy" />
+          <li class="gcard" style={artStyle(supportArt(art, k))}>
+            <span class="g-ic" aria-hidden="true" set:html={ic((r.t || '') + ' ' + strip(r.b?.[0]?.h))} />
+            <div class="row-b">
+              {r.t && <h3>{r.href ? <a href={r.href} set:html={r.t} /> : <Fragment set:html={r.t} />}</h3>}
+              <div class="copy"><Atoms b={r.b} start={4} /></div>
+            </div>
+            <span class="row-n" aria-hidden="true">{num(k)}</span>
           </li>
         ))}
       </ol>
@@ -201,13 +263,17 @@ const len = (h: any) => strip(h?.title).length;
 )}
 
 {kind === 'cta' && get('cta').map((c) => (
-  <section class:list={['sec cta', { dark: dark(side === art ? 'contact' : side) }]} style={artStyle(side === art ? 'contact' : side)}>
-    <Art a={side === art ? 'contact' : side} />
-    <div class="wrap cta-b" style={`color:${ART[side === art ? 'contact' : side].fg}`}>
-      {c.eyebrow && <p class="eyebrow" set:html={c.eyebrow} />}
-      <h2 data-words set:html={c.title} />
-      {c.b.map((x: any) => <p class="lede" set:html={x.h} />)}
-      {c.links.map((l: any) => <Btn {...l} />)}
+  <section class="sec cta-sec" style={artStyle(art)}>
+    <div class="wrap">
+      <div class="panel" data-panel>
+        <div class="panel-b">
+          {c.eyebrow && <p class="eyebrow" set:html={c.eyebrow} />}
+          <h2 data-words set:html={c.title} />
+          {c.b.map((x: any) => <p class="lede" set:html={x.h} />)}
+          {c.links.map((l: any) => <Btn {...l} />)}
+        </div>
+        <figure class="panel-img" data-reveal="wipe"><Visual v={take()} /><span class="p-chip p1" set:html={svg('chat')} /><span class="p-chip p2" set:html={svg('phone')} /></figure>
+      </div>
     </div>
   </section>
 ))}
@@ -233,7 +299,7 @@ const len = (h: any) => strip(h?.title).length;
     <div class="wrap">
       {s[0].k === 'head' && <Head h={s[0]} row />}
       <div class="pairs-grid">
-        {s.filter((b, k) => !(k === 0 && b.k === 'head')).map((b) => b.k === 'img' ? b.imgs.map((x: any) => <figure class:list={{ icon: x.w < 170, logo: /lgo|logo|partner|verified/i.test(x.u) }}><Pic i={x} /></figure>) : b.k === 'text' ? <div class="copy"><Atoms b={b.b} /></div> : b.k === 'head' ? <div><Head h={b} /></div> : b.k === 'list' ? <ul class="run">{b.items.map((x: string) => <li set:html={x} />)}</ul> : <p><Btn {...b} /></p>)}
+        {s.filter((b, k) => !(k === 0 && b.k === 'head')).map((b) => b.k === 'img' ? b.imgs.map((x: any) => <figure class:list={{ icon: x.w < 170, logo: /lgo|logo|partner|verified/i.test(x.u) }}><Pic i={x} /></figure>) : b.k === 'text' ? <div class="copy"><Atoms b={b.b} /></div> : b.k === 'head' ? <div><Head h={b} /></div> : b.k === 'list' ? <Run items={b.items} /> : <p><Btn {...b} /></p>)}
       </div>
     </div>
   </section>
@@ -246,33 +312,59 @@ const len = (h: any) => strip(h?.title).length;
         {heads.map((h) => <Head h={h} />)}
         {texts.map((t) => <div class="copy"><Atoms b={t.b} /></div>)}
         {imgs.map((x: any) => <Pic i={x} />)}
-        {get('info').flatMap((n) => n.items).length > 0 && <dl class="info">{get('info').flatMap((n) => n.items).map((x: any) => <div><dt set:html={x.t} /><dd>{x.b.map((y: any) => <span set:html={/^\S+@\S+$/.test(y.h) ? `<a href="mailto:${y.h}">${y.h}</a>` : y.h} />)}</dd></div>)}</dl>}
+        {get('info').flatMap((n) => n.items).length > 0 && (
+          <dl class="info-cards">
+            {get('info').flatMap((n) => n.items).map((x: any) => (
+              <div class="info-card">
+                <span class="info-ic" set:html={svg(iconFor(strip(x.t) + ' ' + x.b.map((y: any) => strip(y.h)).join(' '), 'pin'))} />
+                <dt set:html={x.t} />
+                <dd>{x.b.map((y: any) => <span set:html={/^\S+@\S+$/.test(y.h) ? `<a href="mailto:${y.h}">${y.h}</a>` : /^\+?[\d\s-]{8,}$/.test(strip(y.h)) ? `<a href="tel:${strip(y.h).replace(/\s|-/g, '')}">${y.h}</a>` : y.h} />)}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {kind === 'contact' && socials.length > 0 && (
+          <ul class="socials" aria-label="Social media">
+            {socials.map((x: any) => <li><a href={x.h} target="_blank" rel="noopener" class={`so-${x.k}`}><Fragment set:html={svg(x.k)} /><span class="vh">{x.t}</span></a></li>)}
+          </ul>
+        )}
       </div>
       <div class="form-r">{get('form').map((f) => <Form fields={f.fields} submit={f.submit} id="top-form" />)}</div>
     </div>
-    {get('map').length > 0 && <div class="wrap map" data-slats><iframe title="House No. 2, Bylane 2, GS Rd, Ananda Nagar, Guwahati, Assam 781005" src="https://maps.google.com/maps?q=Curiousmind%20Consulting%2C%20Ananda%20Nagar%2C%20GS%20Rd%2C%20Guwahati%2C%20Assam%20781005&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>}
+    {get('map').length > 0 && <div class="wrap map" data-reveal="wipe"><iframe title="House No. 2, Bylane 2, GS Rd, Ananda Nagar, Guwahati, Assam 781005" src="https://maps.google.com/maps?q=Curiousmind%20Consulting%2C%20Ananda%20Nagar%2C%20GS%20Rd%2C%20Guwahati%2C%20Assam%20781005&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>}
   </section>
 )}
 
-{kind === 'statement' && (
-  <section class:list={['sec state', { closing: last, band: !last && i % 2 === 0, dark: last && dark(art) }]} style={artStyle(last ? art : side)}>
-    {last && <Art a={art} />}
+{kind === 'statement' && (variant === 'closing' ? (
+  <section class="sec cta-sec closing-sec" style={artStyle(art)}>
+    <div class="wrap">
+      <div class="panel" data-panel>
+        <div class="panel-b">
+          {heads.map((h, k) => <Fragment>{h.eyebrow && <p class="eyebrow" set:html={h.eyebrow} />}{k === 0 ? <h2 class={len(h) > 90 ? 'mid' : ''} data-words set:html={h.title} /> : <p class="state-sub" set:html={h.title} />}{h.b?.map((x: any) => <p class="lede" set:html={x.h} />)}</Fragment>)}
+          {btns.length > 0 && <div class="btns">{btns.map((b) => <Btn {...b} />)}</div>}
+        </div>
+        <figure class="panel-img" data-reveal="wipe"><Visual v={take()} /><span class="p-chip p1" set:html={svg('rocket')} /><span class="p-chip p2" set:html={svg('trend')} /></figure>
+      </div>
+    </div>
+  </section>
+) : (
+  <section class:list={['sec state', { band: variant === 'band' }]} style={artStyle(side)}>
     <div class="wrap state-grid">
       <div>
         {heads.map((h, k) => <Fragment>{h.eyebrow && <p class="eyebrow" set:html={h.eyebrow} />}{k === 0 ? <h2 class={len(h) > 90 ? 'mid' : ''} data-fill set:html={h.title} /> : <p class="state-sub" set:html={h.title} />}{h.b?.map((x: any) => <p class="lede" set:html={x.h} />)}</Fragment>)}
         {btns.length > 0 && <div class="btns">{btns.map((b) => <Btn {...b} />)}</div>}
       </div>
-      {!last && i % 2 === 0 && <figure class="thumb" data-slats style={artStyle(side)}><img src={`/art/${side}.webp`} width="1600" height="900" alt="" loading="lazy" /></figure>}
+      {variant === 'band' && <figure class="thumb" data-reveal="wipe"><Visual v={take()} /></figure>}
     </div>
   </section>
-)}
+))}
 
 {kind === 'prose' && (
   <section class:list={['sec prose', { alt: i % 2 === 0, solo: !heads.length }]} style={artStyle(side)}>
     <div class="wrap prose-grid">
-      {heads.length > 0 && <div class="prose-h"><Head h={heads[0]} /></div>}
+      {heads.length > 0 && <div class="prose-h"><span class="g-ic" aria-hidden="true" set:html={ic(strip(heads[0].title))} /><Head h={heads[0]} /></div>}
       <div class="prose-b">
-        {s.filter((b) => b !== heads[0]).map((b) => b.k === 'head' ? <Head h={b} sub /> : b.k === 'text' ? <div class="copy"><Atoms b={b.b} /></div> : b.k === 'list' ? <ul class="run">{b.items.map((x: string) => <li set:html={x} />)}</ul> : b.k === 'btn' ? <Btn {...b} /> : null)}
+        {s.filter((b) => b !== heads[0]).map((b) => b.k === 'head' ? <Head h={b} sub /> : b.k === 'text' ? <div class="copy"><Atoms b={b.b} /></div> : b.k === 'list' ? <Run items={b.items} /> : b.k === 'btn' ? <Btn {...b} /> : null)}
       </div>
     </div>
   </section>

@@ -336,31 +336,38 @@ if (!reduced) $$('[data-row]').forEach((row) => {
   }, 3800);
 });
 
-/* home: the guide robot walks down its rail and points at each section's heading */
+/* home: the guide robot walks down its rail in step with the scroll and points at headings level with it.
+   Every value eases continuously (position, leg swing, arm), so nothing snaps or restarts. */
 {
   const rail = $('[data-bot]');
   if (rail && !reduced && matchMedia('(min-width: 1100px)').matches) {
-    const bot = $('.bot', rail);
+    const bot = $('.bot', rail), q = (c) => $(c, bot);
+    const legL = q('.bot-leg-l'), legR = q('.bot-leg-r'), arm = q('.bot-arm-point'), back = q('.bot-arm-back'), torso = q('.bot-torso'), head = q('.bot-head');
     const marks = $$('main section h2, main .trustbar').filter((h) => !h.closest('.hero'));
-    let y = innerHeight * .3, target = y, moving = false, still = 0, cur = null;
-    const H = () => bot.offsetHeight || 120;
-    const pick = () => {
-      const mid = innerHeight * .5; let best = null, bd = 1e9;
-      for (const h of marks) { const r = h.getBoundingClientRect(); if (r.bottom < 60 || r.top > innerHeight - 60) continue; const d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = h; } }
-      return best;
-    };
+    const H = () => bot.offsetHeight || 140;
+    let y = null, phase = 0, swing = 0, point = 0;
     const tick = () => {
-      const h = pick(); const top = 96, bottom = innerHeight - H() - 96;
-      if (h) { const r = h.getBoundingClientRect(); target = Math.min(bottom, Math.max(top, r.top + r.height / 2 - H() * .55)); }
-      else target = Math.min(bottom, Math.max(top, top + (bottom - top) * (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))));
-      const dy = target - y; y += dy * .08; moving = Math.abs(dy) > 1.5;
-      bot.style.transform = `translate3d(0, ${y}px, 0)`;
-      bot.classList.toggle('walk', moving);
-      if (moving) { still = 0; bot.classList.remove('point'); } else if (++still > 12) bot.classList.toggle('point', !!h);
-      if (h !== cur && h && !moving) { cur = h; bot.classList.remove('wave'); void bot.offsetWidth; bot.classList.add('wave'); }
+      const top = 96, bottom = innerHeight - H() - 96;
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const target = top + (bottom - top) * Math.min(1, Math.max(0, scrollY / max));
+      if (y === null) y = target;
+      const dy = (target - y) * .1; y += dy;
+      const speed = Math.min(1, Math.abs(dy) / 2.5);
+      swing += (speed - swing) * .12;
+      phase += Math.min(.35, Math.abs(dy) * .12);
+      const s = Math.sin(phase) * 26 * swing;
+      legL.style.transform = `rotate(${s}deg)`; legR.style.transform = `rotate(${-s}deg)`;
+      torso.style.transform = `translateY(${-Math.abs(Math.cos(phase)) * 3 * swing}px)`;
+      const cy = y + H() * .4; let near = false;
+      if (swing < .3) for (const h of marks) { const r = h.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && Math.abs(r.top + r.height / 2 - cy) < 150) { near = true; break; } }
+      point += ((near ? 1 : 0) - point) * .07;
+      arm.style.transform = `rotate(${point * 118 + s * .7 * (1 - point)}deg)`;
+      back.style.transform = `rotate(${-s * .7}deg)`;
+      head.style.transform = `rotate(${-8 * point}deg)`;
+      bot.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
     };
     gsap.ticker.add(tick);
-    setTimeout(() => { bot.classList.add('on', 'wave'); }, 900);
+    setTimeout(() => bot.classList.add('on'), 600);
   }
 }
 
