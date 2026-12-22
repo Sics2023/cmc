@@ -171,3 +171,7 @@ if (matchMedia('(hover: none)').matches) $$('.tcards article.flip').forEach((a) 
     })();
   }
 }
+
+
+/* bar diagrams grow when they scroll in */
+once($$('[data-hbars]'), (el) => el.classList.add('in'), { threshold: .2 });

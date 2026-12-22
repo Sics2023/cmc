@@ -26,6 +26,8 @@ export const HOME_ICONS = ['rocket-violet-b', 'chart-sky-b', 'chat-violet-d', 'b
   'megaphone-pink-c', 'coin-sky-c', 'search-violet-c', 'cursor-pink-c', 'bulb-fuchsia-c', 'star-sky-c', 'target-rose-c', 'chart-violet-c'];
 /** stock photos for the home expertise cards, in card order: performance, SEO, paid ads, digital marketing, web, social */
 export const HOME_PHOTOS = ['a29da56619', '53828222b7', 'c64077879d', '5e89d564eb', 'b937d1860e', '66de44b2a6'];
+/** the two photos in the home 'burn your competition' section */
+export const HOME_BURN = ['5e6907b827', '97882914b7'];
 /** people cut out for the four home hero slides (Google Ads, Search & Display, Branding, Digital Marketing) */
 export const HOME_CUTS = [{ id: 'ecb66f5384', w: 617, h: 883 }, { id: '3168b62fd8', w: 804, h: 932 }, { id: 'fdfea2fc1c', w: 705, h: 857 }, { id: 'f594afd6ee', w: 566, h: 740 }];
 const ALL_3D: ArtKey[] = ['google', 'search', 'branding', 'funnel', 'performance', 'seo', 'paid', 'web', 'social', 'curious', 'contact', 'blog', 'track'];
@@ -47,7 +49,7 @@ const FIT: Record<ArtKey, string[]> = {
 };
 const prio = (slug: string) => (/thank/.test(slug) ? 4 : /-in-/.test(slug) ? 3 : /(^|-)lp|landing|seo-services|real-estate/.test(slug) ? 2 : 1);
 
-const used = new Set<string>([...HOME_3D.map((k) => '3d:' + k), '3d:' + BLOG_3D, ...HOME_ICONS.map((k) => 'i:' + k), ...HOME_PHOTOS.map((k) => 'p:' + k)]);
+const used = new Set<string>([...HOME_3D.map((k) => '3d:' + k), '3d:' + BLOG_3D, ...HOME_ICONS.map((k) => 'i:' + k), ...HOME_PHOTOS.map((k) => 'p:' + k), ...HOME_BURN.map((k) => 'p:' + k)]);
 const photos = PHOTOS as { id: string; topic: string; w: number; h: number }[];
 const img3d = (k: ArtKey): Visual => ({ type: 'img', src: `/v2/${k}.webp`, small: `/v2/${k}-s.webp`, w: 1600, h: 900, kind: '3d' });
 const imgPhoto = (p: { id: string; w: number; h: number }): Visual => ({ type: 'img', src: `/v2/s/${p.id}.webp`, small: `/v2/s/${p.id}-s.webp`, w: p.w, h: p.h, kind: 'photo' });
@@ -122,12 +124,24 @@ const ALLOC = new Map<string, Alloc>();
 /** one shared photo for the site-wide enquiry popup */
 export const POPUP: Visual | null = pick('photo', 'contact');
 const order = PAGES.filter((p: any) => p.slug !== 'index' && p.slug !== 'blog').map((p: any, k: number) => ({ p, k })).sort((a, b) => prio(a.p.slug) - prio(b.p.slug) || a.k - b.k);
-for (const { p } of order) {
-  const { S, art, lastText, stage } = parts(p);
-  const hero = stage ? pickHero(p.slug, art) : null;
-  if (hero) hero.deco = pickIcons(art, 2, hero.icons);
-  const secs = S.map((s, i) => { const got: string[] = []; return plan(s, i, i === lastText).wants.map((w) => { const v = pick(w, art, got); if (v?.type === 'img' && w === 'icon') got.push(v.src); return v; }); });
-  ALLOC.set(p.slug, { hero, secs });
+/* pass 1: every page's hero; pass 2..n: the first picture of every section site-wide, then the second, and so on */
+const work = order.map(({ p }) => { const pr = parts(p); return { p, ...pr, plans: pr.S.map((s, i) => plan(s, i, i === pr.lastText)) }; });
+for (const w of work) {
+  let hero = w.stage ? pickHero(w.p.slug, w.art) : null;
+  if (hero && hero.variant !== 'mock' && !hero.main) hero = { variant: 'mock', main: { type: 'mock', kind: w.art }, back: null, cut: null, icons: hero.icons };
+  if (hero) hero.deco = pickIcons(w.art, 2, hero.icons);
+  ALLOC.set(w.p.slug, { hero, secs: w.plans.map((pl) => pl.wants.map(() => null)) });
+}
+const maxWants = Math.max(0, ...work.flatMap((w) => w.plans.map((pl) => pl.wants.length)));
+for (let n = 0; n < maxWants; n++) {
+  for (const w of work) {
+    const a = ALLOC.get(w.p.slug)!;
+    w.plans.forEach((pl, i) => {
+      if (n >= pl.wants.length) return;
+      const got = a.secs[i].filter((v) => v?.type === 'img' && v.kind === '3d').map((v: any) => v.src);
+      a.secs[i][n] = pick(pl.wants[n], w.art, got);
+    });
+  }
 }
 
 export const allocFor = (slug: string): Alloc => ALLOC.get(slug) ?? { hero: null, secs: [] };

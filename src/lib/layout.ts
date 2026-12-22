@@ -35,6 +35,8 @@ export function plan(s: any[], i: number, last: boolean): { kind: string; varian
   if (kind === 'split') {
     if (get('head').some((h) => /familiar/i.test(h.title || ''))) return { kind, variant: 'problem', wants: ['mock'] };
     const items = get('list').reduce((a, l) => a + l.items.length, 0);
+    const numeric = get('list').flatMap((l) => l.items).filter((x: string) => /(?<![A-Za-z\d])\d+(?:[.,]\d+)?\s*(%|x\b|\+|K\b|M\b|-?second|seconds?|hours?|days?|months?)/i.test(strip(x))).length;
+    if (!ownPic && items >= 4 && numeric >= 2) return { kind, variant: 'chart', wants: [] };
     if (!ownPic && items >= 5) return { kind, variant: 'presenter', wants: [] };
     if (!ownPic && items >= 3 && i % 2 === 0) return { kind, variant: 'ring', wants: ['icon', 'icon', 'icon'] };
     return { kind, variant: 'collage', wants: ownPic ? ['photo'] : ['photo', 'photo'] };
@@ -53,7 +55,7 @@ export function plan(s: any[], i: number, last: boolean): { kind: string; varian
   if (kind === 'rows') { const n = get('rows').reduce((a, r) => a + r.items.length, 0); const titled = get('rows').every((r) => r.items.every((x: any) => x.t)); return titled && n >= 3 && n <= 6 && i % 2 === 1 ? { kind, variant: 'svc', wants: ['photo'] } : { kind, variant: '', wants: [] }; }
   if (kind === 'table') return { kind, variant: '', wants: get('table').flatMap((t) => (tableMode(t) === 'steps' ? ['photo' as Want] : tableMode(t) === 'cards' ? t.rows.map(() => 'photo' as Want) : [])) };
   if (kind === 'cta') return { kind, variant: '', wants: ['photo'] };
-  if (kind === 'statement') return last ? { kind, variant: 'closing', wants: ['photo'] } : i % 2 === 0 ? { kind, variant: 'band', wants: ['photo'] } : { kind, variant: 'plain', wants: ['photo'] };
+  if (kind === 'statement') return last ? { kind, variant: 'closing', wants: ['photo'] } : i % 2 === 0 ? { kind, variant: 'band', wants: ['photo'] } : { kind, variant: 'plain', wants: [] };
   if (kind === 'prose') {
     const hasHead = s.some((b) => b.k === 'head'), words = s.filter((b) => b.k === 'text').reduce((a, b) => a + b.b.length, 0) + s.filter((b) => b.k === 'list').length;
     if (!hasHead || words === 0) return { kind, variant: '', wants: [] };

@@ -7,7 +7,7 @@ import PostCard from '../components/PostCard.astro';
 import Pic from '../components/Pic.astro';
 import Robot from '../components/Robot.astro';
 import Run from '../components/Run.astro';
-import { HOME_ICONS, HOME_CUTS, HOME_PHOTOS } from '../lib/pool';
+import { HOME_ICONS, HOME_CUTS, HOME_PHOTOS, HOME_BURN } from '../lib/pool';
 import { page, POSTS } from '../lib/data';
 import { artStyle, ART, type ArtKey } from '../lib/art';
 const p = page('index');
@@ -78,9 +78,9 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
   <section class="burn burn2" style={artStyle('track')}>
     <div class="wrap burn-grid">
       <div class="burn-media">
-        <figure class="burn-img" data-reveal="wipe"><img src="/v2/track.webp" width="1600" height="900" alt="" loading="lazy" /></figure>
-        <img class="burn-ic b1" src={`/v2/i/${HOME_ICONS[0]}.webp`} width="360" height="360" alt="" loading="lazy" />
-        <img class="burn-ic b2" src={`/v2/i/${HOME_ICONS[1]}.webp`} width="360" height="360" alt="" loading="lazy" />
+        <figure class="burn-img" data-reveal="wipe"><img src={`/v2/s/${HOME_BURN[0]}.webp`} srcset={`/v2/s/${HOME_BURN[0]}-s.webp 640w, /v2/s/${HOME_BURN[0]}.webp 1200w`} sizes="(max-width: 860px) 92vw, 46vw" width="1200" height="800" alt="" loading="lazy" /></figure>
+        <figure class="burn-img2" data-reveal="rise"><img src={`/v2/s/${HOME_BURN[1]}-s.webp`} width="640" height="427" alt="" loading="lazy" /></figure>
+        <span class="burn-badge" aria-hidden="true"><b>10+</b><small>years</small></span>
       </div>
       <div class="burn-copy">
         <p class="eyebrow" set:html={burn.eyebrow} />

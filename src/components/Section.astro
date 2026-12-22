@@ -9,6 +9,7 @@ import Logos from './Logos.astro';
 import Quotes from './Quotes.astro';
 import Table from './Table.astro';
 import Visual from './Visual.astro';
+import Mockup from './Mockup.astro';
 import Guide from './Guide.astro';
 import Scene from './Scene.astro';
 import Run from './Run.astro';
@@ -32,15 +33,25 @@ const len = (h: any) => strip(h?.title).length;
 const num = (k: number) => String(k + 1).padStart(2, '0');
 const ownPic = imgs[0] && imgs[0].w > 420 ? imgs[0] : null;
 const ic = (x: string, f = 'spark') => svg(iconFor(x, f));
+/* bar diagram: each point's own number sets its bar; points without one step up evenly */
+const numOf = (x: string) => { const m = strip(x).match(/(?<![A-Za-z\d])(\d+(?:[.,]\d+)?)\s*(%|x\b|X\b|\+|K\b|k\b|M\b|L\b|Cr\b|crore|lakh|hours?|days?|months?|weeks?|second)?\s*(\+)?/); return m ? { n: parseFloat(m[1].replace(',', '')), unit: (m[2] || '').trim(), label: (m[1] + (m[2] && /^[%xX+KkMLC]/.test(m[2]) ? m[2] : '') + (m[3] || '')).replace(/\s+/g, '') } : null; };
 const seoPage = art === 'seo' || art === 'search';
+/* topic scenes: each page's animation matches its subject */
+const SCENES: Record<string, ('serp' | 'lens' | 'bars' | 'brand' | 'social' | 'web' | 'ads' | 'funnel')[]> = {
+  seo: ['serp', 'lens'], search: ['serp', 'lens'], branding: ['brand', 'social'], social: ['social', 'brand'], web: ['web', 'bars'],
+  paid: ['ads', 'funnel'], google: ['ads', 'serp'], performance: ['bars', 'ads'], funnel: ['funnel', 'ads'], curious: ['funnel', 'bars'],
+  track: ['bars', 'funnel'], contact: ['funnel', 'social'], blog: ['social', 'bars'],
+};
+const sceneFor = (k: number) => (SCENES[art] ?? ['bars', 'funnel'])[k % 2];
 const query = slug.replace(/\/.*/, '').replace(/-/g, ' ').replace(/\bagency\b/, 'agency') || 'digital marketing agency';
 /* SEO pages: the first picture-beside-text section shows the magnifier scene */
 const lensHere = seoPage && variant === 'pv-left' && i % 6 === 0;
 const svcItems: { t: string; b: any[]; href?: string }[] = variant !== 'svc' ? [] : kind === 'cards' ? cards.map((c) => ({ t: c.title, b: c.b })) : kind === 'rows' ? get('rows').flatMap((r) => r.items).map((r: any) => ({ t: r.t, b: r.b, href: r.href })) : texts.map((t) => ({ t: t.b[0].h.replace(/<\/?strong>/g, ''), b: t.b.slice(1) }));
 /* presenter: the long list becomes speech bubbles; a first item that ends in a colon introduces them */
-const pList = variant === 'presenter' ? lists.reduce((a, l) => (l.items.length > a.items.length ? l : a), lists[0]) : null;
+const pList = variant === 'presenter' || variant === 'chart' ? lists.reduce((a, l) => (l.items.length > a.items.length ? l : a), lists[0]) : null;
 const pItems: string[] = pList ? [...pList.items] : [];
 const pLead = pItems.length && /:\s*(<\/[a-z]+>)?\s*$/.test(pItems[0]) ? pItems.shift() : null;
+const bars = variant === 'chart' ? (() => { const its = (pItems.length ? pItems : []); const nums = its.map(numOf); const mx = Math.max(1, ...nums.filter((v) => v && v.unit !== '%').map((v) => v!.n)); return its.map((x, k) => { const v = nums[k]; const pct = v ? (v.unit === '%' ? Math.min(100, Math.max(18, v.n)) : Math.max(22, Math.round((v.n / mx) * 100))) : Math.round(34 + 50 * (k / Math.max(1, its.length - 1))); return { x, v, pct }; }); })() : [];
 const before = pList ? body.slice(0, body.indexOf(pList)) : [], after = pList ? body.slice(body.indexOf(pList) + 1) : [];
 const orbitList = variant === 'orbit' || variant === 'ring' ? lists.reduce((a, l) => (l.items.length > a.items.length ? l : a), lists[0]) : null;
 const oItems: string[] = orbitList ? [...orbitList.items] : [];
@@ -51,7 +62,7 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
 {kind === 'takeaways' && s.map((t) => (
   <section class="sec take">
     <div class="wrap take-grid">
-      <div class="take-h"><h2 data-words set:html={tone(t.title)} /><Scene kind={seoPage ? 'serp' : 'bars'} q={query} /></div>
+      <div class="take-h"><h2 data-words set:html={tone(t.title)} /><Scene kind={sceneFor(0)} q={query} /></div>
       <div class="take-b">
         {t.b.filter((x: any) => x.t !== 'ul').map((x: any) => <p class="lede" set:html={x.h} />)}
         <Run items={t.b.filter((x: any) => x.t === 'ul').flatMap((x: any) => x.items)} />
@@ -69,6 +80,28 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
         {lists.map((l) => <ul class={`doubts n${l.items.length}`}>{l.items.map((x: string) => <li set:html={x} />)}</ul>)}
       </div>
       <div class="problem-end">{texts.map((t) => <div class="copy"><Atoms b={t.b} /></div>)}{btns.map((b) => <Btn {...b} />)}</div>
+    </div>
+  </section>
+)}
+
+{variant === 'chart' && (
+  <section class="sec chart-sec" style={artStyle(side)}>
+    <div class="wrap">
+      <div class="pres-head">
+        {heads.map((h) => <Head h={h} />)}
+        {before.map((b) => <Block b={b} />)}
+        {pLead && <p class="pres-lead" set:html={pLead} />}
+      </div>
+      <ol class="hbars" data-hbars>
+        {bars.map((b, k) => (
+          <li style={`--v:${b.pct};--k:${k}`} class:list={{ 'has-n': !!b.v }}>
+            <div class="hb-t"><span class="ic" set:html={ic(b.x, 'check')} /><span set:html={b.x} /></div>
+            <div class="hb-track" aria-hidden="true"><i class="hb-fill"><b class="hb-n">{b.v ? b.v.label : <Fragment set:html={ic(b.x, 'spark')} />}</b></i></div>
+          </li>
+        ))}
+      </ol>
+      {after.length > 0 && <div class="pres-end">{after.map((b) => <Block b={b} />)}</div>}
+      {get('logos').length > 0 && <div class="badges">{get('logos').flatMap((l) => l.imgs).map((x: any) => <Pic i={x} />)}</div>}
     </div>
   </section>
 )}
@@ -98,14 +131,14 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
     <div class="wrap">
       <div class="hub-head">{heads.map((h) => <Head h={h} />)}{oBefore.map((b) => <Block b={b} />)}{oLead && <p class="pres-lead" set:html={oLead} />}</div>
       <div class={`ring-stage n${oItems.length}`} data-ring style={`--n:${oItems.length}`}>
-        <svg class="ring-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="38" ry="38" /></svg>
+        <svg class="ring-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx={oItems.length <= 4 ? 33 : 38} ry="38" /></svg>
         <div class="ring-core" aria-hidden="true">
           <span class="ring-glow"></span>
           {[take(), take(), take()].map((v, k) => v && <span class={`ring-png rp${k + 1}`}><Visual v={v} small /></span>)}
         </div>
         <ol class="ring-pts">
           {oItems.map((x: string, k: number) => { const a = -90 + 180 / oItems.length + (360 / oItems.length) * k; return (
-            <li style={`--a:${a}deg;--k:${k}`} class:list={[{ left: Math.cos((a * Math.PI) / 180) < -0.2, right: Math.cos((a * Math.PI) / 180) > 0.2 }]}><span class="ic" set:html={ic(x, 'check')} /><span set:html={x} /></li>); })}
+            <li style={`--a0:${a}deg;--k:${k}`} class:list={[{ left: Math.cos((a * Math.PI) / 180) < -0.2, right: Math.cos((a * Math.PI) / 180) > 0.2 }]}><span class="ic" set:html={ic(x, 'check')} /><span set:html={x} /></li>); })}
         </ol>
       </div>
       {oAfter.length > 0 && <div class="pres-end">{oAfter.map((b) => <Block b={b} />)}</div>}
@@ -405,13 +438,13 @@ const socials = SITE.footer.social.map(([t, h]) => ({ t, h, k: t.toLowerCase() }
   </section>
 ))}
 
-{kind === 'prose' && variant.startsWith('pv-') && (() => { const v = take(); const v2 = variant === 'pv-center' ? null : take(); const has = !!v || lensHere; const photo = v?.type === 'img' && v.kind === 'photo'; return (
+{kind === 'prose' && variant.startsWith('pv-') && (() => { const v = take(); const v2 = variant === 'pv-center' ? null : take(); const fb = !v && !lensHere ? (i % 2 ? sceneFor(1) : 'mock') : null; const has = !!v || lensHere || !!fb; const photo = v?.type === 'img' && v.kind === 'photo'; return (
   <section class:list={['sec prose pv', variant, { bare: !has }]} style={artStyle(side)}>
     <div class="wrap pv-grid">
       {has && (
         <figure class="pv-fig" data-reveal="rise">
           <span class="pv-blob" aria-hidden="true"></span><span class="pv-dots" aria-hidden="true"></span>
-          {lensHere ? <Scene kind="lens" /> : photo ? <Fragment><span class="pv-photo"><Visual v={v} /></span>{v2 && <span class="pv-photo2"><Visual v={v2} small /></span>}<span class="pv-chip" aria-hidden="true" set:html={ic(strip(heads[0]?.title))} /></Fragment> : <span class="pv-png"><Visual v={v} /></span>}
+          {lensHere ? <Scene kind="lens" /> : fb === 'mock' ? <span class="pv-mock"><Mockup kind={supportArt(art, i)} /></span> : fb ? <Scene kind={fb} q={query} /> : photo ? <Fragment><span class="pv-photo"><Visual v={v} /></span>{v2 && <span class="pv-photo2"><Visual v={v2} small /></span>}<span class="pv-chip" aria-hidden="true" set:html={ic(strip(heads[0]?.title))} /></Fragment> : <span class="pv-png"><Visual v={v} /></span>}
         </figure>
       )}
       <div class="pv-b">
