@@ -44,5 +44,13 @@ const PAIRS: Record<ArtKey, ArtKey[]> = {
   curious: ['track', 'funnel', 'google'], contact: ['curious', 'track', 'funnel'], blog: ['curious', 'search', 'track'], track: ['funnel', 'search', 'curious'],
 };
 export const supportArt = (a: ArtKey, i: number): ArtKey => PAIRS[a][i % PAIRS[a].length];
+/** Free-licence (CC0) photos of people at work, matched to each subject. Credits: public/people/CREDITS.txt */
+const PEOPLE: Record<ArtKey, string[]> = {
+  google: ['numbers', 'plan', 'team'], search: ['focus', 'desk', 'screen'], branding: ['brainstorm', 'plan', 'studio'],
+  funnel: ['team', 'notes', 'plan'], performance: ['numbers', 'plan', 'notes'], seo: ['focus', 'desk', 'screen'],
+  paid: ['numbers', 'phone', 'team'], web: ['screen', 'pair', 'focus'], social: ['phone', 'laptop', 'brainstorm'],
+  curious: ['studio', 'team', 'notes'], contact: ['laptop', 'phone', 'team'], blog: ['desk', 'focus', 'laptop'], track: ['team', 'studio', 'notes'],
+};
+export const peopleFor = (a: ArtKey) => PEOPLE[a];
 export const artStyle = (a: ArtKey) => `--ac:${ART[a].bg};--ac-fg:${ART[a].fg};--ac-deep:${ART[a].deep}`;
 export const strip = (h = '') => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/\s+/g, ' ').trim();

@@ -50,8 +50,8 @@ const lastText = S.map((s, k) => (s.some((b) => b.k === 'cities') ? -1 : k)).fil
 ---
 {p && (
   <Base title={p.title} desc={p.desc} art={art} noindex={/thank-you/.test(p.slug)}>
-    {isAbout ? <PageHero s={hero.filter((b) => b.k !== 'logos')} art={art} strip={[]} /> : <PageHero s={hero} art={art} title={title} strip={top} />}
-    {isAbout && <section class="partners"><div class="wrap">{hero.filter((b) => b.k === 'logos').flatMap((b) => b.imgs).map((x: any) => <Pic i={x} />)}</div></section>}
+    {isAbout ? <PageHero s={hero.filter((b) => b.k !== 'logos')} art={art} strip={[]} slug={p.slug} /> : <PageHero s={hero} art={art} title={title} strip={top} compact={!!legal} slug={p.slug} />}
+    {isAbout && <div class="wrap trustbar"><ul>{hero.filter((b) => b.k === 'logos').flatMap((b) => b.imgs).map((x: any) => <li><Pic i={x} /></li>)}</ul></div>}
     {legal && <section class="sec legal"><div class="wrap copy"><Atoms b={legal} start={2} /></div></section>}
     {S.map((s, k) => <Section s={s} i={k} art={art} last={k === lastText} />)}
   </Base>

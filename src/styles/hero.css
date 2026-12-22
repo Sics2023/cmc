@@ -1,0 +1,65 @@
+/* ---------- split page hero: copy on clean colour, an animated stage on the right ---------- */
+.phero.split { min-height: min(90svh, 880px); background: radial-gradient(80% 70% at 82% 28%, color-mix(in srgb, var(--ac) 80%, #fff) 0%, transparent 62%), var(--ac); }
+.phero.split .phero-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-content: center; align-items: center; gap: clamp(32px, 5vw, 80px); padding-top: clamp(112px, 9vw, 136px); padding-bottom: clamp(40px, 5vw, 72px); }
+.phero.split .phero-c { max-width: 640px; }
+.phero.split .phero-strip { grid-column: 1 / -1; }
+
+.stage { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; justify-self: end; }
+.stage-frame { position: absolute; inset: 0; border-radius: clamp(24px, 2.6vw, 40px); overflow: hidden; background: var(--ac-deep); box-shadow: 0 50px 90px -46px rgb(5 3 16 / .55), inset 0 0 0 1px rgb(255 255 255 / .12); transform-style: preserve-3d; will-change: transform; }
+.stage-frame :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: 74% 56%; display: block; }
+.stage-ball { position: absolute; left: -22px; bottom: 12%; width: clamp(48px, 5vw, 72px); height: auto; filter: drop-shadow(0 16px 18px rgb(0 0 0 / .3)); animation: bob 5.5s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-18px) rotate(160deg); } }
+
+/* zoom: the still breathes in and out */
+.fx-zoom .stage-frame img { animation: breathe 16s ease-in-out infinite alternate; transform-origin: 74% 56%; }
+@keyframes breathe { from { transform: scale(1.04); } to { transform: scale(1.34) translateX(-3%); } }
+
+/* tilt: floats, and turns towards the pointer (main.js) */
+.fx-tilt { animation: float 7s ease-in-out infinite; }
+.fx-tilt .stage-frame { transition: transform .9s var(--out); }
+.fx-tilt .stage-frame img { transform: scale(1.12); }
+@keyframes float { 50% { transform: translateY(-14px); } }
+
+/* orbit: a porthole with a marble circling it */
+.fx-orbit .stage-frame { border-radius: 50%; inset: 7%; }
+.fx-orbit .stage-frame img { animation: breathe 20s ease-in-out infinite alternate; }
+.stage-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 28s linear infinite; }
+.stage-ring circle { fill: none; stroke: color-mix(in srgb, var(--ac-fg) 45%, transparent); stroke-width: 1; stroke-dasharray: 2 7; }
+.fx-orbit .stage-ball { left: 50%; top: 50%; bottom: auto; margin: -24px 0 0 -24px; width: 48px; animation: orbit 12s linear infinite; }
+@keyframes orbit { from { transform: rotate(0deg) translateY(calc(-1 * min(23vw, 280px))) rotate(0deg); } to { transform: rotate(360deg) translateY(calc(-1 * min(23vw, 280px))) rotate(-360deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* clip: a looping render; the frame drifts very slightly */
+.fx-clip .stage-frame { animation: drift 12s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg) translateY(-8px); } }
+
+@media (max-width: 900px) {
+  .phero.split { min-height: 0; }
+  .phero.split .phero-in { grid-template-columns: minmax(0, 1fr); padding-top: 108px; padding-bottom: 44px; gap: 34px; }
+  .stage { justify-self: center; width: min(88vw, 440px); }
+  .stage-ball { left: -6px; }
+  @keyframes orbit { from { transform: rotate(0deg) translateY(calc(-1 * min(40vw, 190px))) rotate(0deg); } to { transform: rotate(360deg) translateY(calc(-1 * min(40vw, 190px))) rotate(-360deg); } }
+}
+@media (prefers-reduced-motion: reduce) { .stage *, .stage { animation: none !important; } }
+
+.phero.split.t-xl .phero-c { grid-column: auto; }
+.phero.split.t-xl h1 { font-size: clamp(2.375rem, 1.6rem + 2.6vw, 3.75rem); }
+
+/* trust bar: partner badges on a white bar that overlaps the hero's lower edge */
+.trustbar { position: relative; z-index: 3; margin-top: -54px; }
+.trustbar ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; background: #fff; border-radius: 26px; box-shadow: 0 30px 60px -28px rgb(15 12 29 / .32), 0 2px 0 var(--line); overflow: hidden; }
+.trustbar li { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 18px 22px; }
+.trustbar li + li { border-left: 1px solid var(--line); }
+.trustbar img { max-height: 64px; width: auto; max-width: 100%; object-fit: contain; transition: transform .5s var(--out); }
+@media (hover: hover) { .trustbar li:hover img { transform: scale(1.08); } }
+.trustbar .tb-label { justify-content: flex-start; font-size: .72rem; font-weight: 650; letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
+@media (max-width: 760px) {
+  .trustbar { margin-top: -30px; }
+  .trustbar ul { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trustbar li { min-height: 90px; padding: 14px; }
+  .trustbar li + li { border-left: 0; }
+  .trustbar li:nth-child(even) { border-left: 1px solid var(--line); }
+  .trustbar li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .trustbar .tb-label { grid-column: 1 / -1; justify-content: center; border-left: 0 !important; }
+  .trustbar ul:has(.tb-label) li:nth-child(n + 2) { border-top: 1px solid var(--line); }
+}

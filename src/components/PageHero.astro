@@ -1,20 +1,32 @@
 ---
+/**
+ * Page opening. Copy always sits on clean colour on the left; the right holds an animated stage:
+ *   clip  — a looping 3D render of the page's scene (main pages)
+ *   zoom  — the still slowly breathing in and out
+ *   tilt  — the still turning towards the pointer and floating
+ *   orbit — the still in a porthole with a marble circling it
+ * Pages with a form put the form on the right instead. The first heading becomes the h1.
+ */
+import fs from 'node:fs';
 import Atoms from './Atoms.astro';
 import Btn from './Btn.astro';
 import Form from './Form.astro';
 import Pic from './Pic.astro';
-import { ART, artStyle, strip, type ArtKey } from '../lib/art';
-/** Full-bleed opening set. The first heading becomes the page's h1. */
-const { s, art, title, strip: top } = Astro.props as { s: any[]; art: ArtKey; title?: string; strip?: any[] };
+import { artStyle, strip, type ArtKey } from '../lib/art';
+const { s, art, title, strip: top, compact, slug = '' } = Astro.props as { s: any[]; art: ArtKey; title?: string; strip?: any[]; compact?: boolean; slug?: string };
 const heads = s.filter((b) => b.k === 'head'); const h1 = title ? null : heads[0]; const rest = s.filter((b) => b !== h1 && b.k !== 'img' && b.k !== 'gallery' && b.k !== 'imgbox' && b.k !== 'form');
 const form = s.find((b) => b.k === 'form'); const imgs = form ? s.filter((b) => b.k === 'img').flatMap((b) => b.imgs).filter((x: any) => !/mind-lgo/.test(x.u)) : [];
+const badges = (top || []).flatMap((b: any) => (b.k === 'img' || b.k === 'logos' ? b.imgs : [])).filter((x: any) => !/mind-lgo|wbsite\.cmc/i.test(x.u));
 const n = strip(title || h1?.title).length; const size = n < 28 ? 'xl' : n < 70 ? 'lg' : 'md';
+const hasClip = fs.existsSync(`public/clips/${art}.mp4`) && !/-in-/.test(slug);
+const FX = ['zoom', 'tilt', 'orbit'] as const;
+const hash = [...slug].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+const fx = hasClip ? 'clip' : FX[hash % 3];
 ---
-<section class:list={['phero', `t-${size}`, { hasform: !!form, dark: ['curious', 'track'].includes(art) }]} style={artStyle(art)} data-phero>
-  <div class="phero-art"><img src={`/art/${art}.webp`} srcset={`/art/${art}-s.webp 800w, /art/${art}.webp 1600w`} sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" /></div>
-  <div class="phero-slats" aria-hidden="true">{Array.from({ length: 12 }, () => <i style={`background-image:url(/art/${art}.webp)`} />)}</div>
+<section class:list={['phero', `t-${size}`, { compact, hasform: !!form, split: !compact && !form, dark: ['curious', 'track'].includes(art) }]} style={artStyle(art)} data-phero>
+  {compact && <figure class="phero-card" data-slats><img src={`/art/${art}.webp`} width="1600" height="900" alt="" fetchpriority="high" /></figure>}
   <div class="wrap phero-in">
-    {top && top.length > 0 && <div class="phero-strip">{top.map((b) => b.k === 'img' || b.k === 'logos' ? b.imgs.map((x: any) => <Pic i={x} eager />) : b.k === 'head' ? <p class="eyebrow" set:html={b.title || b.b?.[0]?.h} /> : b.k === 'list' ? b.items.map((x: string) => <p set:html={x} />) : b.k === 'text' ? b.b.map((x: any) => <p set:html={x.h} />) : null)}</div>}
+    {top && top.length > 0 && <div class="phero-strip">{top.map((b) => b.k === 'head' ? <p class="eyebrow" set:html={b.title || b.b?.[0]?.h} /> : b.k === 'list' ? b.items.map((x: string) => <p set:html={x} />) : b.k === 'text' ? b.b.map((x: any) => <p set:html={x.h} />) : null)}</div>}
     <div class="phero-c">
       {h1?.eyebrow && <p class="eyebrow" set:html={h1.eyebrow} />}
       <h1 data-chars set:html={title || h1?.title} />
@@ -22,5 +34,17 @@ const n = strip(title || h1?.title).length; const size = n < 28 ? 'xl' : n < 70 
       {rest.map((b) => b.k === 'head' ? <p class="phero-sub" set:html={b.title || b.b?.[0]?.h} /> : b.k === 'text' ? <div class="copy"><Atoms b={b.b} start={2} /></div> : b.k === 'list' ? <ul class="chips">{b.items.map((x: string) => <li set:html={x} />)}</ul> : b.k === 'btn' ? <Btn {...b} /> : null)}
     </div>
     {form && <div class="phero-form" id="form"><Form fields={form.fields} submit={form.submit} id="top-form" />{imgs.length > 0 && <div class="badges">{imgs.map((x: any) => <Pic i={x} />)}</div>}</div>}
+    {!compact && !form && (
+      <div class={`stage fx-${fx}`} data-stage={fx} aria-hidden="true">
+        <div class="stage-frame">
+          {fx === 'clip'
+            ? <video src={`/clips/${art}.mp4`} poster={`/clips/${art}.webp`} autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+            : <img src={`/art/${art}.webp`} srcset={`/art/${art}-s.webp 800w, /art/${art}.webp 1600w`} sizes="(max-width: 900px) 90vw, 46vw" width="1600" height="900" alt="" fetchpriority="high" />}
+        </div>
+        {fx === 'orbit' && <svg class="stage-ring" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" /></svg>}
+        <img class="stage-ball" src="/art/ball.webp" width="64" height="64" alt="" />
+      </div>
+    )}
   </div>
 </section>
+{badges.length > 0 && <div class="wrap trustbar"><ul>{badges.map((x: any) => <li><Pic i={x} eager /></li>)}</ul></div>}

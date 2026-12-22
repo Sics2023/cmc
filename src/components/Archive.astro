@@ -6,7 +6,7 @@ import BlogSide from './BlogSide.astro';
 const { title, posts, meta } = Astro.props;
 ---
 <Base title={meta} art="blog">
-  <PageHero s={[]} art="blog" title={title} />
+  <PageHero s={[]} art="blog" title={title} compact />
   {posts.length > 0 && <section class="sec blog"><div class="wrap"><div class="posts">{posts.map((p: any, i: number) => <PostCard p={p} i={i} />)}</div></div></section>}
   <BlogSide />
 </Base>

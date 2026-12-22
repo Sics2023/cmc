@@ -112,8 +112,8 @@ if (!reduced) {
     const w = splitWords(el, 'fw');
     gsap.fromTo(w, { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 48%', scrub: .5 } });
   });
-  $$('.lede, .copy, .run > li, .chips li, .btn, .info > div, .doubts li').forEach((el) => {
-    if (el.closest('.phero, .hero, .pop, .slides, .quotes, .burn-in, .sheet, .art-body, .legal')) return;
+  $$('.lede, .copy, .run > li, .chips li, .btn, .info > div').forEach((el) => {
+    if (el.closest('.phero, .hero, .pop, .slides, .quotes, .burn-in, .sheet, .art-body, .legal, .steps, .cmp, .tcards')) return;
     gsap.from(el, { y: 34, autoAlpha: 0, duration: .9, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: el, start: 'top 93%' } });
   });
   $$('.phero-c > *:not(h1), .phero-form, .phero-strip').forEach((el, i) => gsap.from(el, { y: 40, autoAlpha: 0, duration: 1, delay: .55 + i * .08, ease: 'power3.out', clearProps: 'all' }));
@@ -122,7 +122,15 @@ if (!reduced) {
 /* ---------- parallax sets + slat image reveals ---------- */
 if (!reduced) {
   $$('[data-parallax] img').forEach((im) => gsap.fromTo(im, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: im.closest('section') || im, start: 'top bottom', end: 'bottom top', scrub: true } }));
-  $$('[data-phero]').forEach((h) => gsap.to($('.phero-art', h), { yPercent: 16, scale: 1.08, ease: 'none', scrollTrigger: { trigger: h, start: 'top top', end: 'bottom top', scrub: true } }));
+  $$('[data-phero] .stage').forEach((st) => {
+    gsap.from(st, { scale: .86, rotate: -4, autoAlpha: 0, duration: 1.4, delay: .3, ease: 'power3.out', clearProps: 'opacity,visibility' });
+    gsap.to(st, { yPercent: 12, ease: 'none', scrollTrigger: { trigger: st.closest('section'), start: 'top top', end: 'bottom top', scrub: true } });
+    if (st.dataset.stage === 'tilt' && hover) {
+      const f = $('.stage-frame', st), hero = st.closest('section');
+      hero.addEventListener('pointermove', (e) => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; f.style.transform = `perspective(900px) rotateY(${x * 16}deg) rotateX(${-y * 12}deg)`; });
+      hero.addEventListener('pointerleave', () => { f.style.transform = ''; });
+    }
+  });
   $$('[data-slats]').forEach((el) => {
     const n = el.clientWidth > 700 ? 10 : 6; const f = document.createDocumentFragment(); const bars = [];
     for (let i = 0; i < n; i++) { const b = document.createElement('i'); b.className = 'slat'; b.style.left = `${(100 / n) * i}%`; b.style.width = `calc(${100 / n}% + 1px)`; f.append(b); bars.push(b); }
@@ -230,13 +238,18 @@ if (arcBox) {
   addEventListener('pointerup', up); addEventListener('pointercancel', up);
   $('[data-prev]', arcBox).addEventListener('click', () => step(-1)); $('[data-next]', arcBox).addEventListener('click', () => step(1));
   arc.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  if (!reduced) setInterval(() => { if (on && !drag && !document.hidden && !arcBox.matches(':hover, :focus-within')) step(1); }, 3600);
   if (!reduced) gsap.from(s, { x: -2.4, duration: 1.8, ease: 'power3.out', onUpdate: draw, scrollTrigger: { trigger: arc, start: 'top 80%' } });
 }
 
 /* testimonials */
 $$('[data-quotes]').forEach((q) => {
   const b = $$('.quotes-n button', q), t = $$('blockquote', q);
-  b.forEach((x, i) => x.addEventListener('click', () => { b.forEach((y, j) => y.setAttribute('aria-pressed', String(i === j))); t.forEach((y, j) => y.classList.toggle('on', i === j)); }));
+  let cur = 0;
+  const show = (i) => { cur = i; b.forEach((y, j) => y.setAttribute('aria-pressed', String(i === j))); t.forEach((y, j) => y.classList.toggle('on', i === j)); };
+  b.forEach((x, i) => x.addEventListener('click', () => show(i)));
+  let seen = false; new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(q);
+  if (!reduced) setInterval(() => { if (seen && !document.hidden && !q.matches(':hover, :focus-within')) show((cur + 1) % b.length); }, 6500);
 });
 
 /* logo rows lean into the scroll direction */
@@ -256,16 +269,69 @@ if (!reduced) {
       gsap.to(row, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: pin, start: () => (pin.offsetHeight > innerHeight ? 'bottom bottom' : 'center center'), end: () => '+=' + dist(), pin: s, scrub: .5, invalidateOnRefresh: true, anticipatePin: 1 } });
     });
   });
-  $$('[data-light]').forEach((l) => ScrollTrigger.create({ trigger: l, start: 'top 66%', onEnter: () => l.classList.add('lit'), onLeaveBack: () => l.classList.remove('lit') }));
   $$('.chat li').forEach((l) => {
     const tl = gsap.timeline({ scrollTrigger: { trigger: l, start: 'top 84%' } });
     tl.from($('.ask', l), { scale: .5, autoAlpha: 0, rotate: -5, duration: .7, ease: 'back.out(1.5)' }).from($('.ans', l), { scale: .6, autoAlpha: 0, rotate: 4, duration: .75, ease: 'back.out(1.3)' }, .4);
   });
-  $$('.tbl tbody tr').forEach((r) => gsap.from(r, { y: 44, autoAlpha: 0, duration: .8, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: r, start: 'top 95%' } }));
   $$('.cards-grid').forEach((g) => $$('.card', g).forEach((c, i) => gsap.from(c, { y: 90, rotateX: -16, autoAlpha: 0, transformPerspective: 1200, transformOrigin: '50% 0', duration: 1, delay: (i % 3) * .08, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: c, start: 'top 94%' } })));
   $$('.rows li, .cities li').forEach((r) => gsap.from(r, { y: 40, autoAlpha: 0, duration: .8, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: r, start: 'top 95%' } }));
   $$('.gal-row').forEach((g) => gsap.from(g.children, { x: 220, rotate: 5, autoAlpha: 0, stagger: { amount: .5 }, duration: 1.1, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: g, start: 'top 88%' } }));
-} else $$('[data-light]').forEach((l) => l.classList.add('lit'));
+}
+
+/* roadmap: the marble rolls down as each step is reached */
+$$('[data-steps]').forEach((ol) => {
+  const wrap = ol.parentElement, ball = $('.steps-ball', wrap), items = $$('li', ol);
+  if (reduced) { ol.style.setProperty('--run', '1'); ball.hidden = true; items.forEach((l) => l.classList.add('on')); return; }
+  ol.style.setProperty('--run', '0');
+  const go = (p) => {
+    const h = ol.offsetHeight - 30; const y = 8 + p * h;
+    ball.style.transform = `translate(0, ${y - 17}px) rotate(${p * 900}deg)`; ol.style.setProperty('--run', String(p));
+    items.forEach((l) => l.classList.toggle('on', l.offsetTop + 26 <= y + 4));
+  };
+  go(0);
+  ScrollTrigger.create({ trigger: ol, start: 'top 70%', end: 'bottom 60%', scrub: .6, onUpdate: (s) => go(s.progress) });
+  items.forEach((l) => gsap.from($('.steps-card', l), { x: 70, autoAlpha: 0, duration: .9, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: l, start: 'top 88%' } }));
+  gsap.fromTo($('.road-img img', ol.closest('.road')), { scale: 1.18 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: ol, start: 'top bottom', end: 'bottom top', scrub: true } });
+});
+
+if (!reduced) {
+  /* compare rows: claim slides in, the link draws, the reason answers */
+  $$('.cmp li').forEach((l) => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: l, start: 'top 90%' } });
+    tl.from($('.cmp-a', l), { x: -60, autoAlpha: 0, duration: .7, ease: 'power3.out', clearProps: 'all' })
+      .from($('.cmp-a img', l), { rotate: -90, scale: .4, duration: .8, ease: 'back.out(1.6)', clearProps: 'all' }, 0)
+      .from($('.cmp-link', l), { scaleX: 0, duration: .5, ease: 'power2.out', clearProps: 'all' }, .3)
+      .from($(':scope > p', l), { x: 50, autoAlpha: 0, duration: .7, ease: 'power3.out', clearProps: 'all' }, .45);
+  });
+  /* table cards: dealt onto the page like playing cards */
+  $$('[data-deal]').forEach((g) => gsap.from($$(':scope > article', g), { y: 140, rotate: (i) => (i % 2 ? 7 : -7), scale: .86, autoAlpha: 0, duration: 1, stagger: .09, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: g, start: 'top 85%' } }));
+  /* doubts: bubbles pop up around the person, one after another */
+  $$('[data-bubbles]').forEach((r) => {
+    gsap.from($('.talk-img', r), { clipPath: 'inset(50% 50% 50% 50% round 999px)', duration: 1.2, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: r, start: 'top 80%' } });
+    gsap.from($$('.doubts li', r), { scale: 0, autoAlpha: 0, duration: .75, stagger: .32, delay: .5, ease: 'back.out(1.8)', clearProps: 'all', scrollTrigger: { trigger: r, start: 'top 80%' } });
+  });
+  /* definition hub: the photo opens, then each point arrives from its side */
+  $$('[data-hub]').forEach((h) => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: h, start: 'top 75%' } });
+    tl.from($('.hub-img', h), { scale: .5, rotate: -20, autoAlpha: 0, duration: 1, ease: 'back.out(1.4)', clearProps: 'all' });
+    $$('li', h).forEach((l, k) => {
+      const col = getComputedStyle(l).gridColumnStart, side = col === '1' ? -1 : col === '3' ? 1 : 0;
+      tl.from(l, { x: side * 90, y: side ? 0 : (k ? 60 : -60), scale: .8, autoAlpha: 0, duration: .7, ease: 'back.out(1.5)', clearProps: 'all' }, .55 + k * .28);
+    });
+  });
+  /* statement thumbnails and about photos drift gently */
+  $$('.state .thumb img, .about .thumb img, .phero-card img').forEach((im) => gsap.fromTo(im, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: im.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true } }));
+}
+
+/* card rows on phones: swipe or let them play */
+if (!reduced) $$('[data-row]').forEach((row) => {
+  let vis = false; new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(row);
+  setInterval(() => {
+    if (wide.matches || !vis || document.hidden || row.matches(':hover, :focus-within')) return;
+    const w = row.firstElementChild.offsetWidth + 18;
+    row.scrollTo({ left: row.scrollLeft + w >= row.scrollWidth - row.clientWidth + 4 ? 0 : row.scrollLeft + w, behavior: 'smooth' });
+  }, 3800);
+});
 
 /* drag to scroll + lightbox */
 $$('[data-drag]').forEach((g) => {
@@ -274,6 +340,16 @@ $$('[data-drag]').forEach((g) => {
   addEventListener('pointermove', (e) => { if (!d) return; const x = e.clientX - d.x; if (Math.abs(x) > 5) moved = true; g.scrollLeft = d.l - x; });
   addEventListener('pointerup', () => { d = null; });
   g.addEventListener('dragstart', (e) => e.preventDefault());
+  if (!reduced && g.scrollWidth > g.clientWidth + 40) {
+    const kids = [...g.children]; kids.forEach((k) => { const c = k.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; g.append(c); });
+    let vis = false, acc = 0; new IntersectionObserver(([e]) => { vis = e.isIntersecting; }).observe(g);
+    const half = () => g.scrollWidth / 2;
+    gsap.ticker.add((_, dt) => {
+      if (!vis || d || document.hidden || g.matches(':hover, :focus-within')) return;
+      acc += dt * .045; const px = Math.floor(acc); acc -= px; g.scrollLeft += px;
+      if (g.scrollLeft >= half()) g.scrollLeft -= half();
+    });
+  }
   g.addEventListener('click', (e) => {
     const a = e.target.closest('[data-zoom]'); if (!a) return; e.preventDefault(); if (moved) return;
     const z = document.createElement('div'); z.className = 'zoom'; z.tabIndex = -1; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true');

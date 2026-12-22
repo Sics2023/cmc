@@ -1,0 +1,145 @@
+/*
+ * Type and spacing scale. Loaded last so it governs every page.
+ * Desktop: page title ~72px, section headings ~44px, labels 11px spaced capitals, intro text 18px, sections 112px apart.
+ * Phone:   page title ~42px, section headings ~30px, sections 72px apart.
+ */
+:root {
+  --sec: clamp(72px, 7.8vw, 112px);
+  --pad: clamp(20px, 3.4vw, 48px);
+  --r: clamp(16px, 1.5vw, 24px);
+  --edge: max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad)));
+  --h1: clamp(2.125rem, 1.45rem + 2.3vw, 3.5rem);   /* 34 -> 56px */
+  --h2: clamp(1.625rem, 1.25rem + 1.15vw, 2.25rem); /* 26 -> 36px */
+  --h2s: clamp(1.45rem, 1.15rem + .9vw, 1.875rem);  /* 23 -> 30px */
+  --h3: clamp(1.0625rem, 1rem + .22vw, 1.25rem);    /* 17 -> 20px */
+  --lede: clamp(1.0625rem, 1.02rem + .12vw, 1.125rem); /* 17 -> 18px */
+}
+body { font-size: 1rem; line-height: 1.65; }
+@media (min-width: 1200px) { body { font-size: 1.0625rem; } }
+.wrap { max-width: 1320px; }
+h1, h2, h3, h4 { font-stretch: 100%; font-weight: 620; }
+
+/* every section heading on one size */
+h2, h2.mid, .state h2, .state h2.mid, .take-h h2, .burn h2, .split h2, .prose h2, .faq-h h2, .form-l h2, .gal h2, .slides-head h2,
+.logos-h, .cta-b h2, .chat h2, .rel h2, .news h2, .faq-h h2, .t-biz h2, .legal h2, .art-body h2, .exp-h + * h2 {
+  font-size: var(--h2); line-height: 1.1; letter-spacing: -.028em; max-width: 22em;
+}
+h2.mid, .state h2.mid { font-size: var(--h2s); }
+.burn h2 { max-width: 26em; }
+:is(.band, .closing) h2 { max-width: 18em; }
+.take-h h2 { line-height: 1.05; }
+h3, .rows h3, .faq h3, .slide-b h3, .card h3, .n1 .card h3, .post h3 { font-size: var(--h3); line-height: 1.25; letter-spacing: -.015em; }
+.rows h3 { font-size: clamp(1.0625rem, 1rem + .3vw, 1.3rem); }
+.lede, .phero-sub, .state-sub { font-size: var(--lede); line-height: 1.6; letter-spacing: -.005em; font-weight: 440; }
+.phero-sub, .state-sub { font-weight: 560; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: .72rem; font-weight: 650; letter-spacing: .22em; text-transform: uppercase; line-height: 1.5; margin-bottom: 16px; }
+.eyebrow::before { content: ''; flex: none; width: 9px; height: 9px; border-radius: 50%; background: url(/art/ball.webp) center / contain; }
+.head { margin-bottom: clamp(24px, 2.6vw, 40px); }
+.head.row { margin-bottom: clamp(28px, 3.6vw, 56px); }
+.head-p { margin-top: 16px; }
+
+/* page titles */
+.phero h1, .t-lg h1 { font-size: var(--h1); line-height: 1.02; letter-spacing: -.035em; }
+.t-xl h1 { font-size: clamp(2.375rem, 1.6rem + 2.8vw, 4rem); line-height: 1; }
+.t-md h1 { font-size: clamp(1.875rem, 1.35rem + 1.6vw, 2.75rem); line-height: 1.08; }
+.phero { min-height: min(86svh, 860px); }
+.phero-in { padding-top: clamp(112px, 10vw, 140px); }
+.phero-c > * + * { margin-top: 18px; }
+.art-h { padding: clamp(130px, 12vw, 180px) 0 clamp(110px, 13vw, 210px); }
+.art-h h1 { font-size: clamp(1.875rem, 1.35rem + 1.8vw, 3rem); line-height: 1.1; }
+.art-body h2 { font-size: clamp(1.4rem, 1.15rem + .8vw, 1.875rem); }
+
+/* home */
+.hero-t { font-size: clamp(2.25rem, min(3.9vw, 7vh), 3.75rem); line-height: .98; letter-spacing: -.04em; font-stretch: 104%; max-width: 7.6em; }
+.hero-tabs button[data-go] { font-size: clamp(.86rem, .8rem + .35vw, 1.1rem); }
+.hero-badges img { height: 50px; }
+.t-biz h2 { font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.75rem); }
+.t-rate h3 { font-size: clamp(1.2rem, 1rem + .6vw, 1.6rem); }
+.t-traf .num { font-size: clamp(2.75rem, 1.9rem + 2.6vw, 4.25rem); }
+.trust-grid > .t-rate { min-height: 220px; }
+.burn h2 { line-height: 1.15; }
+.burn-stage { min-height: 82svh; }
+.burn-in { padding-top: 30vh; }
+.burn-in li { font-size: clamp(1rem, .98rem + .1vw, 1.0625rem); padding-block: 12px; }
+.exp-b h3 { font-size: clamp(2rem, 1.35rem + 2.3vw, 3.5rem); }
+.exp-b p { font-size: var(--lede); }
+.exp-h { font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
+.quotes-stage blockquote { font-size: clamp(1.125rem, .98rem + .6vw, 1.5rem); line-height: 1.45; letter-spacing: -.02em; max-width: 36em; }
+.quotes-h { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 650; }
+.cases { --cw: clamp(250px, 24vw, 360px); }
+.arc { height: clamp(330px, 30vw, 440px); }
+.case h3 { font-size: clamp(1.25rem, 1.05rem + .6vw, 1.6rem); }
+.case p { font-size: .95rem; line-height: 1.5; }
+.case div { padding: clamp(18px, 1.8vw, 26px); }
+.wins-img { max-height: 620px; max-width: 520px; }
+.mq li { width: clamp(140px, 13vw, 200px); height: clamp(90px, 8vw, 124px); }
+.foot h2 { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.75rem); }
+.foot-grid { padding-bottom: clamp(140px, 15vw, 220px); }
+
+/* inner sections */
+.doubts li { font-size: 1.0625rem; }
+.split-img { aspect-ratio: 4 / 3; max-height: 600px; }
+.split-b > * + * { margin-top: 22px; }
+.cta, .closing { min-height: 64svh; }
+.band { min-height: 0; }
+.ask { font-size: 1.0625rem; }
+.slide { width: clamp(270px, 28vw, 420px); }
+.slide-img { height: clamp(150px, 18vh, 210px); }
+.n1 .card, .n1 .card-img { min-height: 340px; }
+.t-xl h1 + .lede { max-width: 34em; }
+.find input { font-size: clamp(1.15rem, 1rem + .5vw, 1.5rem); }
+.post.big h3 { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.75rem); }
+.mega-img { height: 160px; }
+.gal-row img { height: clamp(220px, 22vw, 340px); }
+
+/* buttons a touch smaller */
+.btn { min-height: 54px; padding: 10px 62px 10px 22px; font-size: .98rem; }
+.btn-m { width: 38px; height: 38px; margin-top: -19px; right: 8px; }
+@media (hover: hover) { .btn:not(.still):hover { padding: 10px 22px 10px 62px; } .btn:hover .btn-m { right: calc(100% - 46px); } }
+
+/* ---------- phones: nothing cut, nothing hidden ---------- */
+@media (max-width: 640px) {
+  .head.row { gap: 14px; }
+  .btn { width: auto; max-width: 100%; }
+  .note-link { padding: 20px 70px 20px 20px; }
+  .tbl-wrap { overflow-x: auto; }
+  .exp-b { padding-top: 150px; }
+  .exp-b h3 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .cases-h .arrows button, .wins .arrows button { width: 48px; height: 48px; }
+  .arc { height: 400px; }
+  .cases { --cw: min(78vw, 320px); }
+  .quotes-n { grid-template-columns: minmax(0, 1fr); }
+  .info div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .faq summary { gap: 14px; }
+  .tog { width: 54px; }
+  details[open] .tog img { translate: 20px 0; }
+  .hero-tabs { gap: 8px; }
+  .hero-tabs button[data-go] { font-size: .8rem; }
+  .phero-strip img { max-width: 100%; height: 38px; }
+  .split-img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 380px) { .hero-t { font-size: 2.1rem; } .hero-badges img { height: 38px; } }
+
+/* reading sizes for the newer layouts */
+.talk-ring .doubts li { font-size: 1rem; line-height: 1.45; }
+.cmp h3 { font-size: clamp(1rem, .97rem + .15vw, 1.125rem); }
+.steps-card h3, .tcards h3 { font-size: var(--h3); }
+.chips li { font-size: .9rem; }
+.mega-t { font-size: .95rem; }
+.sheet nav > ul > li > a { font-size: clamp(1.75rem, 7vw, 2.6rem); }
+.copy, .prose-b, .split-b .copy { font-size: 1em; }
+.prose.solo .copy { font-size: var(--lede); line-height: 1.6; }
+@media (hover: none) { .cities a img { display: none; } }
+
+/* soft drop shadows on pictures */
+:is(.split-img, .thumb, .card-img, .post-img, .case, .wins-img figure, .gal-row a, .tcards-img, .cmp-a img, .phero-card, .slide, .mq li, .art-fig img, .recent img, .pairs figure img, .faces img) {
+  box-shadow: 0 28px 56px -30px rgb(15 12 29 / .42), 0 8px 18px -12px rgb(15 12 29 / .2);
+}
+.card { box-shadow: 0 1px 0 var(--line), 0 24px 50px -34px rgb(15 12 29 / .3); }
+.card .card-img { box-shadow: none; }
+/* eyebrow: a short gold rule leads into the label */
+.eyebrow::before { width: 28px; height: 2px; border-radius: 2px; background: var(--gold); }
+:is(.phero, .exp-p, .band, .about) .eyebrow::before { background: currentColor; opacity: .6; }
+/* buttons glow softly in their own colour */
+.btn:not(.still) { box-shadow: 0 16px 32px -14px rgb(15 12 29 / .55); }
+:is(.problem, .dark, .foot) .btn:not(.still) { box-shadow: 0 16px 34px -12px rgb(255 194 74 / .55); }
