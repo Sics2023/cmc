@@ -439,7 +439,7 @@ $$('[data-form]').forEach((f) => f.addEventListener('submit', async (e) => {
     return;
   }
   const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k.replace(/&amp;/g, '&')}: ${v}`).join('\n');
-  location.href = `mailto:dipeeka@cmcpros.in?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:dipeeka@cmcpros.in,curiousmind18@gmail.com?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
   msg.textContent = 'Your email app is opening with your message ready to send.';
 }));
 

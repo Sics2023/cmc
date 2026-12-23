@@ -10,7 +10,10 @@
     "twitter": ""
   },
   "business": {
-    "email": "curiousmind18@gmail.com",
+    "email": [
+      "dipeeka@cmcpros.in",
+      "curiousmind18@gmail.com"
+    ],
     "telephone": "+919678398869",
     "priceRange": "₹₹",
     "address": {
@@ -119,7 +122,7 @@
     },
     "/branding-lp-cmc/thank-you/": {
       "title": "Thank you B - Curiousmind Consulting",
-      "description": "Call: +91 96783 98869Email: dipeeka@staging.cmcpros.in",
+      "description": "Call: +91 96783 98869Email: dipeeka@cmcpros.in, curiousmind18@gmail.com",
       "published": "2024-07-21T09:53:34+05:30",
       "modified": "2024-07-21T10:41:44+05:30",
       "image": "/og/branding.jpg",
@@ -260,7 +263,7 @@
     },
     "/google-ads-agency-lp/thank-you/": {
       "title": "Thank You GA - Curiousmind Consulting",
-      "description": "Call: +91 60039-22482 | Address: House No. 2, Bylane 2, GS Rd, Ananda Nagar, Guwahati, Assam, 781006 | Email: dipeeka@cmcpros.in",
+      "description": "Call: +91 60039-22482 | Address: House No. 2, Bylane 2, GS Rd, Ananda Nagar, Guwahati, Assam, 781006 | Email: dipeeka@cmcpros.in, curiousmind18@gmail.com",
       "published": "2024-07-20T09:46:53+05:30",
       "modified": "2024-09-12T14:41:57+05:30",
       "image": "/og/paid.jpg",
@@ -282,7 +285,7 @@
     },
     "/lp-dm-md/thank-you/": {
       "title": "Thank you DM - Curiousmind Consulting",
-      "description": "Call: +91 96783 98869Email: dipeeka@staging.cmcpros.in",
+      "description": "Call: +91 96783 98869Email: dipeeka@cmcpros.in, curiousmind18@gmail.com",
       "published": "2024-07-21T10:12:34+05:30",
       "modified": "2024-07-21T10:31:39+05:30",
       "image": "/og/digital.jpg",
