@@ -47,7 +47,7 @@ const FIT: Record<ArtKey, string[]> = {
   track: ['analytics', 'chart', 'notebook', 'planning', 'computer'],
   blog: ['writing', 'reading', 'notebook', 'coffee laptop', 'headphones'],
 };
-const prio = (slug: string) => (/thank/.test(slug) ? 4 : /-in-/.test(slug) ? 3 : /(^|-)lp|landing|seo-services|real-estate/.test(slug) ? 2 : 1);
+const prio = (slug: string) => (/^about/.test(slug) ? 1 : /thank/.test(slug) ? 4 : /-in-/.test(slug) ? 3 : /(^|-)lp|landing|seo-services|real-estate/.test(slug) ? 2 : 1);
 
 const used = new Set<string>([...HOME_3D.map((k) => '3d:' + k), '3d:' + BLOG_3D, ...HOME_ICONS.map((k) => 'i:' + k), ...HOME_PHOTOS.map((k) => 'p:' + k), ...HOME_BURN.map((k) => 'p:' + k)]);
 const photos = PHOTOS as { id: string; topic: string; w: number; h: number }[];
@@ -133,8 +133,9 @@ for (const w of work) {
   ALLOC.set(w.p.slug, { hero, secs: w.plans.map((pl) => pl.wants.map(() => null)) });
 }
 const maxWants = Math.max(0, ...work.flatMap((w) => w.plans.map((pl) => pl.wants.length)));
-for (let n = 0; n < maxWants; n++) {
-  for (const w of work) {
+// main pages fill completely first, so their two-photo layouts are never left with one; then all other pages
+for (const group of [work.filter((w) => prio(w.p.slug) === 1), work.filter((w) => prio(w.p.slug) !== 1)]) for (let n = 0; n < maxWants; n++) {
+  for (const w of group) {
     const a = ALLOC.get(w.p.slug)!;
     w.plans.forEach((pl, i) => {
       if (n >= pl.wants.length) return;

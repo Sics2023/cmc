@@ -93,7 +93,7 @@
 .about { background: var(--ac); color: var(--ac-fg); }
 .about-art img { opacity: .16; }
 .about .wrap { position: relative; }
-.about h2 { position: sticky; top: 118px; }
+.about h2 { position: static; }
 .about-b > * + * { margin-top: 34px; }
 .about .lede p + p { margin-top: .8em; }
 @media (max-width: 860px) { .about h2 { position: static; } }

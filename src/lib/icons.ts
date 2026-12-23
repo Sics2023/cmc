@@ -44,6 +44,7 @@ export const ICONS: Record<string, string> = {
 };
 
 const RULES: [RegExp, string][] = [
+  [/strateg(y|ies)\s+(development|planning)/i, 'layers'],
   [/\byears?\b|experience/i, 'star'], [/success|portfolio|case stud/i, 'trend'], [/satisf|priority/i, 'heart'],
   [/phone|call|\+91|\d{5}\s?\d{5}/i, 'phone'], [/e-?mail|@/i, 'mail'], [/address|location|office|road|rd\b|nagar|assam|map|local|city|cities|geo/i, 'pin'],
   [/hour|time|day|week|month|24\/7|fast|speed|load/i, 'clock'], [/seo|search|keyword|rank|google search|serp/i, 'search'],

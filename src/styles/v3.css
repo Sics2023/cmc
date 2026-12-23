@@ -107,7 +107,9 @@
 .js [data-reveal='wipe'] { clip-path: inset(0 100% 0 0 round 30px); transition: clip-path 1.3s var(--io); }
 .js .flip [data-reveal='wipe'] { clip-path: inset(0 0 0 100% round 30px); }
 .js [data-reveal='rise'] { opacity: 0; transform: translateY(70px) rotate(4deg); transition: opacity .8s .35s, transform 1.2s var(--out) .35s; }
-.js [data-reveal].in { clip-path: inset(0 0 0 0 round 0); opacity: 1; transform: none; }
+/* the finished clip sits well outside the picture, so its drop shadow is never cut off */
+.js [data-reveal='wipe'].in, .js .flip [data-reveal='wipe'].in { clip-path: inset(-140px -140px -140px -140px round 30px); }
+.js [data-reveal='rise'].in { opacity: 1; transform: none; }
 
 /* ---------- Our Values and other about-two-column sections ---------- */
 .values { background: #fff; }
@@ -919,3 +921,25 @@ main .wrap.art-fig { margin-top: calc(-1 * clamp(130px, 12vw, 190px)); border-ra
 .phero.hasform .btn:not(.still) { background: var(--grad) !important; color: #fff !important; box-shadow: var(--shadow-glow) !important; }
 .phero.hasform .btn-m { background-color: #fff !important; }
 @media (max-width: 900px) { .ring-pts li, .ring-stage:is(.n2, .n3, .n4) .ring-pts li { position: relative; left: auto !important; top: auto !important; translate: none !important; scale: none !important; width: 100% !important; } }
+
+/* ---------- one drop shadow for every picture: plum, visible on all sides, strongest below ---------- */
+:root {
+  --shadow-img: 0 6px 14px -4px rgb(43 19 56 / .16), 0 26px 50px -12px rgb(43 19 56 / .36), 0 44px 80px -30px rgb(219 39 119 / .3);
+  --shadow-img-s: 0 4px 10px -3px rgb(43 19 56 / .16), 0 16px 30px -8px rgb(43 19 56 / .34);
+}
+main :is(.c-a, .thumb, .wide-fig, .split-img, .svc-pic, .pv-photo, .burn-img, .wins-img figure, .phero-card, .comp-back, .comp-front, .comp-arch, .road-img) { box-shadow: var(--shadow-img) !important; }
+main :is(.c-b, .pv-photo2, .burn-img2, .post-img, .gal-row a, .pairs figure:not(.icon):not(.logo), .panel-img .vis, .recent img, .c-chip, .p-chip, .pv-chip) { box-shadow: var(--shadow-img-s) !important; }
+main :is(.art-fig img, .map iframe) { box-shadow: var(--shadow-img) !important; }
+main .hub-img .vis { box-shadow: 0 0 0 10px #fff, var(--shadow-img) !important; }
+/* room for the shadow where a scroller or panel would trim it */
+main .gal-row { padding-block: 14px 58px; margin-block: -14px -34px; }
+main .panel-img { margin: 28px 30px 40px 14px; }
+@media (max-width: 860px) { main .panel-img { margin: 0 20px 38px; } }
+/* photo in the speech-bubble section: framed like the rest */
+main .talk-img .vis-photo, main .talk-img .vis-3d { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 28px; border: 8px solid #fff; box-shadow: var(--shadow-img); }
+@media (max-width: 900px) {
+  /* swipe rows: room for the shadow under the cards */
+  main .slides-row { padding-bottom: 54px; margin-bottom: -26px; }
+  main .exp-rail { padding-bottom: 54px; margin-bottom: -26px; }
+  .hero-art .ha-person { max-width: 92%; translate: -50% 0; }
+}
