@@ -1,7 +1,8 @@
 ---
 import Pic from './Pic.astro';
 import { artStyle, type ArtKey } from '../lib/art';
-const { p, big, i = 0, title, ex } = Astro.props as { p: any; big?: boolean; i?: number; title?: string; ex?: string };
+const { p, big, i = 0, title, ex, top } = Astro.props as { p: any; big?: boolean; i?: number; title?: string; ex?: string; top?: boolean };
+const H = top ? 'h2' : 'h3'; // directly under the page's h1 on the blog and archives
 const A: ArtKey[] = ['google', 'paid', 'performance', 'branding', 'search', 'funnel'];
 const a = A[i % A.length];
 ---
@@ -9,7 +10,7 @@ const a = A[i % A.length];
   <a href={`/${p.slug}/`}>
     <div class="post-img" data-slats>{p.img ? <Pic i={p.img} /> : <img src={`/v2/${a}-s.webp`} width="800" height="450" alt="" loading="lazy" />}</div>
     <p class="post-m"><time datetime={p.iso.slice(0, 10)}>{p.date}</time>{p.author && <span>By {p.author}</span>}</p>
-    <h3 set:html={title || p.title} />
+    <H class="post-t" set:html={title || p.title} />
     {ex && <p set:html={ex} />}
   </a>
 </article>

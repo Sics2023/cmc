@@ -136,13 +136,13 @@
 .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 70px) clamp(18px, 2vw, 32px); }
 .post[hidden] { display: none; }
 .post.big { grid-column: span 2; grid-row: span 2; }
-.post.big h3 { font-size: clamp(1.7rem, 3.2vw, 3.3rem); letter-spacing: -.035em; }
+.post.big .post-t { font-size: clamp(1.7rem, 3.2vw, 3.3rem); letter-spacing: -.035em; }
 .post-img { aspect-ratio: 16 / 9; border-radius: calc(var(--r) * .8); background: var(--ac); overflow: hidden; }
 .post-img img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.1s var(--out); }
-.post h3 { font-size: clamp(1.25rem, 1.6vw, 1.65rem); line-height: 1.2; display: inline; padding-bottom: 2px; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 3px no-repeat; transition: background-size .6s var(--out); }
+.post .post-t { font-size: clamp(1.25rem, 1.6vw, 1.65rem); line-height: 1.2; display: inline; padding-bottom: 2px; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 3px no-repeat; transition: background-size .6s var(--out); }
 .post-m { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .95rem; color: var(--mute); margin: 18px 0 8px; }
-.post h3 + p { margin-top: .7em; color: var(--mute); }
-@media (hover: hover) { .post a:hover img { scale: 1.06; } .post a:hover h3 { background-size: 100% 3px; } }
+.post .post-t + p { margin-top: .7em; color: var(--mute); }
+@media (hover: hover) { .post a:hover img { scale: 1.06; } .post a:hover .post-t { background-size: 100% 3px; } }
 @media (max-width: 1000px) { .posts { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .posts { grid-template-columns: 1fr; } .post.big { grid-column: auto; } }
 

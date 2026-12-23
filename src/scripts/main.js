@@ -183,10 +183,13 @@ if (exp) {
   let W = 1, pts = [];
   const build = () => {
     W = row.scrollWidth; svg.setAttribute('viewBox', `0 0 ${W} 110`);
-    let d = 'M0 60'; const step = W / cards.length;
-    cards.forEach((_, i) => { const x = i * step; d += ` C ${x + step * .3} ${i % 2 ? 20 : 96}, ${x + step * .7} ${i % 2 ? 96 : 20}, ${x + step} 60`; });
+    let d = 'M0 60'; const step = W / cards.length, S = 60; pts = [{ x: 0, y: 60 }];
+    cards.forEach((_, i) => {
+      const x = i * step, y1 = i % 2 ? 20 : 96, y2 = i % 2 ? 96 : 20;
+      for (let k = 1; k <= S; k++) { const t = k / S, u = 1 - t; pts.push({ x: x + step * (.9 * u * u * t + 2.1 * u * t * t + t * t * t), y: 60 * u * u * u + 3 * u * u * t * y1 + 3 * u * t * t * y2 + 60 * t * t * t }); } // the same curve, worked out instead of measured
+      d += ` C ${x + step * .3} ${i % 2 ? 20 : 96}, ${x + step * .7} ${i % 2 ? 96 : 20}, ${x + step} 60`;
+    });
     bg.setAttribute('d', d); fg.setAttribute('d', d);
-    const L = fg.getTotalLength(); pts = Array.from({ length: 801 }, (_, i) => fg.getPointAtLength((L * i) / 800));
   };
   const place = (p) => {
     const sr = svg.getBoundingClientRect(), rr = rail.getBoundingClientRect(), r = ball.offsetWidth;
@@ -414,6 +417,7 @@ $$('[data-drag]').forEach((g) => {
 /* blog search */
 const find = $('.find input');
 if (find) find.addEventListener('input', () => { const q = find.value.trim().toLowerCase(); $$('.blog .post').forEach((p) => { p.hidden = !!q && !p.dataset.search.includes(q); }); ScrollTrigger.refresh(); });
+const asked = new URLSearchParams(location.search).get('s'); if (find && asked) { find.value = asked; find.dispatchEvent(new Event('input')); }
 
 /* ---------- popups ---------- */
 const show = (id) => { const d = document.getElementById(id); if (d && !d.open) { d.showModal(); lock(true); } };

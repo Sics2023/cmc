@@ -1,4 +1,5 @@
 ---
+import { small } from '../lib/img';
 /**
  * Page opening. Copy on the left; on the right a composition the allocator reserved for this page alone:
  *   mock  — a live UI mockup with floating 3D icons
@@ -60,7 +61,7 @@ const fullSrc = full && h!.main!.type === 'img' ? h!.main!.src : '';
       <div class="hero-art blog-art" aria-hidden="true">
         <div class="ha-slide on" style="--c1:#fce7f3;--c2:#ddd6fe;--c3:#a855f7">
           <span class="ha-blob"></span><span class="ha-circle"></span><span class="ha-dot d1"></span><span class="ha-dot d2"></span><span class="ha-grid"></span>
-          {h.cut ? <img class="ha-person" src={h.cut.src} width={h.cut.w} height={h.cut.h} alt="" fetchpriority="high" /> : h.main?.type === 'img' && <img class="ha-person ha-comp" src={h.main.src} width={h.main.w} height={h.main.h} alt="" fetchpriority="high" />}
+          {h.cut ? <img class="ha-person" src={h.cut.src} srcset={small(h.cut.src, h.cut.w)} sizes="(max-width: 860px) 300px, 640px" width={h.cut.w} height={h.cut.h} alt="" fetchpriority="high" /> : h.main?.type === 'img' && <img class="ha-person ha-comp" src={h.main.src} width={h.main.w} height={h.main.h} alt="" fetchpriority="high" />}
           {h.icons[0] && <img class="ha-ic a" src={h.icons[0]} width="360" height="360" alt="" />}
           {h.icons[1] && <img class="ha-ic b" src={h.icons[1]} width="360" height="360" alt="" />}
         </div>
@@ -79,7 +80,7 @@ const fullSrc = full && h!.main!.type === 'img' ? h!.main!.src : '';
       <div class="comp comp-cut" data-comp aria-hidden="true">
         <div class="comp-arch" data-depth="8"><Visual v={h.main} eager /></div>
         <svg class="comp-ring" viewBox="0 0 200 200" data-depth="14"><circle cx="100" cy="100" r="96" /></svg>
-        {h.cut && <img class="comp-person" src={h.cut.src} width={h.cut.w} height={h.cut.h} alt="" fetchpriority="high" data-depth="-6" />}
+        {h.cut && <img class="comp-person" src={h.cut.src} srcset={small(h.cut.src, h.cut.w)} sizes="(max-width: 860px) 280px, 560px" width={h.cut.w} height={h.cut.h} alt="" fetchpriority="high" data-depth="-6" />}
         {h.icons.map((src, k) => <img class={`comp-ic ci${k + 1}`} src={src} width="320" height="320" alt="" data-depth={String(24 + k * 12)} />)}
         <span class="comp-glass g1" data-depth="30"><i set:html={svg(glass[0])} /><b></b><b></b></span>
       </div>

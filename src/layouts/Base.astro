@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/sora/wght.css';
 import '@fontsource-variable/manrope/wght.css';
+import sora from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/home.css';
 import '../styles/sections.css';
@@ -15,9 +17,16 @@ import Footer from '../components/Footer.astro';
 import Popup from '../components/Popup.astro';
 import { artStyle, ART, type ArtKey } from '../lib/art';
 import { SITE } from '../lib/data';
-interface Props { title: string; desc?: string; art?: ArtKey; image?: string; type?: string; noindex?: boolean }
-const { title, desc = '', art = 'curious', image = `/v2/${Astro.props.art ?? 'curious'}.webp`, type = 'website', noindex } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+import Track from '../components/Track.astro';
+import { SEO, abs, seoFor, schema, type SeoExtra } from '../lib/seo';
+interface Props { title: string; desc?: string; art?: ArtKey; image?: string; type?: string; noindex?: boolean; seo?: SeoExtra }
+// src/data/seo.json has the last word on titles, descriptions, share images and what stays out of search
+const { art = 'curious', type = 'website', seo = {} } = Astro.props;
+const path = Astro.url.pathname, own = seoFor(path);
+const title = own.title ?? Astro.props.title, desc = own.description || Astro.props.desc || '';
+const image = own.image ?? Astro.props.image ?? SEO.site.defaultImage, noindex = own.noindex ?? Astro.props.noindex ?? false;
+const canonical = own.canonical ?? abs(path);
+const ld = schema(path, { ...own, title, description: desc, image, canonical, noindex }, seo);
 ---
 <!doctype html>
 <html lang="en-US">
@@ -25,18 +34,41 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
+    <link rel="preload" as="font" type="font/woff2" href={sora} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={manrope} crossorigin />
     {desc && <meta name="description" content={desc} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large'} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} Feed`} href="/feed.xml" />
+    {SEO.site.googleVerification && <meta name="google-site-verification" content={SEO.site.googleVerification} />}
+    {SEO.site.bingVerification && <meta name="msvalidate.01" content={SEO.site.bingVerification} />}
     <meta name="theme-color" content={ART[art].bg} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
     {desc && <meta property="og:description" content={desc} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta property="og:image" content={abs(image)} />
+    {image.startsWith('/og/') && <Fragment><meta property="og:image:type" content="image/jpeg" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></Fragment>}
+    <meta property="og:image:alt" content={title} />
+    {own.modified && <meta property="og:updated_time" content={own.modified} />}
+    {own.published && <meta property="article:published_time" content={own.published} />}
+    {own.modified && <meta property="article:modified_time" content={own.modified} />}
+    {type === 'article' && <Fragment>
+      {seo.section && <meta property="article:section" content={seo.section} />}
+      {seo.tags?.map((t) => <meta property="article:tag" content={t} />)}
+    </Fragment>}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    {desc && <meta name="twitter:description" content={desc} />}
+    <meta name="twitter:image" content={abs(image)} />
+    {SEO.site.twitter && <meta name="twitter:site" content={SEO.site.twitter} />}
+    <script is:inline type="application/ld+json" set:html={ld} />
+    <Track />
     <script is:inline>
       document.documentElement.classList.add('js');
       if (sessionStorage.getItem('cmc-slats')) document.documentElement.classList.add('arriving');

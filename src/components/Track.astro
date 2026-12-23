@@ -1,0 +1,15 @@
+---
+/** Tag Manager, Analytics and Clarity, as on the old site. They run only on the real domain, after the page has loaded, so test copies never count as visits. */
+import { SEO } from '../lib/seo';
+const { gtm, ga4, clarity, trackOn } = SEO.site;
+---
+<script is:inline define:vars={{ gtm, ga4, clarity, trackOn }}>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  if (location.hostname === trackOn || location.hostname === 'www.' + trackOn) addEventListener('load', function () {
+    var add = function (src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.append(s); };
+    if (gtm) { window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + gtm); }
+    if (ga4) { window.gtag('js', new Date()); window.gtag('config', ga4, { link_attribution: true }); add('https://www.googletagmanager.com/gtag/js?id=' + ga4); }
+    if (clarity) { window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); }; add('https://www.clarity.ms/tag/' + clarity); }
+  });
+</script>

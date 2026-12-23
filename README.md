@@ -42,6 +42,23 @@ npm run preview   # serves dist/
 
 URLs match the current site, so existing links and search rankings carry over.
 
+## SEO
+
+Everything is in one file, `src/data/seo.json`:
+
+| To change | Edit |
+| --- | --- |
+| A page's title, description or share picture | `pages` -> the page's address -> `title`, `description`, `image` |
+| Keep a page out of Google | add `"noindex": true` to that page |
+| Point a page's canonical somewhere else | add `"canonical": "https://..."` to that page |
+| Send an old address to a new one (301) | `redirects` |
+| Search Console, Bing, Tag Manager, Analytics, Clarity | `site` |
+| Address, phone, email, hours, profiles shown to Google | `business` |
+
+A new page or post works without an entry (it uses its own title and description), but it only joins the sitemap once it has one. Update `modified` when a page's content changes.
+
+Built from that file on every build: meta, Open Graph and Twitter tags, schema.org data (`src/lib/seo.ts`), `sitemap_index.xml`, `feed.xml`, `llms.txt` and `.htaccess` (redirects, caching, 404; `tools/htaccess.mjs`). Tracking runs only on cmcpros.in. Share pictures (1200x630) are in `public/og/`.
+
 ## Before going live: connect the forms
 
 Copy `.env.example` to `.env` and set `PUBLIC_FORM_ENDPOINT` to any service that accepts a JSON POST (Formspree, FormSubmit, your CRM, your own API). Until then, a form opens the visitor's email app with the message filled in and addressed to dipeeka@cmcpros.in.

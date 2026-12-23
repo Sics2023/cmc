@@ -2,9 +2,12 @@
  * Bright pink theme. Loaded last, so it governs every page.
  * Rules: light backgrounds, no black, no gold; any pink/violet surface carries white text.
  */
+/* stand-ins shown for the moment before the fonts arrive, sized to match so nothing moves */
+@font-face { font-family: 'Sora Stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Arial'); size-adjust: 106.1%; ascent-override: 91.4%; descent-override: 27.3%; line-gap-override: 0%; font-weight: 100 900; }
+@font-face { font-family: 'Manrope Stand-in'; src: local('Arial'), local('ArialMT'), local('Roboto'); size-adjust: 103.6%; ascent-override: 103.3%; descent-override: 29%; line-gap-override: 0%; }
 :root {
-  --display: 'Sora Variable', 'Sora', 'Segoe UI', system-ui, sans-serif;
-  --body: 'Manrope Variable', 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Sora Variable', 'Sora Stand-in', 'Sora', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Manrope Variable', 'Manrope Stand-in', 'Manrope', 'Segoe UI', system-ui, sans-serif;
   --font: var(--body);
   --ink: #2b1338;          /* plum text */
   --ink-2: #4a2a5a;

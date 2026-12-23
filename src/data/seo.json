@@ -1,0 +1,1400 @@
+{
+  "site": {
+    "googleVerification": "ThnKNgJXCEiVWZe7VQ7BNdRXvU2p0bGnw3ENWreIKYw",
+    "bingVerification": "",
+    "gtm": "GTM-KM22GDH",
+    "ga4": "G-47GT8GX4X9",
+    "clarity": "xceufak9at",
+    "trackOn": "cmcpros.in",
+    "defaultImage": "/og/default.jpg",
+    "twitter": ""
+  },
+  "business": {
+    "email": "curiousmind18@gmail.com",
+    "telephone": "+919678398869",
+    "priceRange": "₹₹",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "House No. 2, Bylane 2, Ananda Nagar, GS Road",
+      "addressLocality": "Guwahati",
+      "addressRegion": "Assam",
+      "postalCode": "781005",
+      "addressCountry": "IN"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 26.1445,
+      "longitude": 91.7362
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "09:30",
+        "closes": "18:30"
+      }
+    ],
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Guwahati"
+      },
+      {
+        "@type": "City",
+        "name": "Dibrugarh"
+      },
+      {
+        "@type": "City",
+        "name": "Jorhat"
+      },
+      {
+        "@type": "City",
+        "name": "Silchar"
+      },
+      {
+        "@type": "State",
+        "name": "Assam"
+      }
+    ],
+    "services": [
+      "Google Ads Management",
+      "Meta Ads Management",
+      "SEO Services",
+      "Social Media Marketing",
+      "Web Development",
+      "Lead Generation"
+    ],
+    "sameAs": [
+      "https://www.facebook.com/cmcpros",
+      "https://www.instagram.com/aicuriousmind",
+      "https://www.justdial.com/Guwahati/Curiousmind-Consulting-Near-Food-Ex-Gs-Road/9999PX361-X361-180904152048-U5D1_BZDET",
+      "https://maps.app.goo.gl/HPKFeJ1JstQmeNgWA",
+      "https://www.instagram.com/cmcpros/",
+      "https://www.youtube.com/@cmcpros",
+      "https://www.linkedin.com/company/cmcpros/"
+    ]
+  },
+  "pages": {
+    "/about-best-digital-marketing-agency-in-assam/": {
+      "title": "Best Digital Marketing Agency in Assam | cmcpros.in",
+      "description": "Meet Curiousmind Consulting, a digital marketing agency in Guwahati, Assam led by Dipeeka Saboo, a strategist in full funnel marketing, PPC and content.",
+      "published": "2023-01-12T16:42:49+05:30",
+      "modified": "2026-04-07T17:14:47+05:30",
+      "image": "/og/default.jpg"
+    },
+    "/best-digital-marketing-agency-in-guwahati/": {
+      "title": "Best Digital Marketing Agency in Guwahati - Curiousmind Consulting",
+      "description": "Looking for a digital marketing agency in Guwahati? Get the right strategy for social media, paid ads and SEO. Register for a free consultation with CMC.",
+      "published": "2026-06-20T13:27:49+05:30",
+      "modified": "2026-07-18T14:53:25+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/blog/": {
+      "title": "Blog - Curiousmind Consulting",
+      "description": "Practical ideas on SEO, paid ads, social media, branding and web development from the Curiousmind Consulting team, for businesses that want measurable marketing.",
+      "published": "2024-01-08T20:04:32+05:30",
+      "modified": "2026-04-01T10:40:07+05:30",
+      "image": "/og/blog.jpg"
+    },
+    "/branding-agency/": {
+      "title": "Branding Agency in Guwahati - Curiousmind Consulting",
+      "description": "Branding agency in Guwahati for logo design, brand identity, brochures and marketing collateral, built on strategy first. Get a free brand audit from CMC.",
+      "published": "2026-08-04T12:55:46+05:30",
+      "modified": "2026-08-17T11:27:09+05:30",
+      "image": "/og/branding.jpg"
+    },
+    "/branding-lp-cmc/": {
+      "title": "Logo Design & Brand Identity Agency - Curiousmind Consulting",
+      "description": "Logo design, digital branding, brand identity and packaging design for your business, based on strategy and a proven step-by-step process.",
+      "published": "2024-07-21T09:53:16+05:30",
+      "modified": "2024-07-26T03:49:48+05:30",
+      "image": "/og/branding.jpg"
+    },
+    "/branding-lp-cmc/thank-you/": {
+      "title": "Thank you B - Curiousmind Consulting",
+      "description": "Call: +91 96783 98869Email: dipeeka@staging.cmcpros.in",
+      "published": "2024-07-21T09:53:34+05:30",
+      "modified": "2024-07-21T10:41:44+05:30",
+      "image": "/og/branding.jpg",
+      "noindex": true
+    },
+    "/contact/": {
+      "title": "Contact - Curiousmind Consulting",
+      "description": "Contact Curiousmind Consulting, House No. 2, Bylane 2, GS Rd, Ananda Nagar, Guwahati, Assam 781005. Call +91-96783 98869 or make an online enquiry.",
+      "published": "2020-11-05T08:55:59+05:30",
+      "modified": "2026-04-30T11:55:19+05:30",
+      "image": "/og/contact.jpg"
+    },
+    "/digital-marketing-agency-in-ahmedabad/": {
+      "title": "Best Digital Marketing Agency in Ahmedabad, Gujarat",
+      "description": "We're one of the best digital marketing agency in Ahmedabad. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T07:46:31+05:30",
+      "modified": "2024-03-26T07:52:40+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-bengaluru/": {
+      "title": "Best Digital Marketing Agency in Bengaluru, Karnataka",
+      "description": "We're one of the best digital marketing agency in Bengaluru. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T08:28:53+05:30",
+      "modified": "2024-03-26T08:50:17+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-chandigarh/": {
+      "title": "Best Digital Marketing Agency in Chandigarh, Punjab",
+      "description": "We're one of the best digital marketing agency in Chandigarh. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T09:09:19+05:30",
+      "modified": "2024-03-26T09:30:57+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-chennai/": {
+      "title": "Best Digital Marketing Agency in Chennai, Tamil Nadu",
+      "description": "We're one of the best digital marketing agency in Chennai. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T09:33:45+05:30",
+      "modified": "2024-03-26T09:39:38+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-delhi/": {
+      "title": "Best Digital Marketing Agency in Delhi, NCR",
+      "description": "We're one of the best digital marketing agency in Delhi, NCR. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T10:07:58+05:30",
+      "modified": "2024-03-26T10:15:51+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-goa/": {
+      "title": "Best Digital Marketing Agency in Goa, India",
+      "description": "We're one of the best digital marketing agency in Goa, India. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T10:34:27+05:30",
+      "modified": "2024-03-26T11:35:19+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-gurugram/": {
+      "title": "Best Digital Marketing Agency in Gurugram, Haryana",
+      "description": "We're one of the best digital marketing agency in Gurugram. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T12:54:00+05:30",
+      "modified": "2024-03-26T15:34:27+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-guwahati-assam/": {
+      "title": "Best Digital Marketing Agency in Guwahati, Assam",
+      "description": "We're one of the best digital marketing agency in Guwahati, Assam. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-12T17:20:44+05:30",
+      "modified": "2024-06-17T11:42:25+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-hyderabad/": {
+      "title": "Best Digital Marketing Agency in Hyderabad",
+      "description": "We're one of the best digital marketing agency in Hyderabad. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T15:40:10+05:30",
+      "modified": "2024-03-26T15:48:17+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-kolkata/": {
+      "title": "Best Digital Marketing Agency in Kolkata, WB",
+      "description": "We're one of the best digital marketing agency in Kolkata. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T16:11:05+05:30",
+      "modified": "2024-03-26T16:18:37+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-lucknow/": {
+      "title": "Best Digital Marketing Agency in Lucknow, UP",
+      "description": "We're one of the best digital marketing agency in Lucknow. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T16:31:33+05:30",
+      "modified": "2024-03-26T16:44:07+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-mumbai/": {
+      "title": "Best Digital Marketing Agency in Mumbai, Maharashtra",
+      "description": "We're one of the best digital marketing agency in Mumbai. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T16:38:06+05:30",
+      "modified": "2024-03-26T16:54:47+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-new-delhi/": {
+      "title": "Best Digital Marketing Agency in New Delhi",
+      "description": "We're one of the best digital marketing agency in New Delhi. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T21:56:14+05:30",
+      "modified": "2024-03-26T22:01:42+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-noida/": {
+      "title": "Best Digital Marketing Agency in Noida, UP",
+      "description": "We're one of the best digital marketing agency in Noida. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T17:07:42+05:30",
+      "modified": "2024-03-26T19:13:17+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency-in-pune/": {
+      "title": "Best Digital Marketing Agency in Pune, Maharashtra",
+      "description": "We're one of the best digital marketing agency in Pune. Giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T19:33:58+05:30",
+      "modified": "2024-03-26T19:49:01+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/digital-marketing-agency/": {
+      "title": "Best Digital Marketing Agency - Curiousmind Consulting",
+      "description": "We're one of the best digital marketing agency in India, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-26T16:00:43+05:30",
+      "modified": "2025-05-08T19:17:59+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/dipeeka-saboo/": {
+      "title": "Dipeeka Saboo - Curiousmind Consulting",
+      "description": "Connect with Dipeeka Saboo, founder of Curiousmind Consulting, and amplify your business with more sales, leads and footfalls.",
+      "published": "2024-05-17T10:00:03+05:30",
+      "modified": "2024-08-26T11:28:36+05:30",
+      "image": "/og/default.jpg"
+    },
+    "/google-ads-agency-lp/": {
+      "title": "Google Ads Agency | Curiousmind Consulting",
+      "description": "Curiosmind Consulting is a Google Ads Agency, where we promise 30% improved results on your PPC Campaigns, or a money-back guarantee.",
+      "published": "2024-07-20T07:53:04+05:30",
+      "modified": "2025-07-05T13:21:53+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/google-ads-agency-lp/thank-you/": {
+      "title": "Thank You GA - Curiousmind Consulting",
+      "description": "Call: +91 60039-22482 | Address: House No. 2, Bylane 2, GS Rd, Ananda Nagar, Guwahati, Assam, 781006 | Email: dipeeka@cmcpros.in",
+      "published": "2024-07-20T09:46:53+05:30",
+      "modified": "2024-09-12T14:41:57+05:30",
+      "image": "/og/paid.jpg",
+      "noindex": true
+    },
+    "/": {
+      "title": "Full-Funnel Digital Marketing Agency India | Curiousmind Consulting",
+      "description": "ROI-driven digital marketing agency in India. SEO, Google Ads, Meta Ads, Performance Marketing & Web Development. 100+ clients. 14x ROAS proven. Get a free audit.",
+      "published": "2020-11-21T18:29:44+05:30",
+      "modified": "2026-09-01T15:25:45+05:30",
+      "image": "/og/default.jpg"
+    },
+    "/lp-dm-md/": {
+      "title": "Free Digital Marketing Consultancy - Curiousmind Consulting",
+      "description": "Looking for a digital marketing agency in India? Find the gaps in your online presence with a free digital marketing consultancy from Curiousmind Consulting.",
+      "published": "2024-07-21T08:49:15+05:30",
+      "modified": "2026-06-19T17:59:01+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/lp-dm-md/thank-you/": {
+      "title": "Thank you DM - Curiousmind Consulting",
+      "description": "Call: +91 96783 98869Email: dipeeka@staging.cmcpros.in",
+      "published": "2024-07-21T10:12:34+05:30",
+      "modified": "2024-07-21T10:31:39+05:30",
+      "image": "/og/digital.jpg",
+      "noindex": true
+    },
+    "/paid-ads-agency-in-ahmedabad/": {
+      "title": "Best Paid Ads Agency in Ahmedabad, Gujarat for Marketing",
+      "description": "We're one of the best paid ads agency in Ahmedabad, Gujarat for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-27T09:33:48+05:30",
+      "modified": "2024-03-27T09:47:35+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-bengaluru/": {
+      "title": "Best Paid Ads Agency in Bengaluru, Karnataka for Marketing",
+      "description": "We're one of the best paid ads agency in Bengaluru for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-27T09:56:25+05:30",
+      "modified": "2024-03-27T10:13:01+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-chandigarh/": {
+      "title": "Best Paid Ads Agency in Chandigarh, Punjab for Marketing",
+      "description": "We're one of the best paid ads agency in Chandigarh, Punjab for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-27T10:25:32+05:30",
+      "modified": "2024-03-27T10:34:17+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-chennai/": {
+      "title": "Best Paid Ads Agency in Chennai, Tamil Nadu for Marketing",
+      "description": "We're one of the best paid ads agency in Chennai, Tamil Nadu for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T07:33:34+05:30",
+      "modified": "2024-03-28T07:37:16+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-delhi/": {
+      "title": "Best Paid Ads Agency in Delhi, NCR for Marketing",
+      "description": "We're one of the best paid ads agency in Delhi, NCR for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T07:45:26+05:30",
+      "modified": "2024-03-28T07:59:33+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-goa/": {
+      "title": "Best Paid Ads Agency in Goa, India for Marketing",
+      "description": "We're one of the best paid ads agency in Goa, India for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T08:57:28+05:30",
+      "modified": "2024-03-28T10:00:43+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-gurugram/": {
+      "title": "Best Paid Ads Agency in Gurugram, Haryana for Marketing",
+      "description": "We're one of the best paid ads agency in Gurugram, Haryana for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T09:08:00+05:30",
+      "modified": "2024-03-28T09:17:10+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-guwahati/": {
+      "title": "Best Paid Ads Agency in Guwahati, Assam for Marketing",
+      "description": "We're one of the best paid ads agency in Guwahati, Assam for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-12T17:26:32+05:30",
+      "modified": "2024-03-12T17:29:33+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-hyderabad/": {
+      "title": "Best Paid Ads Agency in Hyderabad, India for Marketing",
+      "description": "We're one of the best paid ads agency in Hyderabad, India for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T10:01:03+05:30",
+      "modified": "2024-03-28T10:17:56+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-kolkata/": {
+      "title": "Best Paid Ads Agency in Kolkata, WB for Marketing",
+      "description": "We're one of the best paid ads agency in Kolkata, WB for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T10:22:47+05:30",
+      "modified": "2024-03-28T11:17:20+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-lucknow/": {
+      "title": "Best Paid Ads Agency in Lucknow, UP for Marketing",
+      "description": "We're one of the best paid ads agency in Lucknow, UP for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T12:25:07+05:30",
+      "modified": "2024-03-28T12:27:38+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-mumbai/": {
+      "title": "Best Paid Ads Agency in Mumbai, India for Marketing",
+      "description": "We're one of the best paid ads agency in Mumbai, India for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T12:29:07+05:30",
+      "modified": "2024-03-28T12:31:47+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-noida/": {
+      "title": "Best Paid Ads Agency in Noida, UP for Marketing",
+      "description": "We're one of the best paid ads agency in Noida, UP for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T12:37:34+05:30",
+      "modified": "2024-03-28T12:39:59+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency-in-pune/": {
+      "title": "Best Paid Ads Agency in Pune, India for Marketing",
+      "description": "We're one of the best paid ads agency in Pune, India for marketing, giving best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-28T12:42:07+05:30",
+      "modified": "2024-03-28T12:45:32+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/paid-ads-agency/": {
+      "title": "Best Paid Ads Agency for Marketing - Curiousmind Consulting",
+      "description": "We're one of the best paid ads agency in India for marketing, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-26T17:26:46+05:30",
+      "modified": "2025-05-08T19:19:08+05:30",
+      "image": "/og/paid.jpg"
+    },
+    "/performance-marketing-agency-in-ahmedabad/": {
+      "title": "Best Performance Marketing Agency in Ahmedabad",
+      "description": "We're one of the best performance marketing agency in Ahmedabad, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:49:31+05:30",
+      "modified": "2024-03-11T20:52:51+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-bengaluru/": {
+      "title": "Best Performance Marketing Agency in Bengaluru",
+      "description": "We're one of the best performance marketing agency in Bengaluru, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:49:41+05:30",
+      "modified": "2024-03-09T11:34:33+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-chandigarh/": {
+      "title": "Best Performance Marketing Agency in Chandigarh",
+      "description": "We're one of the best performance marketing agency in Chandigarh, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-01-29T09:08:36+05:30",
+      "modified": "2024-03-09T10:28:29+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-chennai/": {
+      "title": "Best Performance Marketing Agency in Chennai",
+      "description": "We're one of the best performance marketing agency in Chennai, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:49:59+05:30",
+      "modified": "2024-03-09T10:53:22+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-delhi/": {
+      "title": "Best Performance Marketing Agency in Delhi",
+      "description": "We're one of the best performance marketing agency in Delhi, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:51:46+05:30",
+      "modified": "2024-03-09T11:03:11+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-goa/": {
+      "title": "Best Performance Marketing Agency in Goa",
+      "description": "We're one of the best performance marketing agency in Goa, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:51:55+05:30",
+      "modified": "2024-03-09T11:22:38+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-gurugram/": {
+      "title": "Best Performance Marketing Agency in Gurugram",
+      "description": "We're one of the best performance marketing agency in Gurugram, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:51:38+05:30",
+      "modified": "2024-03-09T11:45:31+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-guwahati/": {
+      "title": "Best Performance Marketing Agency in Guwahati",
+      "description": "We're one of the best Performance Marketing Agency in Guwahati, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-21T08:36:04+05:30",
+      "modified": "2024-03-12T19:19:36+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-hyderabad/": {
+      "title": "Best Performance Marketing Agency in Hyderabad",
+      "description": "We're one of the best Performance Marketing Agency in Hyderabad, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:51:30+05:30",
+      "modified": "2024-03-11T21:15:36+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-kolkata/": {
+      "title": "Best Performance Marketing Agency in Kolkata",
+      "description": "We're one of the best Performance Marketing Agency in Kolkata, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-21T08:37:51+05:30",
+      "modified": "2024-03-11T21:34:13+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-lucknow/": {
+      "title": "Best Performance Marketing Agency in Lucknow",
+      "description": "We're one of the best Performance Marketing Agency in Lucknow, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:51:21+05:30",
+      "modified": "2024-03-30T11:35:23+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-mumbai/": {
+      "title": "Best Performance Marketing Agency in Mumbai",
+      "description": "We're one of the best Performance Marketing Agency in Mumbai, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:50:50+05:30",
+      "modified": "2024-03-30T11:35:14+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-new-delhi/": {
+      "title": "Best Performance Marketing Agency in New Delhi",
+      "description": "We're one of the best Performance Marketing Agency in New Delhi, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:50:41+05:30",
+      "modified": "2024-03-11T21:10:43+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-noida/": {
+      "title": "Best Performance Marketing Agency in Noida",
+      "description": "We're one of the best Performance Marketing Agency in Noida, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:50:28+05:30",
+      "modified": "2024-03-11T21:03:48+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency-in-pune/": {
+      "title": "Best Performance Marketing Agency in Pune",
+      "description": "We're one of the best performance marketing agency in Pune, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-19T08:50:17+05:30",
+      "modified": "2024-03-09T10:37:52+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/performance-marketing-agency/": {
+      "title": "Best Performance Marketing Agency - Curiousmind Consulting",
+      "description": "We're one of the best performance marketing agency in India, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-01-25T08:17:51+05:30",
+      "modified": "2026-08-05T21:33:34+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/privacy-policy/": {
+      "title": "Privacy Policy - Curiousmind Consulting",
+      "description": "How Curiousmind Consulting (cmcpros.in) collects, uses and protects your information when you visit the website or send an enquiry.",
+      "published": "2024-01-11T07:38:15+05:30",
+      "modified": "2026-07-02T14:02:48+05:30",
+      "image": "/og/default.jpg"
+    },
+    "/real-estate-performance-thank-you/": {
+      "title": "Real Estate Performance Thank You - Curiousmind Consulting",
+      "description": "96783 98869",
+      "published": "2026-02-23T09:25:59+05:30",
+      "modified": "2026-02-23T10:34:29+05:30",
+      "image": "/og/performance.jpg",
+      "noindex": true
+    },
+    "/real-estate-performance/": {
+      "title": "Real Estate Lead Generation Agency - Curiousmind Consulting",
+      "description": "Real estate lead generation agency delivering exclusive, high-intent buyer leads with Google Ads and Meta Ads. Book a free lead strategy call.",
+      "published": "2026-02-17T18:02:41+05:30",
+      "modified": "2026-03-16T14:19:52+05:30",
+      "image": "/og/performance.jpg"
+    },
+    "/seo-agency-in-ahmedabad/": {
+      "title": "Best SEO Agency in Ahmedabad, Gujarat",
+      "description": "We're one of the best seo agency in Ahmedabad, GJ. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-30T19:16:32+05:30",
+      "modified": "2024-03-31T18:55:14+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-bengaluru/": {
+      "title": "Best SEO Agency in Bengaluru, Karnataka | cmcpros.in",
+      "description": "We're one of the best SEO agency in Bengaluru, India. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-31T19:07:55+05:30",
+      "modified": "2024-04-02T06:59:39+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-chandigarh/": {
+      "title": "Best SEO Agency in Chandigarh, India for Marketing",
+      "description": "We're one of the best SEO agency in Chandigarh, India. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-02T07:37:42+05:30",
+      "modified": "2024-04-09T06:52:13+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-chennai/": {
+      "title": "Best SEO Agency in Chennai, Tamil Nadu for Marketing",
+      "description": "We're one of the best seo agency in Chennai, India. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T06:28:38+05:30",
+      "modified": "2024-04-09T06:49:22+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-delhi/": {
+      "title": "Best SEO Agency in Delhi, India for Marketing",
+      "description": "We're one of the best seo agency in Delhi, India. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T06:37:29+05:30",
+      "modified": "2024-04-09T06:47:37+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-goa/": {
+      "title": "Best SEO Agency in Goa, India for Marketing",
+      "description": "We're one of the best seo agency in Goa, India. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T07:23:45+05:30",
+      "modified": "2024-04-09T08:13:52+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-gurugram/": {
+      "title": "Best SEO Agency in Gurugram, Haryana",
+      "description": "We're one of the best seo agency in Gurugram, Haryana. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T08:14:16+05:30",
+      "modified": "2024-04-09T08:48:00+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-guwahati/": {
+      "title": "Best SEO Agency in Guwahati, Assam",
+      "description": "We're one of the best seo agency in Guwahati, Assam. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-03-12T18:17:09+05:30",
+      "modified": "2024-03-31T18:55:37+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-hyderabad/": {
+      "title": "Best SEO Agency in Hyderabad, Telengana",
+      "description": "We're one of the best seo agency in Hyderabad. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T09:01:45+05:30",
+      "modified": "2024-04-09T09:15:13+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-kolkata/": {
+      "title": "Best SEO Agency in Kolkata, WB",
+      "description": "We're one of the best seo agency in Kolkata, WB. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T09:04:27+05:30",
+      "modified": "2024-04-09T09:28:34+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-lucknow/": {
+      "title": "Best SEO Agency in Lucknow, UP",
+      "description": "We're one of the best seo agency in Lucknow, UP. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T09:41:51+05:30",
+      "modified": "2024-04-09T10:20:05+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-mumbai/": {
+      "title": "Best SEO Agency in Mumbai, Maharashtra",
+      "description": "We're one of the best seo agency in Mumbai, MH. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T09:43:16+05:30",
+      "modified": "2024-04-09T10:23:39+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-noida/": {
+      "title": "Best SEO Agency in Noida, India",
+      "description": "We're one of the best seo agency in Noida, India. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T09:43:52+05:30",
+      "modified": "2024-04-09T10:42:21+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency-in-pune/": {
+      "title": "Best SEO Agency in Pune, Maharashtra for Marketing",
+      "description": "We're one of the best seo agency in Pune, India. Giving organic growth and best results to clients. Get onboarded to multiply your revenues.",
+      "published": "2024-04-09T10:54:30+05:30",
+      "modified": "2024-04-09T11:02:47+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-agency/": {
+      "title": "SEO Agency in India - Curiousmind Consulting",
+      "description": "SEO agency in India that turns organic traffic into qualified leads and revenue. Join 100+ businesses growing with CMC's data-driven SEO. Get a free SEO audit.",
+      "published": "2026-08-04T19:50:53+05:30",
+      "modified": "2026-08-17T11:49:35+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-services/": {
+      "title": "SEO Services - Curiousmind Consulting",
+      "description": "SEO services that bring business leads, not just rankings. Attract customers who are looking for you online. Register for a free online consultancy with CMC.",
+      "published": "2024-07-23T10:13:39+05:30",
+      "modified": "2024-07-23T11:22:41+05:30",
+      "image": "/og/seo.jpg"
+    },
+    "/seo-services/thank-you-seo/": {
+      "title": "Thank you seo - Curiousmind Consulting",
+      "description": "Call: +91 96783-98869",
+      "published": "2024-07-23T11:06:34+05:30",
+      "modified": "2024-07-23T11:13:52+05:30",
+      "image": "/og/seo.jpg",
+      "noindex": true
+    },
+    "/services-cmc/": {
+      "title": "Digital Marketing Services - Curiousmind Consulting",
+      "description": "Website development, SEO, paid ads, social media and content marketing from Curiousmind Consulting: full funnel marketing that brings quality leads and sales.",
+      "published": "2024-01-28T21:35:13+05:30",
+      "modified": "2025-05-08T19:08:17+05:30",
+      "image": "/og/digital.jpg"
+    },
+    "/social-media-marketing-agency-in-guwahati/": {
+      "title": "Best Social Media Marketing Agency in Guwahati, Assam",
+      "description": "We're one of the best social media marketing agency in Guwahati, Assam. Giving best to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-12T18:10:54+05:30",
+      "modified": "2024-04-11T12:20:09+05:30",
+      "image": "/og/social.jpg"
+    },
+    "/social-media-marketing-agency/": {
+      "title": "Social Media Marketing Agency in India - Curiousmind Consulting",
+      "description": "Social media marketing agency in India. Build your brand, grow your audience and generate leads with a data-driven strategy. Get a free social media audit.",
+      "published": "2026-08-04T21:37:15+05:30",
+      "modified": "2026-08-05T13:26:10+05:30",
+      "image": "/og/social.jpg"
+    },
+    "/terms-and-conditions/": {
+      "title": "Terms and conditions - Curiousmind Consulting",
+      "description": "The terms and conditions for using the Curiousmind Consulting website, cmcpros.in.",
+      "published": "2020-12-17T18:17:47+05:30",
+      "modified": "2020-12-17T18:17:47+00:00",
+      "image": "/og/default.jpg"
+    },
+    "/thank-you-smm/": {
+      "title": "Thank You SMM - Curiousmind Consulting",
+      "description": "Driving revenue growth and customer acquisition for brands across India through data-driven digital marketing strategies.",
+      "published": "2026-06-22T10:19:50+05:30",
+      "modified": "2026-06-22T15:47:15+05:30",
+      "image": "/og/social.jpg",
+      "noindex": true
+    },
+    "/web-development-agency-in-ahmedabad/": {
+      "title": "Best Web Development Agency in Ahmedabad, Gujarat",
+      "description": "We're one of the best web development agency in Ahmedabad, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T21:45:38+05:30",
+      "modified": "2024-03-26T21:49:30+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-bengaluru/": {
+      "title": "Best Web Development Agency in Bengaluru, Karnataka",
+      "description": "We're one of the best web development agency in Bengaluru, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T22:13:47+05:30",
+      "modified": "2024-03-26T22:28:56+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-chandigarh/": {
+      "title": "Best Web Development Agency in Chandigarh, Punjab",
+      "description": "We're one of the best web development agency in Chandigarh, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T23:08:00+05:30",
+      "modified": "2024-03-26T23:11:53+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-chennai/": {
+      "title": "Best Web Development Agency in Chennai, Tamil Nadu",
+      "description": "We're one of the best web development agency in Chennai, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T23:12:22+05:30",
+      "modified": "2024-03-26T23:17:13+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-delhi/": {
+      "title": "Best Web Development Agency in Delhi, NCR",
+      "description": "We're one of the best web development agency in Delhi, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T23:21:26+05:30",
+      "modified": "2024-03-26T23:23:46+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-goa/": {
+      "title": "Best Web Development Agency in Goa, India",
+      "description": "We're one of the best web development agency in Goa, India. giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T23:25:37+05:30",
+      "modified": "2024-03-26T23:28:48+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-gurugram/": {
+      "title": "Best Web Development Agency in Gurugram, Haryana",
+      "description": "We're one of the best web development agency in Gurugram, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T23:33:02+05:30",
+      "modified": "2024-03-26T23:34:56+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-guwahati/": {
+      "title": "Best Web Development Agency in Guwahati, Assam",
+      "description": "We're one of the best web development agency in Guwahati, Assam, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-12T17:32:48+05:30",
+      "modified": "2024-03-26T21:43:25+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-hyderabad/": {
+      "title": "Best Web Development Agency in Hyderabad",
+      "description": "We're one of the best web development agency in Hyderabad, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T23:46:22+05:30",
+      "modified": "2024-03-26T23:49:32+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-kolkata/": {
+      "title": "Best Web Development Agency in Kolkata, WB",
+      "description": "We're one of the best web development agency in Kolkata, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T23:52:55+05:30",
+      "modified": "2024-03-26T23:59:04+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-lucknow/": {
+      "title": "Best Web Development Agency in Lucknow, UP",
+      "description": "We're one of the best web development agency in Lucknow, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T23:57:04+05:30",
+      "modified": "2024-03-26T23:59:38+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-mumbai/": {
+      "title": "Best Web Development Agency in Mumbai, Maharashtra",
+      "description": "We're one of the best web development agency in Mumbai, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-27T00:00:56+05:30",
+      "modified": "2024-03-27T00:04:39+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-new-delhi/": {
+      "title": "Best Web Development Agency in New Delhi, India",
+      "description": "We're one of the best web development agency in New Delhi, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-26T23:39:14+05:30",
+      "modified": "2024-03-26T23:43:22+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-noida/": {
+      "title": "Best Web Development Agency in Noida, UP",
+      "description": "We're one of the best web development agency in Noida, UP. giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-27T00:07:14+05:30",
+      "modified": "2024-03-27T00:12:05+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency-in-pune/": {
+      "title": "Best Web Development Agency in Pune, Maharashtra",
+      "description": "We're one of the best web development agency in Pune, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-03-27T00:08:17+05:30",
+      "modified": "2024-03-27T00:14:57+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/web-development-agency/": {
+      "title": "Best Web Development Agency - Curiousmind Consulting",
+      "description": "We're one of the best web development agency in India, giving best results to clients. Get onboarded with us to multiply your revenues.",
+      "published": "2024-02-26T07:46:00+05:30",
+      "modified": "2026-08-14T13:05:43+05:30",
+      "image": "/og/web.jpg"
+    },
+    "/zero-click-search-seo/": {
+      "title": "7 Powerful Ways Zero-Click Search Is Changing SEO for Businesses",
+      "description": "Zero-click search is changing SEO. Discover how businesses can build search visibility, brand authority, local SEO and conversions even when users don't click.",
+      "published": "2026-08-25T12:20:56+05:30",
+      "modified": "2026-08-25T06:50:56+00:00",
+      "image": "/og/zero-click-search-seo.jpg"
+    },
+    "/ai-search-seo-businesses/": {
+      "title": "AI Search and SEO: How Businesses Can Stay Visible in the AI Era",
+      "description": "AI is changing how customers discover businesses. Learn how AI Search, Google AI Overviews and AI SEO are reshaping SEO and what businesses should do now.",
+      "published": "2026-08-19T11:22:44+05:30",
+      "modified": "2026-08-19T11:23:14+05:30",
+      "image": "/og/ai-search-seo-businesses.jpg"
+    },
+    "/case-studies-aac-block-manufacturer-lead-generation-case-study/": {
+      "title": "AAC Block Lead Generation Case Study: Google Ads + Meta Results",
+      "description": "Lead Generation Case Study: See how Curiousmind Consulting used Google Ads and Meta Lead Ads to generate quality leads and drive real sales for an Assam-based AAC Block manufacturer across Northeast India.",
+      "published": "2026-08-13T16:31:51+05:30",
+      "modified": "2026-08-13T16:40:30+05:30",
+      "image": "/og/case-studies-aac-block-manufacturer-lead.jpg"
+    },
+    "/case-studies-meta-ads-case-study-ecommerce-bicycle-brand-roas/": {
+      "title": "Meta Ads Case Study: 6.41X ROAS on 2.4X Higher Ad Spend",
+      "description": "A Meta Ads case study on how Curiousmind Consulting scaled an e-commerce brand selling bicycles and outdoor toys' spend 2.4X while ROAS climbed to 6.41X and CPC stayed ﬂat.",
+      "published": "2026-07-13T15:09:55+05:30",
+      "modified": "2026-08-13T16:38:25+05:30",
+      "image": "/og/case-studies-meta-ads-case-study-ecommer.jpg"
+    },
+    "/trust-signals-in-ai-search-ranking-factors/": {
+      "title": "7 Powerful Reasons Trust Signals in AI Search Are the New Ranking Factors",
+      "description": "Discover why trust signals in AI search are becoming critical ranking factors. Learn how credibility, brand authority, and AI recommendations shape visibility in 2025.",
+      "published": "2026-01-05T11:30:07+05:30",
+      "modified": "2026-01-05T06:00:07+00:00",
+      "image": "/og/trust-signals-in-ai-search-ranking-facto.jpg"
+    },
+    "/ai-generated-recommendations-visibility/": {
+      "title": "9 Powerful Truths About AI Generated Recommendations Visibility (A Game-Changing Shift)",
+      "description": "Discover what AI generated recommendations visibility means for brands in 2025 and how AI discovery is reshaping visibility, trust, and digital marketing strategy.",
+      "published": "2026-01-03T15:12:18+05:30",
+      "modified": "2026-01-03T15:26:30+05:30",
+      "image": "/og/ai-generated-recommendations-visibility.jpg"
+    },
+    "/move-budget-to-ai-ads/": {
+      "title": "7 Smart Reasons to Move Budget to AI Ads in 2025 (A Risky but Powerful Shift)",
+      "description": "Thinking about whether to move budget to AI ads from Google Ads? Learn the risks, rewards, and performance differences shaping marketing budgets in 2025.",
+      "published": "2025-12-15T12:39:12+05:30",
+      "modified": "2025-12-15T07:09:12+00:00",
+      "image": "/og/move-budget-to-ai-ads.jpg"
+    },
+    "/zero-click-ai-answers-digital-marketing-future/": {
+      "title": "Zero Click AI Answers: 7 Powerful Reasons Digital Marketing Will Never Be the Same",
+      "description": "Zero click AI answers are reshaping how users discover brands online. Learn how generative AI is changing digital marketing forever.",
+      "published": "2025-12-15T12:29:12+05:30",
+      "modified": "2025-12-15T06:59:12+00:00",
+      "image": "/og/zero-click-ai-answers-digital-marketing-.jpg"
+    },
+    "/chatgpt-as-a-search-engine-myth-vs-reality-2025/": {
+      "title": "ChatGPT as a Search Engine: 7 Powerful Myths vs Reality You Must Know in 2025",
+      "description": "ChatGPT as a search engine is reshaping how people find information. Discover myths, facts, and the real impact of AI on search in 2025.",
+      "published": "2025-12-15T12:02:39+05:30",
+      "modified": "2025-12-15T06:32:39+00:00",
+      "image": "/og/chatgpt-as-a-search-engine-myth-vs-reali.jpg"
+    },
+    "/chatgpt-ads-for-small-businesses-growth-2025/": {
+      "title": "7 Powerful Reasons ChatGPT Ads for Small Businesses Will Create Massive Growth in 2025",
+      "description": "ChatGPT ads for small businesses will transform marketing in 2025. Discover how AI-driven conversations create massive growth, trust, and affordable visibility.",
+      "published": "2025-12-11T13:17:10+05:30",
+      "modified": "2025-12-11T13:17:54+05:30",
+      "image": "/og/chatgpt-ads-for-small-businesses-growth-.jpg"
+    },
+    "/conversational-seo-optimization-for-ai-answers/": {
+      "title": "7 Powerful Reasons Conversational SEO Optimization Will Transform Your Search Visibility in 2025",
+      "description": "Conversational SEO optimization is changing how websites rank as AI assistants replace traditional blue links. Learn how to optimize for AI answers, improve conversational search ranking, and prepare for the future of SEO in 2025.",
+      "published": "2025-12-10T14:55:26+05:30",
+      "modified": "2025-12-10T09:25:26+00:00",
+      "image": "/og/conversational-seo-optimization-for-ai-a.jpg"
+    },
+    "/prepare-website-for-chatgpt-recommendations/": {
+      "title": "The Ultimate Guide to Prepare Website for ChatGPT Recommendations (2025 Edition)",
+      "description": "Learn how to prepare website for ChatGPT recommendations with AI-friendly SEO, trust signals, structured data, and conversational content optimization. Stay ahead of AI search.",
+      "published": "2025-12-09T11:26:47+05:30",
+      "modified": "2025-12-09T11:36:28+05:30",
+      "image": "/og/prepare-website-for-chatgpt-recommendati.jpg"
+    },
+    "/industries-that-benefit-from-chatgpt-ads/": {
+      "title": "10 Powerful Reasons Industries That Benefit From ChatGPT Ads Will Gain a Major Advantage",
+      "description": "Discover the top 10 industries that benefit from ChatGPT ads and why AI-driven advertising will create a powerful advantage for brands. Explore ChatGPT ad opportunities, high-ROI sectors, and the future of AI-powered marketing.",
+      "published": "2025-12-08T11:57:41+05:30",
+      "modified": "2025-12-08T11:58:49+05:30",
+      "image": "/og/industries-that-benefit-from-chatgpt-ads.jpg"
+    },
+    "/how-the-chatgpt-advertising-model-works-explained/": {
+      "title": "7 Powerful Reasons How the ChatGPT Advertising Model Works Better Than Anything Before",
+      "description": "Discover how the ChatGPT advertising model works and why it creates a powerful shift in digital ads. Learn how AI-powered ads, OpenAI’s strategy, and a new trust-first system are reshaping marketing forever.",
+      "published": "2025-12-06T14:39:48+05:30",
+      "modified": "2025-12-06T09:09:48+00:00",
+      "image": "/og/how-the-chatgpt-advertising-model-works-.jpg"
+    },
+    "/ai-will-change-attribution/": {
+      "title": "7 Powerful Ways AI Will Change Attribution Forever (Positive Impact 2025)",
+      "description": "Discover how AI will change attribution and end traditional click-based measurement. Explore zero-click behavior, new attribution metrics, predictive modeling, and the future of AI attribution.",
+      "published": "2025-12-05T15:37:34+05:30",
+      "modified": "2025-12-05T10:07:34+00:00",
+      "image": "/og/ai-will-change-attribution.jpg"
+    },
+    "/trust-based-advertising-model/": {
+      "title": "7 Powerful Reasons the Trust Based Advertising Model Will Dominate the Next Decade",
+      "description": "Discover why the trust based advertising model is becoming the future of marketing. Learn how ethical ads, transparent AI systems, and user trust will dominate the next decade.",
+      "published": "2025-12-04T11:26:24+05:30",
+      "modified": "2025-12-04T05:56:24+00:00",
+      "image": "/og/trust-based-advertising-model.jpg"
+    },
+    "/how-the-chatgpt-advertising-model-works/": {
+      "title": "7 Powerful Reasons How the ChatGPT Advertising Model Works (Positive Breakdown 2025)",
+      "description": "Learn how the ChatGPT advertising model works and why it’s disrupting traditional search ads with trust-first, unbiased, AI-powered recommendations. Discover the 7 powerful reasons this new ad system will redefine monetization in 2025.",
+      "published": "2025-12-03T15:55:32+05:30",
+      "modified": "2025-12-03T10:25:32+00:00",
+      "image": "/og/how-the-chatgpt-advertising-model-works.jpg"
+    },
+    "/ai-will-change-attribution-future/": {
+      "title": "7 Game-Changing Ways AI Will Change Attribution Forever in 2025",
+      "description": "AI will change attribution in 2025 by ending click-based tracking, introducing zero-click journeys, and creating predictive AI attribution models. Explore the 7 game-changing shifts marketers must prepare for.",
+      "published": "2025-12-03T15:41:12+05:30",
+      "modified": "2025-12-03T15:56:44+05:30",
+      "image": "/og/ai-will-change-attribution-future.jpg"
+    },
+    "/trust-based-advertising-model-future/": {
+      "title": "Trust Based Advertising Model: 7 Powerful Positive Reasons It Will Dominate the Next Decade",
+      "description": "Trust based advertising model is reshaping how brands build credibility in 2025. Explore 7 powerful positive reasons why trust-first ads, ethical advertising, and unbiased AI recommendations will dominate the next decade.",
+      "published": "2025-12-03T15:24:56+05:30",
+      "modified": "2025-12-03T09:54:56+00:00",
+      "image": "/og/trust-based-advertising-model-future.jpg"
+    },
+    "/conversational-commerce-ads-ai-shopping-2025/": {
+      "title": "Conversational Commerce Ads: 7 Powerful Positive Shifts Transforming AI Shopping in 2025",
+      "description": "Conversational commerce ads are driving powerful positive changes in how people shop through AI. Discover how chatGPT conversation ads, in-chat advertising, and AI-powered shopping are reshaping the conversational buying journey in 2025.",
+      "published": "2025-11-28T17:13:25+05:30",
+      "modified": "2025-11-28T11:43:25+00:00",
+      "image": "/og/conversational-commerce-ads-ai-shopping-.jpg"
+    },
+    "/ai-assistants-as-search-engines-guide/": {
+      "title": "AI Assistants as Search Engines: 7 Powerful Positive Shifts Marketers Must Prepare For",
+      "description": "AI assistants as search engines are creating powerful positive shifts that marketers must prepare for. Learn how ChatGPT, conversational search, and AI search optimization are transforming the future of search engines and digital marketing.",
+      "published": "2025-11-28T16:54:02+05:30",
+      "modified": "2025-11-28T16:55:01+05:30",
+      "image": "/og/ai-assistants-as-search-engines-guide.jpg"
+    },
+    "/future-of-ai-advertising-2025-transforming-paid-search/": {
+      "title": "Future of AI Advertising 2025: 7 Powerful Positive Ways ChatGPT, Gemini & Claude Are Transforming Paid Search",
+      "description": "Future of AI advertising 2025 is being shaped by ChatGPT, Gemini, and Claude. Discover 7 powerful positive ways these AI models are reshaping paid search, disrupting traditional ad models, and defining the next era of digital advertising.",
+      "published": "2025-11-27T11:06:50+05:30",
+      "modified": "2025-11-27T05:36:50+00:00",
+      "image": "/og/future-of-ai-advertising-2025-transformi.jpg"
+    },
+    "/what-chatgpt-ads-mean-for-search-advertising-analysis/": {
+      "title": "What ChatGPT Ads Mean for Search Advertising: 7 Powerful Positive Signals Google Can’t Ignore",
+      "description": "What chatgpt ads mean for search advertising is becoming a critical question for marketers. Here are 7 powerful positive signals showing how ChatGPT Ads may impact Google, disrupt ad models, and shape the future of search advertising.",
+      "published": "2025-11-27T10:54:18+05:30",
+      "modified": "2025-11-27T05:24:18+00:00",
+      "image": "/og/what-chatgpt-ads-mean-for-search-adverti.jpg"
+    },
+    "/google-search-vs-ai-assistants-2025-ad-battlefield/": {
+      "title": "Google Search vs AI Assistants 2025: 7 Powerful Positive Shifts Redefining the Ad Battlefield",
+      "description": "Google search vs ai assistants 2025 is reshaping the ad battlefield. Explore 7 powerful positive shifts driving AI search platforms, ChatGPT vs Google competition, and the future of paid search.",
+      "published": "2025-11-26T17:24:58+05:30",
+      "modified": "2025-11-26T11:54:58+00:00",
+      "image": "/og/google-search-vs-ai-assistants-2025-ad-b.jpg"
+    },
+    "/will-chatgpt-ads-replace-google-search-insights/": {
+      "title": "Will ChatGPT Ads Replace Google Search? 7 Powerful Positive Insights",
+      "description": "Will chatgpt ads replace google search? Explore 7 surprising reasons why AI-powered recommendations, ChatGPT search behavior, and shifting user intent may replace some Google searches but not all.",
+      "published": "2025-11-25T16:10:37+05:30",
+      "modified": "2025-11-25T10:40:37+00:00",
+      "image": "/og/will-chatgpt-ads-replace-google-search-i.jpg"
+    },
+    "/chatgpt-ads-vs-google-ads-user-intent/": {
+      "title": "7 Powerful Reasons Why ChatGPT Ads vs Google Ads User Intent Is Changing in 2025",
+      "description": "Chatgpt ads vs google ads user intent is shifting in 2025, and this guide reveals powerful insights on conversational queries, AI-driven search intent, and changing user behavior.",
+      "published": "2025-11-24T13:59:07+05:30",
+      "modified": "2025-11-24T08:29:07+00:00",
+      "image": "/og/chatgpt-ads-vs-google-ads-user-intent.jpg"
+    },
+    "/chatgpt-ads-vs-google-ads-roi/": {
+      "title": "10 Powerful Insights on ChatGPT Ads vs Google Ads ROI",
+      "description": "Chatgpt ads vs google ads roi is the biggest question for marketers. This guide reveals powerful insights, comparisons, and data to help businesses choose the best platform in 2025.",
+      "published": "2025-11-18T16:35:50+05:30",
+      "modified": "2025-11-18T16:37:06+05:30",
+      "image": "/og/chatgpt-ads-vs-google-ads-roi.jpg"
+    },
+    "/social-media-marketing-rules-2025/": {
+      "title": "Social Media Marketing Rules 2025: What Works Now",
+      "description": "Social media marketing rules 2025 have changed. Discover what works, what doesn’t, and how brands can grow using a paid-first strategy as organic reach declines.",
+      "published": "2025-11-17T17:22:57+05:30",
+      "modified": "2025-11-17T11:52:57+00:00",
+      "image": "/og/social-media-marketing-rules-2025.jpg"
+    },
+    "/sam-altman-chatgpt-advertising-model/": {
+      "title": "5 Sam Altman ChatGPT Advertising Model Promising New Era Ads",
+      "description": "Discover how the Sam Altman ChatGPT advertising model introduces trust-based recommendations, unbiased AI results, and a new direction for digital advertising.",
+      "published": "2025-11-14T13:58:37+05:30",
+      "modified": "2025-11-14T08:28:37+00:00",
+      "image": "/og/sam-altman-chatgpt-advertising-model.jpg"
+    },
+    "/hul-marketing-strategy/": {
+      "title": "HUL Marketing Strategy: Its Success in the FMCG Industry",
+      "description": "Study the HUL marketing strategy, marketing mix, product mix, SWOT analysis, goals, and competitive position. Find out how Hindustan Unilever became the market leader.",
+      "published": "2025-05-09T20:28:18+05:30",
+      "modified": "2025-05-09T20:35:17+05:30",
+      "image": "/og/hul-marketing-strategy.jpg"
+    },
+    "/marketing-strategy-of-patanjali/": {
+      "title": "Marketing Strategy of Patanjali - Case Study of its Success",
+      "description": "Find out about the marketing strategy of Patanjali, brand positioning, advertising methods, SWOT analysis, and how it competes within the FMCG sector.",
+      "published": "2025-05-09T20:18:02+05:30",
+      "modified": "2025-05-09T20:35:08+05:30",
+      "image": "/og/marketing-strategy-of-patanjali.jpg"
+    },
+    "/dabur-marketing-strategy/": {
+      "title": "Dabur Marketing Strategy: A Step-by-Step Analysis",
+      "description": "Find out Dabur marketing strategy that has established it as a market leader in the FMCG industry. Learn about product mix, advertising, SWOT analysis, and competition.",
+      "published": "2025-05-09T19:53:31+05:30",
+      "modified": "2025-05-09T20:34:57+05:30",
+      "image": "/og/dabur-marketing-strategy.jpg"
+    },
+    "/swiggy-marketing-strategy/": {
+      "title": "Swiggy Marketing Strategy: India's Leading Food Delivery Brand",
+      "description": "Discover the Swiggy marketing strategy method and the way it is transforming India's food ordering space. Discover what they do differently.",
+      "published": "2025-05-09T19:44:08+05:30",
+      "modified": "2025-05-09T20:34:50+05:30",
+      "image": "/og/swiggy-marketing-strategy.jpg"
+    },
+    "/zomato-marketing-strategy/": {
+      "title": "Zomato Marketing Strategy: Case Study on Its Success",
+      "description": "Explore Zomato Marketing Strategy and the way it became India's main food shipping brand. Learn about Zomato branding, and etc",
+      "published": "2025-05-09T19:30:25+05:30",
+      "modified": "2025-05-09T20:34:38+05:30",
+      "image": "/og/zomato-marketing-strategy.jpg"
+    },
+    "/industrial-marketing-strategy/": {
+      "title": "Industrial Marketing Strategy: Methods for Expansion",
+      "description": "Way to formulate an efficient business advertising and marketing method through CMC. Study the essence of industrial marketing strategy​, attributes of commercial advertising,",
+      "published": "2025-05-09T19:17:53+05:30",
+      "modified": "2025-05-09T20:34:29+05:30",
+      "image": "/og/industrial-marketing-strategy.jpg"
+    },
+    "/traditional-marketing-vs-digital-marketing/": {
+      "title": "Traditional Marketing Vs Digital Marketing - What's Best",
+      "description": "Discover the most vital differences among traditional marketing vs digital marketing​ with CMC. Find out all about this.",
+      "published": "2025-05-09T19:07:08+05:30",
+      "modified": "2025-05-09T20:34:20+05:30",
+      "image": "/og/traditional-marketing-vs-digital-marketi.jpg"
+    },
+    "/b2b-digital-marketing-strategy/": {
+      "title": "B2B Digital Marketing Strategy - Grow Your Business Online",
+      "description": "Powerful B2B digital marketing strategy to grow your business online. How to leverage SEO, social media, content marketing, and boost visibility",
+      "published": "2025-04-20T13:40:20+05:30",
+      "modified": "2025-05-09T05:05:15+05:30",
+      "image": "/og/b2b-digital-marketing-strategy.jpg"
+    },
+    "/real-estate-digital-marketing-strategy/": {
+      "title": "Real Estate Digital Marketing Strategy - Successful Ways",
+      "description": "Discover and learn about real estate digital marketing strategy and stay up to date with current trends, and consult with us for fail proof strategies",
+      "published": "2025-04-19T18:58:33+05:30",
+      "modified": "2025-05-09T05:06:19+05:30",
+      "image": "/og/real-estate-digital-marketing-strategy.jpg"
+    },
+    "/how-to-create-a-digital-marketing-strategy/": {
+      "title": "How to Create a Digital Marketing Strategy - Brief Guide",
+      "description": "Learn how to create a digital marketing strategy that drives results. Discover the essential digital marketing step, digital marketing objective, & more.",
+      "published": "2025-04-19T18:30:31+05:30",
+      "modified": "2025-05-09T05:07:48+05:30",
+      "image": "/og/how-to-create-a-digital-marketing-strate.jpg"
+    },
+    "/ecommerce-digital-marketing-strategy/": {
+      "title": "Ecommerce Digital Marketing Strategy to Sky Rocket Revenue",
+      "description": "The ultimate ecommerce digital marketing strategy to grow your ecommerce business. Learn about e-commerce marketing, e-commerce advertising",
+      "published": "2025-04-19T12:37:10+05:30",
+      "modified": "2025-05-09T05:08:31+05:30",
+      "image": "/og/ecommerce-digital-marketing-strategy.jpg"
+    },
+    "/digital-marketing-strategy-an-integrated-approach-to-online-marketing/": {
+      "title": "Digital Marketing Strategy an Integrated Approach to Online Marketing",
+      "description": "Digital marketing strategy an integrated approach to online marketing. Learn an integrated digital marketing for how to do online marketing and more",
+      "published": "2025-04-19T12:26:20+05:30",
+      "modified": "2025-05-09T05:09:50+05:30",
+      "image": "/og/digital-marketing-strategy-an-integrated.jpg"
+    },
+    "/small-business-ideas-in-india-from-home/": {
+      "title": "Top 10 Small Business Ideas in India from Home",
+      "description": "After the massive lockdown, people have started earning from home. Here are some small business ideas in India from home to kickstart wirth.",
+      "published": "2025-04-19T12:10:39+05:30",
+      "modified": "2025-05-09T05:10:47+05:30",
+      "image": "/og/small-business-ideas-in-india-from-home.jpg"
+    },
+    "/role-of-small-business-in-rural-india/": {
+      "title": "Role of Small Business in Rural India - Importance and More",
+      "description": "Being in the business of running businesses we have seen how pivotal the role of small business in Rural India is! Let's see their challenges and more",
+      "published": "2025-04-19T10:07:23+05:30",
+      "modified": "2025-05-09T05:12:55+05:30",
+      "image": "/og/role-of-small-business-in-rural-india.jpg"
+    },
+    "/future-business-in-india/": {
+      "title": "Future Business in India 2025 - Ideas, Oppotunities and More",
+      "description": "India is growing exponentially, and as we can see entrepreneurship is in the air, here are some ideas for future business in India in 2025",
+      "published": "2025-04-19T08:33:07+05:30",
+      "modified": "2025-05-09T05:14:45+05:30",
+      "image": "/og/future-business-in-india.jpg"
+    },
+    "/franchise-business-in-india/": {
+      "title": "Franchise Business in India - Opportunities, Guide and More",
+      "description": "Our marketing agency has helped many franchise businesses to grow, here's a guide to grow your franchise business in India, Consult with us",
+      "published": "2025-04-19T08:10:03+05:30",
+      "modified": "2025-05-09T05:15:18+05:30",
+      "image": "/og/franchise-business-in-india.jpg"
+    },
+    "/business-strategy-for-online-business/": {
+      "title": "Business Strategy for Online Business - Guide to create one",
+      "description": "Curious Mind Consulting has been helping businesses to grow online for last 10+ years, we guide to create business strategy for online business",
+      "published": "2025-04-19T07:39:28+05:30",
+      "modified": "2025-05-09T05:16:45+05:30",
+      "image": "/og/business-strategy-for-online-business.jpg"
+    },
+    "/online-clothing-business-ideas/": {
+      "title": "Best Online Clothing Business Ideas for 2025 - Give a Try",
+      "description": "10 innovative online clothing business ideas along with the steps to start your own clothing brand. Know about the clothing business profitability",
+      "published": "2025-04-02T14:54:38+05:30",
+      "modified": "2025-05-09T05:17:39+05:30",
+      "image": "/og/online-clothing-business-ideas.jpg"
+    },
+    "/online-business-ideas-in-india/": {
+      "title": "Trending Online Business Ideas in India You must try in 2025",
+      "description": "We have years of running and growing multiple businesses, and we keep an eye on growing trends, Here's trending online business ideas in India",
+      "published": "2025-04-02T14:19:39+05:30",
+      "modified": "2025-05-09T05:18:31+05:30",
+      "image": "/og/online-business-ideas-in-india.jpg"
+    },
+    "/how-to-grow-restaurant-business/": {
+      "title": "How to grow Restaurant Business in 2025 - Pro Tips from Us",
+      "description": "Running a restaurant can be super rewarding, if done better. Know how to grow restaurant business in 2025. For more book a call.",
+      "published": "2025-04-02T13:48:39+05:30",
+      "modified": "2025-05-09T05:19:08+05:30",
+      "image": "/og/how-to-grow-restaurant-business.jpg"
+    },
+    "/how-to-grow-real-estate-business/": {
+      "title": "How to Grow Real estate Business in 2025 - Tips from Pros",
+      "description": "Get to know how to grow real estate business in 2025, trends, to do list, strategies, tools and techniques. If you want to know more get on a call.",
+      "published": "2025-04-02T13:32:00+05:30",
+      "modified": "2025-05-09T05:19:55+05:30",
+      "image": "/og/how-to-grow-real-estate-business.jpg"
+    },
+    "/digital-tools-for-small-business/": {
+      "title": "Top 10 Digital Tools for Small Business that We Use",
+      "description": "Discover how Curiousmind Consulting’s digital tools for small businesses can enhance your online presence and drive success. Get started today!",
+      "published": "2025-04-02T11:13:07+05:30",
+      "modified": "2025-05-09T05:20:53+05:30",
+      "image": "/og/digital-tools-for-small-business.jpg"
+    },
+    "/ban-fake-followers-on-instagram-and-twitter/": {
+      "title": "Why should you ban fake followers on Instagram and Twitter",
+      "description": "Know Steps to detect, stay clean of and ban fake followers on Instagram and Twitter and to make sure that you are engaging with right audience.",
+      "published": "2024-04-24T08:27:19+05:30",
+      "modified": "2025-05-09T05:25:19+05:30",
+      "image": "/og/ban-fake-followers-on-instagram-and-twit.jpg"
+    },
+    "/market-your-brands-social-presence-differently/": {
+      "title": "Market Your Brand's Social Presence Differently with CMCPros",
+      "description": "How we as social media marketers would market your brand’s social presence differently and effectively? It’s a process, driven by experience",
+      "published": "2024-04-24T08:12:09+05:30",
+      "modified": "2024-04-24T08:12:09+00:00",
+      "image": "/og/blog.jpg"
+    },
+    "/your-ultimate-guide-to-google-business-profile-account/": {
+      "title": "Your Ultimate Guide to Google Business Profile Account",
+      "description": "The Ultimate Guide To Google Business Profile Account | This is to help you get started to make your business get all the light on the internet",
+      "published": "2024-04-24T07:48:57+05:30",
+      "modified": "2024-04-24T07:53:21+05:30",
+      "image": "/og/blog.jpg"
+    },
+    "/how-to-hire-a-digital-marketing-agency-in-2024/": {
+      "title": "How to Hire a Digital Marketing Agency in 2024",
+      "description": "In this blog we will look at some key pointers on How to Hire a Digital Marketing Agency in 2024 | Curiousmind Consulting",
+      "published": "2024-04-24T07:30:54+05:30",
+      "modified": "2024-04-24T07:30:54+00:00",
+      "image": "/og/blog.jpg"
+    },
+    "/discover-the-power-of-performance-marketing-driving-measurable-results-for-your-brand-or-business/": {
+      "title": "Discover the Power of Performance Marketing: Driving Measurable Results for your Brand or Business - Curiousmind Consulting",
+      "description": "Are you ready to unlock the true potential of your marketing efforts? Look no further than Performance Marketing! In this digital age, businesses aim to",
+      "published": "2024-01-19T06:46:10+05:30",
+      "modified": "2025-05-09T05:22:31+05:30",
+      "image": "/og/discover-the-power-of-performance-market.jpg"
+    },
+    "/9-best-instagram-marketing-strategies-to-boost-your-instagram-reach/": {
+      "title": "9 best Instagram marketing strategies to boost your Instagram reach. - Curiousmind Consulting",
+      "description": "In today’s digital age, social media platforms have become powerful tools for businesses to connect with their audience and promote their products or",
+      "published": "2024-01-19T06:44:17+05:30",
+      "modified": "2025-05-09T05:23:20+05:30",
+      "image": "/og/9-best-instagram-marketing-strategies-to.jpg"
+    },
+    "/6-key-benefits-of-local-seo-in-boosting-your-business/": {
+      "title": "6 key benefits of Local SEO in boosting your business - Curiousmind Consulting",
+      "description": "In today’s digital era, having a robust online presence is crucial for the success of any business. Local SEO (Search Engine Optimization) is a powerful tool",
+      "published": "2024-01-19T06:39:51+05:30",
+      "modified": "2025-05-09T05:24:03+05:30",
+      "image": "/og/6-key-benefits-of-local-seo-in-boosting-.jpg"
+    },
+    "/things-to-remember-while-designing-graphics-for-your-business/": {
+      "title": "Things to remember while designing graphics for your business - Curiousmind Consulting",
+      "description": "The most important aspect of communicating between your audience and your business is designing graphics. It is regarded as one of the most effective",
+      "published": "2024-01-19T06:32:49+05:30",
+      "modified": "2025-05-09T05:24:47+05:30",
+      "image": "/og/things-to-remember-while-designing-graph.jpg"
+    },
+    "/get-the-most-out-og-the-creativity/": {
+      "title": "Get The Most Out Og The Creativity - Curiousmind Consulting",
+      "description": "Aliquam metus nibh consectetuer montes nascetur quisque lobortis a aliquet diam. Egestas dapibus hen drerit nascetur etiam sociosqu. Himenaeos interdum tortor",
+      "published": "2024-01-10T19:48:01+05:30",
+      "modified": "2024-01-10T19:48:01+00:00",
+      "image": "/og/get-the-most-out-og-the-creativity.jpg",
+      "noindex": true
+    },
+    "/seo-which-digital-advertis-ing-strategy-is-right-for-you/": {
+      "title": "SEO: Which Digital Advertis Ing Strategy Is Right For You? - Curiousmind Consulting",
+      "description": "Aliquam metus nibh consectetuer montes nascetur quisque lobortis a aliquet diam. Egestas dapibus hen drerit nascetur etiam sociosqu. Himenaeos interdum tortor",
+      "published": "2024-01-10T19:47:21+05:30",
+      "modified": "2024-01-10T19:47:21+00:00",
+      "image": "/og/seo-which-digital-advertis-ing-strategy-.jpg",
+      "noindex": true
+    },
+    "/influencer-marketing-trends-2023-what-you-need-know/": {
+      "title": "Influencer Marketing Trends 2023: What You Need Know - Curiousmind Consulting",
+      "description": "Aliquam metus nibh consectetuer montes nascetur quisque lobortis a aliquet diam. Egestas dapibus hen drerit nascetur etiam sociosqu. Himenaeos interdum tortor",
+      "published": "2024-01-10T19:46:46+05:30",
+      "modified": "2024-01-10T19:46:46+00:00",
+      "image": "/og/influencer-marketing-trends-2023-what-yo.jpg",
+      "noindex": true
+    },
+    "/social-media-marketing-strategies-for-small-business/": {
+      "title": "Social Media Marketing Strategies For Small Business - Curiousmind Consulting",
+      "description": "Aliquam metus nibh consectetuer montes nascetur quisque lobortis a aliquet diam. Egestas dapibus hen drerit nascetur etiam sociosqu. Himenaeos interdum tortor",
+      "published": "2024-01-10T16:45:20+05:30",
+      "modified": "2024-01-10T16:45:20+00:00",
+      "image": "/og/social-media-marketing-strategies-for-sm.jpg",
+      "noindex": true
+    },
+    "/category/blog/": {
+      "title": "All Blog Articles - Curiousmind Consulting",
+      "description": "Every article from the Curiousmind Consulting blog: SEO, paid ads, social media, lead generation and branding, with practical ideas for your business.",
+      "modified": "2026-08-25T06:50:56+00:00",
+      "image": "/og/blog.jpg"
+    },
+    "/category/brand-design-identity/": {
+      "title": "Brand Design Identity Articles - Curiousmind Consulting",
+      "description": "Brand Design Identity articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "modified": "2024-01-10T16:45:20+00:00",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/business/": {
+      "title": "Business Articles - Curiousmind Consulting",
+      "description": "Business articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "modified": "2025-05-09T05:20:53+00:00",
+      "image": "/og/blog.jpg"
+    },
+    "/category/blog/case-study/": {
+      "title": "Case Study Articles - Curiousmind Consulting",
+      "description": "Case Study articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "modified": "2026-08-13T11:10:30+00:00",
+      "image": "/og/blog.jpg"
+    },
+    "/category/clock-fly-strategy/": {
+      "title": "Clock Fly Strategy Articles - Curiousmind Consulting",
+      "description": "Clock Fly Strategy articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "modified": "2024-01-10T19:48:01+00:00",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/company/": {
+      "title": "Company Articles - Curiousmind Consulting",
+      "description": "Company articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/blog/digital-marketing/": {
+      "title": "Digital Marketing Articles - Curiousmind Consulting",
+      "description": "Digital Marketing articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "modified": "2026-08-25T06:50:56+00:00",
+      "image": "/og/blog.jpg"
+    },
+    "/category/digital-strategy/": {
+      "title": "Digital Strategy Articles - Curiousmind Consulting",
+      "description": "Digital Strategy articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "modified": "2024-01-10T19:46:46+00:00",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/email-marketing/": {
+      "title": "Email Marketing Articles - Curiousmind Consulting",
+      "description": "Email Marketing articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "modified": "2024-01-10T19:47:21+00:00",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/events/": {
+      "title": "Events Articles - Curiousmind Consulting",
+      "description": "Events articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/industry/": {
+      "title": "Industry Articles - Curiousmind Consulting",
+      "description": "Industry articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/blog/lead-generation-case-study/": {
+      "title": "Lead Generation Case Study Articles - Curiousmind Consulting",
+      "description": "Lead Generation Case Study articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/marketing/": {
+      "title": "Marketing Articles - Curiousmind Consulting",
+      "description": "Marketing articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "modified": "2025-05-09T20:35:17+00:00",
+      "image": "/og/blog.jpg"
+    },
+    "/category/blog/meta-ads-case-study/": {
+      "title": "Meta Ads Case Study Articles - Curiousmind Consulting",
+      "description": "Meta Ads Case Study articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/other/": {
+      "title": "Other Articles - Curiousmind Consulting",
+      "description": "Other articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/tips-tricks/": {
+      "title": "Tips & tricks Articles - Curiousmind Consulting",
+      "description": "Tips & tricks articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/uncategorized/": {
+      "title": "Uncategorized Articles - Curiousmind Consulting",
+      "description": "Uncategorized articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    },
+    "/category/web-development/": {
+      "title": "Web Development Articles - Curiousmind Consulting",
+      "description": "Web Development articles from the Curiousmind Consulting blog, with practical ideas you can put to work for your business.",
+      "modified": "2024-01-10T19:47:21+00:00",
+      "image": "/og/blog.jpg",
+      "noindex": true
+    }
+  },
+  "redirects": {
+    "/home-02/": "/",
+    "/cmclatest/": "/",
+    "/wishlist/": "/",
+    "/home-old/": "/",
+    "/home-latest/": "/",
+    "/home-cmc/": "/",
+    "/home-05-onepage/": "/",
+    "/home-05/": "/",
+    "/home-04-onepage/": "/",
+    "/home-04/": "/",
+    "/home-03-onepage/": "/",
+    "/home-02-onepage/": "/",
+    "/home-01-onepage/": "/",
+    "/home-03/": "/",
+    "/shop/": "/",
+    "/my-account/": "/",
+    "/our-clients/": "/",
+    "/testimonial/": "/",
+    "/our-portfolio/": "/category/blog/case-study/",
+    "/our-portfolio-2/": "/category/blog/case-study/",
+    "/portfolio/": "/category/blog/case-study/",
+    "/projects-02/": "/category/blog/case-study/",
+    "/project-01/": "/category/blog/case-study/",
+    "/cases/": "/category/blog/case-study/",
+    "/showcase-layout-3/": "/category/blog/case-study/",
+    "/showcase-layout-2/": "/category/blog/case-study/",
+    "/career/": "/contact/",
+    "/job-apply/": "/contact/",
+    "/faqs/": "/contact/",
+    "/team-02/": "/about-best-digital-marketing-agency-in-assam/",
+    "/team/": "/about-best-digital-marketing-agency-in-assam/",
+    "/about-03/": "/about-best-digital-marketing-agency-in-assam/",
+    "/about-02/": "/about-best-digital-marketing-agency-in-assam/",
+    "/about/": "/about-best-digital-marketing-agency-in-assam/",
+    "/meet-our-team/": "/about-best-digital-marketing-agency-in-assam/",
+    "/services-03/": "/services-cmc/",
+    "/our-process/": "/services-cmc/",
+    "/pricing-plan/": "/services-cmc/",
+    "/service-02/": "/services-cmc/",
+    "/our-services/": "/services-cmc/",
+    "/services/": "/services-cmc/"
+  }
+}

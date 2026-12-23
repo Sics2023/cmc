@@ -11,15 +11,15 @@ const listed = a.slugs.map((s: string, i: number) => ({ p: by(s), t: a.titles[i]
 const extra = b.slugs.map((s: string, i: number) => ({ p: by(s), t: b.titles[i], ex: b.ex[i] })).filter((x: any) => x.p);
 const more = POSTS.filter((x) => !a.slugs.includes(x.slug) && !b.slugs.includes(x.slug));
 ---
-<Base title={p.title} desc={p.desc} art="blog">
+<Base title={p.title} desc={p.desc} art="blog" seo={{ posts: POSTS }}>
   <PageHero s={[]} art="blog" title="Blog" vis={BLOG_HERO} note={HERO_NOTE.blog} />
   <section class="sec blog" data-blog>
     <div class="wrap">
       <form class="find" role="search" onsubmit="return false"><label for="q">Search</label><input id="q" type="search" placeholder="Search..." autocomplete="off" /></form>
       <div class="posts">
-        {listed.map((x: any, i: number) => <PostCard p={x.p} title={x.t} i={i} big={i === 0} />)}
-        {extra.map((x: any, i: number) => <PostCard p={x.p} title={x.t} ex={x.ex} i={i + 2} />)}
-        {more.map((x, i) => <PostCard p={x} i={i} />)}
+        {listed.map((x: any, i: number) => <PostCard p={x.p} title={x.t} i={i} big={i === 0} top />)}
+        {extra.map((x: any, i: number) => <PostCard p={x.p} title={x.t} ex={x.ex} i={i + 2} top />)}
+        {more.map((x, i) => <PostCard p={x} i={i} top />)}
       </div>
     </div>
   </section>

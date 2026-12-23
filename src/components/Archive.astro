@@ -7,8 +7,8 @@ import { archiveNote } from '../lib/extra';
 const { title, posts, meta, kind = 'category', name = title, akey } = Astro.props;
 import { archiveHero } from '../lib/pool';
 ---
-<Base title={meta} art="blog">
+<Base title={meta} desc={archiveNote(kind, name)} art="blog" noindex={kind !== 'category'} seo={{ posts, trail: [['Blog', '/blog/']] }}>
   <PageHero s={[]} art="blog" title={title} vis={archiveHero(akey)} note={archiveNote(kind, name)} />
-  {posts.length > 0 && <section class="sec blog"><div class="wrap"><div class="posts">{posts.map((p: any, i: number) => <PostCard p={p} i={i} />)}</div></div></section>}
+  {posts.length > 0 && <section class="sec blog"><div class="wrap"><div class="posts">{posts.map((p: any, i: number) => <PostCard p={p} i={i} top />)}</div></div></section>}
   <BlogSide />
 </Base>

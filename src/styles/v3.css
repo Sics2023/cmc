@@ -416,7 +416,7 @@ details[open] .faq-ic { background: var(--grad); color: #fff; }
    new home hero.
    ===================================================================== */
 :root { --h2: clamp(1.75rem, 1.2rem + 1.6vw, 2.625rem); }
-main h2:not(.hero-t):not([data-count]), main :is(.quotes-h, .logos-h) { font-size: var(--h2) !important; line-height: 1.14 !important; letter-spacing: -.03em !important; text-transform: none !important; font-weight: 600 !important; max-width: 22em; }
+main h2:not(.hero-t):not(.post-t):not([data-count]), main :is(.quotes-h, .logos-h) { font-size: var(--h2) !important; line-height: 1.14 !important; letter-spacing: -.03em !important; text-transform: none !important; font-weight: 600 !important; max-width: 22em; }
 main h2.mid { font-size: var(--h2) !important; }
 .tone { color: var(--pink); }
 .phero.full .tone { color: #f9a8d4; }

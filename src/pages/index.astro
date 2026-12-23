@@ -1,4 +1,5 @@
 ---
+import { small } from '../lib/img';
 import { tone } from '../lib/tone';
 import Base from '../layouts/Base.astro';
 import Quotes from '../components/Quotes.astro';
@@ -29,6 +30,7 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
     <div class="wrap hero-in">
       <div class="hero-copy">
         <h1 class="hero-t" data-hero-title set:html={tone(hero.title)} />
+        <div class="hero-type" aria-hidden="true"><span class="ht-ic"></span><span class="ht-t"><b></b><i class="ht-caret"></i></span><span class="ht-n">01 / {String(slides.length).padStart(2, '0')}</span></div>
         <div class="hero-tabs" role="group" aria-label="Slides">
           {slides.map((t: string, i: number) => <button data-go={i} aria-pressed={i === 0 ? 'true' : 'false'}><i></i><span set:html={t} /></button>)}
         </div>
@@ -45,7 +47,7 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
         {HOME_CUTS.map((c, i) => (
           <div class:list={['ha-slide', { on: i === 0 }]} style={`--c1:${ART[arts[i]].light};--c2:${['#fbcfe8', '#bae6fd', '#ddd6fe', '#fecdd3'][i]};--c3:${['#ec4899', '#38bdf8', '#8b5cf6', '#fb7185'][i]}`}>
             <span class="ha-blob"></span><span class="ha-circle"></span><span class="ha-dot d1"></span><span class="ha-dot d2"></span><span class="ha-grid"></span>
-            <img class="ha-person" src={`/v2/c/${c.id}.webp`} width={c.w} height={c.h} alt="" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} />
+            <img class="ha-person" src={`/v2/c/${c.id}.webp`} srcset={small(`/v2/c/${c.id}.webp`, c.w)} sizes="(max-width: 860px) 260px, 620px" width={c.w} height={c.h} alt="" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} />
             <img class="ha-ic a" src={`/v2/i/${HOME_ICONS[4 + i * 2]}.webp`} width="360" height="360" alt="" loading={i === 0 ? 'eager' : 'lazy'} />
             <img class="ha-ic b" src={`/v2/i/${HOME_ICONS[5 + i * 2]}.webp`} width="360" height="360" alt="" loading={i === 0 ? 'eager' : 'lazy'} />
           </div>

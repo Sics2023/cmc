@@ -5,7 +5,8 @@ import Section from '../components/Section.astro';
 import Atoms from '../components/Atoms.astro';
 import PostCard from '../components/PostCard.astro';
 import Pic from '../components/Pic.astro';
-import { PAGES, POSTS, CATS } from '../lib/data';
+import { PAGES, POSTS, CATS, TAGS } from '../lib/data';
+import { plain } from '../lib/seo';
 import { parts } from '../lib/page';
 import { allocFor } from '../lib/pool';
 import { HERO_NOTE } from '../lib/extra';
@@ -26,9 +27,12 @@ if (post) art = POOL[pi % POOL.length];
 const rel = post ? POSTS.filter((x) => x.slug !== post.slug && x.cats.some((c: string) => post.cats.includes(c))).slice(0, 3) : [];
 if (post && !rel.length) rel.push(...POSTS.filter((x) => x.slug !== post.slug && x.cats.includes('blog')).slice(0, 3));
 const cat = (s: string) => CATS.find((c) => c.slug === s);
+const faq = S.flat().filter((b) => b.k === 'faq').flatMap((b) => b.items);
+const main = post && (cat(post.cats.find((c: string) => c !== 'blog') ?? 'blog') ?? cat('blog'));
+const postSeo = post && { post, section: main && plain(main.name), tags: post.tags.map((t: string) => plain(TAGS.find((x) => x.slug === t)?.name ?? '')).filter(Boolean), trail: [['Blog', '/blog/'], ...(main && main.slug !== 'blog' ? [[plain(main.name), main.path]] : [])] as [string, string][] };
 ---
 {p && (
-  <Base title={p.title} desc={p.desc} art={art} noindex={/thank-you/.test(p.slug)}>
+  <Base title={p.title} desc={p.desc} art={art} noindex={/thank-you/.test(p.slug)} seo={{ faq }}>
     {isAbout ? <PageHero s={hero.filter((b) => b.k !== 'logos')} art={art} strip={[]} slug={p.slug} vis={alloc?.hero} /> : <PageHero s={hero} art={art} title={title} strip={top} compact={!!legal} slug={p.slug} vis={alloc?.hero} note={HERO_NOTE[p.slug]} />}
     {isAbout && <div class="wrap trustbar"><ul>{hero.filter((b) => b.k === 'logos').flatMap((b) => b.imgs).map((x: any) => <li><Pic i={x} /></li>)}</ul></div>}
     {legal && <section class="sec legal"><div class="wrap copy"><Atoms b={legal} start={2} /></div></section>}
@@ -36,7 +40,7 @@ const cat = (s: string) => CATS.find((c) => c.slug === s);
   </Base>
 )}
 {post && (
-  <Base title={post.metaTitle} desc={post.desc} art={art} image={post.img?.u} type="article">
+  <Base title={post.metaTitle} desc={post.desc} art={art} image={post.img?.u} type="article" seo={postSeo}>
     <article class="art-post">
       <header class="art-h" style={artStyle(art)}>
         <div class="wrap">

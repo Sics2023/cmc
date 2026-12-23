@@ -28,7 +28,7 @@ h2.mid, .state h2.mid { font-size: var(--h2s); }
 .burn h2 { max-width: 26em; }
 :is(.band, .closing) h2 { max-width: 18em; }
 .take-h h2 { line-height: 1.05; }
-h3, .rows h3, .faq h3, .slide-b h3, .card h3, .n1 .card h3, .post h3 { font-size: var(--h3); line-height: 1.25; letter-spacing: -.015em; }
+h3, .rows h3, .faq h3, .slide-b h3, .card h3, .n1 .card h3, .post .post-t { font-size: var(--h3); line-height: 1.25; letter-spacing: -.015em; }
 .rows h3 { font-size: clamp(1.0625rem, 1rem + .3vw, 1.3rem); }
 .lede, .phero-sub, .state-sub { font-size: var(--lede); line-height: 1.6; letter-spacing: -.005em; font-weight: 440; }
 .phero-sub, .state-sub { font-weight: 560; }
@@ -88,7 +88,7 @@ h3, .rows h3, .faq h3, .slide-b h3, .card h3, .n1 .card h3, .post h3 { font-size
 .n1 .card, .n1 .card-img { min-height: 340px; }
 .t-xl h1 + .lede { max-width: 34em; }
 .find input { font-size: clamp(1.15rem, 1rem + .5vw, 1.5rem); }
-.post.big h3 { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.75rem); }
+.post.big .post-t { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.75rem); }
 .mega-img { height: 160px; }
 .gal-row img { height: clamp(220px, 22vw, 340px); }
 

@@ -2,11 +2,12 @@
 import Btn from './Btn.astro';
 import Pic from './Pic.astro';
 const { b = [], start = 3 } = Astro.props as { b: any[]; start?: number };
-const min = Math.min(...b.filter((x) => x.t === 'h').map((x) => x.l), 6);
-const lv = (l: number) => `h${Math.min(6, start + (l - min))}` as any;
+// heading levels never skip one (search engines and screen readers read them as an outline); headings of the same rank stay equal
+const open: { l: number; o: number }[] = []; const level = new Map<any, number>();
+for (const x of b) if (x.t === 'h') { while (open.length && open.at(-1)!.l >= x.l) open.pop(); const o = Math.min(6, (open.at(-1)?.o ?? start - 1) + 1); open.push({ l: x.l, o }); level.set(x, o); }
 ---
 {b.map((x) => {
-  if (x.t === 'h') { const H = lv(x.l); return <H id={x.id}>{x.href ? <a href={x.href} set:html={x.h} /> : <Fragment set:html={x.h} />}</H>; }
+  if (x.t === 'h') { const H = `h${level.get(x)}` as any; return <H id={x.id}>{x.href ? <a href={x.href} set:html={x.h} /> : <Fragment set:html={x.h} />}</H>; }
   if (x.t === 'ul') return x.o ? <ol class="ticks">{x.items.map((i: string) => <li set:html={i} />)}</ol> : <ul class="ticks">{x.items.map((i: string) => <li set:html={i} />)}</ul>;
   if (x.t === 'a') return <p><Btn h={x.h} href={x.href} /></p>;
   if (x.t === 'img') return <figure><Pic i={x} /></figure>;

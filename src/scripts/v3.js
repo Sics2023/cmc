@@ -93,11 +93,8 @@ if (!reduced && matchMedia('(hover: hover)').matches) {
 import { iconFor, svg } from '../lib/icons';
 {
   const tabs = $$('.hero-tabs [data-go]');
-  if (tabs.length) {
-    const box = document.createElement('div');
-    box.className = 'hero-type'; box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<span class="ht-ic"></span><span class="ht-t"><b></b><i class="ht-caret"></i></span><span class="ht-n"></span>';
-    tabs[0].parentElement.before(box);
+  const box = document.querySelector('.hero-type');
+  if (tabs.length && box) {
     const ic = box.querySelector('.ht-ic'), out = box.querySelector('.ht-t b'), num = box.querySelector('.ht-n');
     let timer = 0, shown = -1;
     const label = (t) => t.querySelector('span').textContent.trim();

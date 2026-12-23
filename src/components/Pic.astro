@@ -1,4 +1,6 @@
 ---
+import { small } from '../lib/img';
 const { i, cls, eager, sizes } = Astro.props as { i: { u: string; w: number; h: number; alt?: string }; cls?: string; eager?: boolean; sizes?: string };
+const set = small(i.u, i.w);
 ---
-<img class={cls} src={i.u} width={i.w} height={i.h} alt={i.alt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" sizes={sizes} />
+<img class={cls} src={i.u} srcset={set} width={i.w} height={i.h} alt={i.alt ?? ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" sizes={sizes ?? (set && '(max-width: 760px) 92vw, 1200px')} />
