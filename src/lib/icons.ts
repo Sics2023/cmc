@@ -34,6 +34,10 @@ export const ICONS: Record<string, string> = {
   filter: '<path d="M3 4h18l-7 9v6l-4 2v-8L3 4z"/>',
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  home: '<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',
+  cap: '<path d="m12 4 10 5-10 5L2 9l10-5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/>',
+  health: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+  case: '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
   instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/>',
@@ -44,19 +48,19 @@ export const ICONS: Record<string, string> = {
 };
 
 const RULES: [RegExp, string][] = [
-  [/strateg(y|ies)\s+(development|planning)/i, 'layers'],
-  [/\byears?\b|experience/i, 'star'], [/success|portfolio|case stud/i, 'trend'], [/satisf|priority/i, 'heart'],
-  [/phone|call|\+91|\d{5}\s?\d{5}/i, 'phone'], [/e-?mail|@/i, 'mail'], [/address|location|office|road|rd\b|nagar|assam|map|local|city|cities|geo/i, 'pin'],
-  [/hour|time|day|week|month|24\/7|fast|speed|load/i, 'clock'], [/seo|search|keyword|rank|google search|serp/i, 'search'],
-  [/roas|revenue|budget|cost|cpl|cpc|price|pricing|spend|profit|roi|fee/i, 'money'], [/report|analytic|track|data|dashboard|ga4|measure|metric/i, 'chart'],
-  [/growth|scale|increase|improv|boost|higher|result/i, 'trend'], [/target|audience|intent|goal|objective|focus/i, 'target'],
-  [/ad\b|ads\b|campaign|paid|meta|advert|promot/i, 'megaphone'], [/content|copy|write|blog|article|caption/i, 'pen'],
-  [/web|site|develop|code|wordpress|shopify|landing|page|technical/i, 'code'], [/team|people|client|customer|expert|specialist|partner/i, 'users'],
-  [/social|instagram|facebook|community|engag|love|brand voice/i, 'heart'], [/launch|start|new|first/i, 'rocket'],
-  [/trust|secure|safe|transparen|guarantee|honest|privacy/i, 'shield'], [/strategy|plan|funnel|structure|framework|full-funnel/i, 'layers'],
-  [/brand|logo|design|creative|visual|identity/i, 'bulb'], [/convert|conversion|lead|sale|enquir|shop|commerce|product/i, 'cart'],
-  [/mobile|app|device/i, 'mobile'], [/video|youtube|reel/i, 'video'], [/test|optimi|automat|tool|integrat|setup|set up/i, 'gear'],
-  [/review|rating|award|best|top|quality/i, 'star'], [/link|backlink|citation/i, 'link'], [/visib|aware|reach|impression/i, 'eye'],
+  [/^real estate|^property/i, 'home'], [/^education|^coaching/i, 'cap'], [/^health|^clinic|^dental|^medical/i, 'health'], [/^b2b|^saas/i, 'case'], [/^e-?commerce|^retail/i, 'cart'], [/^home services|^local/i, 'home'],
+  [/\bstrateg(y|ies)\s+(development|planning)/i, 'layers'], [/\byears?\b|\bexperience/i, 'star'], [/\bsuccess|\bportfolio|\bcase stud/i, 'trend'], [/\bsatisf|\bpriority/i, 'heart'],
+  [/\bphone|\bcalls?\b|\bcalling|\+91|\d{5}\s?\d{5}/i, 'phone'], [/\be-?mails?\b|@/i, 'mail'], [/\baddress|\blocations?\b|\boffice|\bnagar|\bassam|\bmaps?\b|\blocal\b|\bcit(y|ies)\b|\bgeo\b/i, 'pin'],
+  [/\bseo\b|\bsearch|\bkeywords?|\brank(s|ed|ing|ings)?\b|\bserp/i, 'search'], [/\breport|\banalytic|\btrack|\bdata\b|\bdashboard|\bga4|\bmeasur|\bmetric/i, 'chart'],
+  [/\broas|\brevenue|\bbudget|\bcosts?\b|\bcpl|\bcpc|\bpric(e|es|ing)\b|\bspend|\bprofit|\broi\b|\bfees?\b|₹|\bper lead/i, 'money'], [/\bhours?\b|\bdays?\b|\bweek|\bmonth|24\/7|\bfast|\bspeed|\bload(s|ing)?\b/i, 'clock'],
+  [/\bgrow|\bscal(e|es|ing)\b|\bincreas|\bimprov|\bboost|\bhigher|\bresults?\b/i, 'trend'], [/\btarget|\baudience|\bintent|\bgoals?\b|\bobjective|\bfocus/i, 'target'],
+  [/\bads?\b|\bcampaign|\bpaid\b|\bmeta\b|\badvert|\bpromot/i, 'megaphone'], [/\bcontent|\bcopy|\bwrit|\bblog|\barticle|\bcaption/i, 'pen'],
+  [/\bweb|\bsites?\b|\bdevelop|\bcode|\bwordpress|\bshopify|\blanding|\bpages?\b|\btechnical/i, 'code'], [/\bteam|\bpeople|\bclients?\b|\bcustomer|\bexpert|\bspecialist|\bpartner/i, 'users'],
+  [/\bsocial|\binstagram|\bfacebook|\bcommunity|\bengag|\blove/i, 'heart'], [/\blaunch|\bstart|\bnew\b|\bfirst\b/i, 'rocket'],
+  [/\btrust|\bsecur|\bsafe|\btransparen|\bguarantee|\bhonest|\bprivacy/i, 'shield'], [/\bstrateg|\bplan(s|ning)?\b|\bfunnel|\bstructure|\bframework/i, 'layers'],
+  [/\bbrand|\blogo|\bdesign|\bcreative|\bvisual|\bidentity/i, 'bulb'], [/\bconver(t|sion)|\bleads?\b|\bsales?\b|\benquir|\bshop|\bcommerce|\bproduct/i, 'cart'],
+  [/\bmobile|\bapps?\b|\bdevice/i, 'mobile'], [/\bvideo|\byoutube|\breels?\b/i, 'video'], [/\btest|\boptimi|\bautomat|\btools?\b|\bintegrat|\bset-?\s?up/i, 'gear'],
+  [/\breview|\brating|\baward|\bbest\b|\btop\b|\bquality/i, 'star'], [/\blinks?\b|\bbacklink|\bcitation/i, 'link'], [/\bvisib|\baware|\breach|\bimpression/i, 'eye'],
 ];
 export const iconFor = (html = '', fallback = 'spark') => { const t = strip(html); return RULES.find(([r]) => r.test(t))?.[1] ?? fallback; };
 export const svg = (name: string) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] ?? ICONS.spark}</svg>`;

@@ -1,5 +1,5 @@
 /** Splits a page into its opening (hero) and the sections below. Shared by the page route and the image allocator. */
-import { sections } from './compose';
+import { sections, classify } from './compose';
 import { artFor, type ArtKey } from './art';
 
 export function parts(p: any) {
@@ -27,7 +27,20 @@ export function parts(p: any) {
     const rest = hero.filter((b) => !['head', 'text', 'list', 'btn', 'form', 'img', 'gallery', 'imgbox'].includes(b.k) && !(p.slug.startsWith('about') && b.k === 'logos'));
     if (rest.length) { hero = hero.filter((b) => !rest.includes(b)); S.unshift(rest); }
   }
-  const lastText = S.map((s, k) => (s.some((b) => b.k === 'cities') ? -1 : k)).filter((k) => k >= 0).at(-1);
+  S = S.map((s) => [...s]);
+  const headless = (s: any[]) => s.length > 0 && !s.some((b) => b.k === 'head');
+  for (let k = 1; k < S.length; k++) {
+    let j = k - 1; while (j > 0 && !S[j].length) j--;
+    const prev = S[j], cur = S[k]; if (!prev.length || !headless(cur)) continue;
+    const kind = classify(cur), pk = classify(prev);
+    // a lone heading, then the list, text or picture it introduces
+    if (prev.every((b) => b.k === 'head' || b.k === 'btn') && prev[0].k === 'head' && ['prose', 'pairs', 'split', 'textcards'].includes(kind) && !cur.every((b) => b.k === 'btn')) { S[k] = [...prev.filter((b) => b.k === 'head'), ...cur, ...prev.filter((b) => b.k === 'btn')]; S[j] = []; continue; }
+    // text that simply carries on
+    if (kind === 'prose' && pk === 'prose') { S[j] = [...prev, ...cur]; S[k] = []; continue; }
+    // a button on its own
+    if (cur.every((b) => b.k === 'btn') && ['table', 'cards', 'textcards', 'objections', 'rows', 'faq', 'split', 'statement'].includes(pk)) { S[j] = [...prev, ...cur]; S[k] = []; }
+  }
+  const lastText = S.map((s, k) => (!s.length || s.some((b) => b.k === 'cities') ? -1 : k)).filter((k) => k >= 0).at(-1);
   /** the hero shows an animated stage unless it is a legal page or carries a form */
   const stage = !legal && !hero.some((b) => b.k === 'form');
   return { S, hero, top, legal, title, art, lastText, stage };

@@ -283,7 +283,8 @@ if (!reduced) {
     const tl = gsap.timeline({ scrollTrigger: { trigger: l, start: 'top 84%' } });
     tl.from($('.ask', l), { scale: .5, autoAlpha: 0, rotate: -5, duration: .7, ease: 'back.out(1.5)' }).from($('.ans', l), { scale: .6, autoAlpha: 0, rotate: 4, duration: .75, ease: 'back.out(1.3)' }, .4);
   });
-  $$('.cards-grid').forEach((g) => $$('.card', g).forEach((c, i) => gsap.from(c, { y: 90, rotateX: -16, autoAlpha: 0, transformPerspective: 1200, transformOrigin: '50% 0', duration: 1, delay: (i % 3) * .08, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: c, start: 'top 94%' } })));
+  // grids marked data-cards are revealed by v3.js; animating them here too kept their cards hidden for seconds
+  $$('.cards-grid:not([data-cards])').forEach((g) => $$('.card', g).forEach((c, i) => gsap.from(c, { y: 90, rotateX: -16, autoAlpha: 0, transformPerspective: 1200, transformOrigin: '50% 0', duration: 1, delay: (i % 3) * .08, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: c, start: 'top 94%' } })));
   $$('.rows li, .cities li').forEach((r) => gsap.from(r, { y: 40, autoAlpha: 0, duration: .8, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: r, start: 'top 95%' } }));
   $$('.gal-row').forEach((g) => gsap.from(g.children, { x: 220, rotate: 5, autoAlpha: 0, stagger: { amount: .5 }, duration: 1.1, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: g, start: 'top 88%' } }));
 }

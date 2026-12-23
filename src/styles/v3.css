@@ -943,3 +943,70 @@ main .talk-img .vis-photo, main .talk-img .vis-3d { width: 100%; aspect-ratio: 4
   main .exp-rail { padding-bottom: 54px; margin-bottom: -26px; }
   .hero-art .ha-person { max-width: 92%; translate: -50% 0; }
 }
+
+/* ---------- one standard rhythm ----------
+   --sec  space above and below every section
+   --in   space between a section's heading and its content
+   Change these two values to change the spacing of the whole site. */
+:root { --sec: clamp(40px, 4.2vw, 62px); --in: clamp(22px, 2.2vw, 32px); }
+main .sec, main .logos, main .gal, main .cities, main .burn2, main .quotes, main .cta-sec, main .state, main .state.band { padding-block: var(--sec) !important; min-height: 0; }
+main .cases { padding-block: var(--sec); }
+main .head:not(.row) .head-p { margin-top: 16px; }
+main .head.row { row-gap: 16px; }
+.phero-c :is(.copy, .lede) > * + :is(h2, h3, h4) { margin-top: 22px; }
+/* openings with a form: copy left, form right, at any copy length.
+   Long lists: the picture travels along with the text instead of leaving an empty column. */
+@media (min-width: 901px) {
+  .phero.hasform { overflow: clip; }
+  .phero.hasform .phero-c { grid-column: 1; }
+  .phero.hasform .phero-form { grid-column: 2; position: sticky; top: 104px; }
+  .phero.hasform .phero-strip { grid-row: 1; }
+  .phero.hasform .phero-strip ~ :is(.phero-c, .phero-form) { grid-row: 2; }
+  main .pv-grid:has(.run > li:nth-child(8)) .pv-fig { align-self: start; position: sticky; top: 104px; }
+}
+main .trust { padding-bottom: 0 !important; }
+.foot { padding-top: var(--sec); }
+.foot-logo { margin-bottom: clamp(22px, 2.4vw, 34px); }
+/* heading to content */
+main .sec .head { margin-bottom: var(--in); }
+main .sec :is(.pv-b, .split-b, .svc-l, .about-b, .state-grid, .pres-head, .hub-head) > .head { margin-bottom: 0; }
+main .logos-h, main .rel h2, main .exp-top { margin-bottom: var(--in); }
+main .logos .mq:last-child { margin-bottom: 0; }
+main .pres-stage, main .ring-stage { margin-top: var(--in); }
+main .pres-end { margin-top: var(--in); }
+main .quotes-n { margin-top: 22px; }
+/* a heading that introduces the next section sits right above it, on the same ground */
+main .state:not(.band):has(+ .sec:not(.state):not(.cta-sec)) { padding-bottom: 0 !important; background-color: var(--paper); }
+main .state:not(.band) + .sec:not(.state):not(.cta-sec) { padding-top: var(--in) !important; background-color: var(--paper); }
+main .sec > .wrap > :is(.btn, .btns) { margin-top: var(--in); }
+/* inside sections: no empty bands */
+main .chat-grid { gap: var(--in); }
+main .chat ol { gap: clamp(26px, 2.6vw, 38px); }
+main .problem-end { margin-top: var(--in); gap: 22px; }
+main .hub-head { margin-bottom: var(--in); }
+main .hub-end { margin-top: var(--in); }
+main .pv-center .pv-grid { row-gap: var(--in); }
+main .pres-stage { grid-auto-rows: minmax(clamp(84px, 11vh, 112px), auto); }
+main .gal-row { padding-block: 14px var(--sec); margin-block: -14px calc(var(--sec) * -1); }
+.phero.split:not(.compact) { min-height: min(78svh, 740px); }
+.phero.split:not(.compact) .phero-in { padding-top: clamp(104px, 8.4vw, 124px); padding-bottom: var(--sec); }
+@media (max-width: 900px) {
+  main .slides-row, main .exp-rail { padding-bottom: var(--sec); margin-bottom: calc(var(--sec) * -1); }
+  main .pres-stage { grid-auto-rows: auto; }
+  .phero.split, .phero.split:not(.compact) { min-height: 0; }
+  .phero.split:not(.compact) .phero-in { padding-top: 104px; padding-bottom: 24px; }
+  .foot-grid { padding-bottom: 150px; }
+}
+/* a single picture fills its frame, so it sits level with the text beside it */
+main .collage-in:not(:has(.c-b img, .c-b .vis)) .c-a { top: 0; left: 0; right: 0; width: 100%; height: 100%; }
+main .state-grid :is(h2, h3) + :is(.lede, .copy, p) { margin-top: 16px; }
+@media (min-width: 901px) {
+  /* the mockup's own frame is taller than what it shows */
+  main .pv-mock { margin-block: -18px -36px; }
+  /* the pinned row below brings its own space at the top */
+  main .burn2:has(+ .exp) { padding-bottom: 0 !important; }
+  main .exp-pin { padding-block: clamp(84px, 9vh, 104px) var(--sec); }
+}
+@media (max-width: 900px) { main .burn2 + .exp .exp-pin { padding-top: var(--sec); } main .burn2:has(+ .exp) { padding-bottom: 0 !important; } }
+/* expertise cards: title right under the picture on every screen */
+main .exp .exp-b { padding: 22px 24px 26px; }

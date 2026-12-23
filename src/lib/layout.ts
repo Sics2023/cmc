@@ -20,6 +20,7 @@ const CHOSEN: [RegExp, string][] = [
   [/^Influencer Marketing, UGC, Social Commerce, and Reputation Management$/i, 'ring'],
 ];
 export function plan(s: any[], i: number, last: boolean): { kind: string; variant: string; wants: Want[] } {
+  if (!s.length) return { kind: 'empty', variant: '', wants: [] };
   const kind = classify(s);
   const title = strip(s.find((b) => b.k === 'head')?.title || '');
   const chosen = CHOSEN.find(([r]) => r.test(title))?.[1];
@@ -59,7 +60,7 @@ export function plan(s: any[], i: number, last: boolean): { kind: string; varian
   if (kind === 'prose') {
     const hasHead = s.some((b) => b.k === 'head'), words = s.filter((b) => b.k === 'text').reduce((a, b) => a + b.b.length, 0) + s.filter((b) => b.k === 'list').length;
     if (!hasHead || words === 0) return { kind, variant: '', wants: [] };
-    const v = ['pv-left', 'pv-center', 'pv-right'][i % 3];
+    const v = ['pv-left', get('list').length ? 'pv-right' : 'pv-center', 'pv-right'][i % 3];
     return { kind, variant: v, wants: v === 'pv-center' ? ['photo'] : ['photo', 'photo'] };
   }
   return { kind, variant: '', wants: [] };
