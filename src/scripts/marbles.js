@@ -2,7 +2,7 @@
 export function marbles(canvas) {
   const ctx = canvas.getContext('2d'), box = canvas.parentElement;
   const sprite = new Image(); sprite.src = '/v2/ball.webp';
-  const TINTS = [null, null, '#ffffff', '#fbcfe8', '#c084fc', null, '#f9a8d4'];
+  const TINTS = [null, null, '#ffffff', '#f1eee2', '#f6eeba', null, '#f6eeba'];
   let W = 0, H = 0, floor = 0, d = 1, balls = [], tinted = [], live = false, started = false, raf = 0;
   const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
 

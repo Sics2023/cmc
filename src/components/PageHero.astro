@@ -59,7 +59,7 @@ const fullSrc = full && h!.main!.type === 'img' ? h!.main!.src : '';
 
     {h?.variant === 'blog' && (
       <div class="hero-art blog-art" aria-hidden="true">
-        <div class="ha-slide on" style="--c1:#fce7f3;--c2:#ddd6fe;--c3:#a855f7">
+        <div class="ha-slide on" style="--c1:#26241b;--c2:#c9a227;--c3:#eac64e">
           <span class="ha-blob"></span><span class="ha-circle"></span><span class="ha-dot d1"></span><span class="ha-dot d2"></span><span class="ha-grid"></span>
           {h.cut ? <img class="ha-person" src={h.cut.src} srcset={small(h.cut.src, h.cut.w)} sizes="(max-width: 860px) 300px, 640px" width={h.cut.w} height={h.cut.h} alt="" fetchpriority="high" /> : h.main?.type === 'img' && <img class="ha-person ha-comp" src={h.main.src} width={h.main.w} height={h.main.h} alt="" fetchpriority="high" />}
           {h.icons[0] && <img class="ha-ic a" src={h.icons[0]} width="360" height="360" alt="" />}

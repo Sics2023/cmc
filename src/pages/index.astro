@@ -26,7 +26,7 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
   <Robot />
 
   <!-- 01 hero: wide copy left; right, a person cut out over soft pastel shapes, one per slide -->
-  <section class="hero hero2" data-hero style={artStyle('google')} data-slides={JSON.stringify(arts.map((a) => ({ a, bg: ART[a].light, fg: '#2b1338' })))}>
+  <section class="hero hero2" data-hero style={artStyle('google')} data-slides={JSON.stringify(arts.map((a) => ({ a, bg: ART[a].light, fg: '#ffffff' })))}>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <h1 class="hero-t" data-hero-title set:html={tone(hero.title)} />
@@ -45,7 +45,7 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
       </div>
       <div class="hero-art" aria-hidden="true">
         {HOME_CUTS.map((c, i) => (
-          <div class:list={['ha-slide', { on: i === 0 }]} style={`--c1:${ART[arts[i]].light};--c2:${['#fbcfe8', '#bae6fd', '#ddd6fe', '#fecdd3'][i]};--c3:${['#ec4899', '#38bdf8', '#8b5cf6', '#fb7185'][i]}`}>
+          <div class:list={['ha-slide', { on: i === 0 }]} style={`--c1:${ART[arts[i]].light};--c2:${['#c9a227', '#f6eeba', '#eac64e', '#c9a227'][i]};--c3:${['#eac64e', '#c9a227', '#f6eeba', '#eac64e'][i]}`}>
             <span class="ha-blob"></span><span class="ha-circle"></span><span class="ha-dot d1"></span><span class="ha-dot d2"></span><span class="ha-grid"></span>
             <img class="ha-person" src={`/v2/c/${c.id}.webp`} srcset={small(`/v2/c/${c.id}.webp`, c.w)} sizes="(max-width: 860px) 260px, 620px" width={c.w} height={c.h} alt="" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} />
             <img class="ha-ic a" src={`/v2/i/${HOME_ICONS[4 + i * 2]}.webp`} width="360" height="360" alt="" loading={i === 0 ? 'eager' : 'lazy'} />

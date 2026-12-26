@@ -43,7 +43,7 @@ export function footviz(root) {
       v += .38 * Math.exp(-((x - px) ** 2) / (2 * 110 * 110));
       const h = Math.max(8, Math.min(.92, v) * H * .82), y = base - h;
       const g = ctx.createLinearGradient(0, y, 0, base);
-      const hue = i / n; g.addColorStop(0, hue < .5 ? 'rgba(244,114,182,.75)' : 'rgba(167,139,250,.75)'); g.addColorStop(1, 'rgba(56,189,248,.12)');
+      const hue = i / n; g.addColorStop(0, hue < .5 ? 'rgba(234,198,78,.75)' : 'rgba(246,238,186,.75)'); g.addColorStop(1, 'rgba(234,198,78,.12)');
       ctx.fillStyle = g; const r = Math.min(bw / 2, 8);
       ctx.beginPath(); ctx.moveTo(x - bw / 2, base); ctx.lineTo(x - bw / 2, y + r); ctx.quadraticCurveTo(x - bw / 2, y, x - bw / 2 + r, y); ctx.lineTo(x + bw / 2 - r, y); ctx.quadraticCurveTo(x + bw / 2, y, x + bw / 2, y + r); ctx.lineTo(x + bw / 2, base); ctx.fill();
       tops.push([x, y - 14]);
@@ -53,7 +53,7 @@ export function footviz(root) {
     ctx.beginPath(); tops.forEach(([x, y], k) => { if (!k) ctx.moveTo(x, y); else { const [px0, py0] = tops[k - 1]; ctx.quadraticCurveTo(px0, py0, (px0 + x) / 2, (py0 + y) / 2); } }); ctx.stroke();
     const [ex, ey] = tops[tops.length - 1];
     const pulse = 6 + 4 * Math.sin(t * 4);
-    ctx.fillStyle = 'rgba(244,114,182,.35)'; ctx.beginPath(); ctx.arc(ex, ey, pulse + 6, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(234,198,78,.35)'; ctx.beginPath(); ctx.arc(ex, ey, pulse + 6, 0, 7); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 7); ctx.fill();
     requestAnimationFrame(frame);
   };

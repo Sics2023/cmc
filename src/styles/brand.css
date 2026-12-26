@@ -1,0 +1,80 @@
+/*
+ * CMC Pros brand guidelines: black stage, gold spotlight, with white sections in between.
+ * Gold #EAC64E buttons, icons, key words on black · Black #000 · White #FFF
+ * Charcoal #181919 cards on black · Deep gold #C9A227 depth · Soft gold #F6EEBA highlights
+ * Text on gold is black. Gold words on white use a deeper shade of the same gold so they stay readable.
+ * src/middleware.ts gives each section "dim" (black) or "lit" (white).
+ */
+:root, .dim, .lit .art-h {
+  color-scheme: dark;
+  --ink: #fff; --ink-c: 255 255 255; --ink-2: #dedede; --mute: #ababab;
+  --paper: #000; --white: #181919; --card: #181919; --card-c: 24 25 25; --line: #2e2f2f; --sk: 3.2;
+  --blush: #0b0b0b; --lilac: #0d0d0d; --sky-50: #0b0b0b; --violet-50: #0d0d0d;
+  --s1: #0b0b0b; --s2: #141515; --s3: #1c1c1a; --s4: #26241b; --ac-light: #26241b;
+  --gold-t: #eac64e; --grad-t: linear-gradient(100deg, #eac64e, #f3dd8c);
+  --grad-soft: linear-gradient(135deg, #141515 0%, #0b0b0b 50%, #1a1810 100%);
+  --gtouch: linear-gradient(150deg, #26241b 0%, #181919 48%, #181919 100%);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / .4), 0 14px 34px -12px rgb(0 0 0 / .8);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / .4), 0 30px 60px -24px rgb(234 198 78 / .22);
+}
+:root {
+  --stage: #000;
+  --pink: #eac64e; --pink-2: #eac64e; --violet: #c9a227; --gold: #eac64e; --gold-d: #c9a227; --sky: #f6eeba; --sky-d: #c9a227;
+  --ac: #eac64e; --ac-fg: #000; --ac-deep: #c9a227;
+  --grad: linear-gradient(120deg, #c9a227 0%, #eac64e 48%, #f3dd8c 100%);
+  --shadow-glow: 0 18px 40px -16px rgb(234 198 78 / .45);
+}
+.lit {
+  color-scheme: light;
+  --ink: #000; --ink-c: 0 0 0; --ink-2: #2b2b2b; --mute: #5c5c5c;
+  --paper: #fff; --white: #fff; --card: #fff; --card-c: 255 255 255; --line: #e9e4d4; --sk: 1;
+  --blush: #fff; --lilac: #fff; --sky-50: #fff; --violet-50: #fff;
+  --s1: #fdfcf8; --s2: #faf8f0; --s3: #f8f4e4; --s4: #f6eeba; --ac-light: #f8f2d3;
+  --gold-t: #846304; --grad-t: linear-gradient(100deg, #846304, #a37c0c);
+  --grad-soft: linear-gradient(135deg, #fff 0%, #fdfcf8 50%, #faf5df 100%);
+  --gtouch: linear-gradient(150deg, #fbf6e0 0%, #fff 48%, #fff 100%);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / .05), 0 14px 34px -14px rgb(0 0 0 / .16);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / .05), 0 30px 60px -26px rgb(0 0 0 / .3);
+}
+.dim, .lit, .lit .art-h { color: var(--ink); }
+main > :is(.dim, .lit):not(.hero, .phero, .trustbar) { background-color: var(--paper) !important; }
+::selection { background: #eac64e; color: #000; }
+.skip { color: #000; }
+
+/* client logos keep white tiles: their artwork needs it */
+.mq li, .mq li:nth-child(3n) { background: #fff; }
+.dim .mq li { border-color: transparent; }
+/* the map, dimmed on black */
+.dim iframe[src*="google"] { filter: invert(.92) hue-rotate(180deg) grayscale(.75) contrast(.92); }
+
+/* picture shadows follow the ground they fall on */
+.dim, .lit {
+  --shadow-img: 0 6px 14px -4px rgb(0 0 0 / calc(.12 * var(--sk))), 0 26px 50px -14px rgb(0 0 0 / calc(.28 * var(--sk))), 0 44px 80px -30px rgb(234 198 78 / .12);
+  --shadow-img-s: 0 4px 10px -3px rgb(0 0 0 / calc(.1 * var(--sk))), 0 16px 30px -10px rgb(0 0 0 / calc(.24 * var(--sk)));
+}
+/* faint grid on both grounds */
+main > .lit:not(.problem, .chat, .cards, .tables, .about, .closing, .band) { background-image: linear-gradient(to right, rgb(0 0 0 / .03) 1px, transparent 1px), linear-gradient(to bottom, rgb(0 0 0 / .03) 1px, transparent 1px); }
+/* icons in tinted tiles */
+.ico-run .ic, .faq-ic, .cities .city-go, .svc-ic, .svc-float li > span { color: var(--gold-t); }
+.ico-run > li:hover .ic, details[open] .faq-ic, .svc-float-h .svc-ic { color: #000; }
+/* button arrows: gold on a black disc, on either ground */
+.btn .btn-m, .note-link .btn-m, .phero.hasform .btn-m { background-color: #000 !important; }
+.row-n { color: color-mix(in srgb, var(--gold-t) 75%, var(--card)); }
+.mk-funnel li, .mk-funnel li span { color: #000; }
+/* article openings: black with a gold glow */
+.art-h { background: radial-gradient(60% 90% at 88% 0%, rgb(234 198 78 / .26), transparent 70%), radial-gradient(50% 80% at 0% 100%, rgb(234 198 78 / .1), transparent 70%), #000 !important; }
+/* the purple line icons of the DM landing page, in gold */
+.pairs figure.icon img { filter: grayscale(1) sepia(1) saturate(2.6) hue-rotate(4deg) contrast(1.05); }
+/* big headings on white can carry a brighter gold and stay clear */
+.lit :is(h1, h2) { --gold-t: #97700a; --grad-t: linear-gradient(100deg, #8f6904, #ab810e); }
+.socials a { color: #000; }
+/* the white robot and overlapping client faces keep an edge on white */
+.bot svg { filter: drop-shadow(0 0 1.2px rgb(0 0 0 / .55)) drop-shadow(0 8px 10px rgb(0 0 0 / .22)); }
+.lit .faces li, .lit .faces img { box-shadow: 0 0 0 1px #e6dfc6, 0 8px 18px -8px rgb(0 0 0 / .3); }
+/* phone menu, page change and pop-up: black stage, gold accents */
+.sheet { background: radial-gradient(80% 50% at 100% 0%, rgb(234 198 78 / .28), transparent 70%), #000; color: #fff; }
+.sheet nav > ul > li + li { border-top-color: rgb(255 255 255 / .16); }
+.sheet li ul a { background: var(--grad); color: #000; }
+.curtain i { background: linear-gradient(180deg, #181919, #000); box-shadow: inset 0 -5px 0 #eac64e; }
+.pop-x { color: #000; }
+.lab, .tcards dt { opacity: 1; }

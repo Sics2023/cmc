@@ -133,16 +133,16 @@ h3, .rows h3, .faq h3, .slide-b h3, .card h3, .n1 .card h3, .post .post-t { font
 
 /* soft drop shadows on pictures */
 :is(.split-img, .thumb, .card-img, .post-img, .case, .wins-img figure, .gal-row a, .tcards-img, .cmp-a img, .phero-card, .slide, .mq li, .art-fig img, .recent img, .pairs figure img, .faces img) {
-  box-shadow: 0 28px 56px -30px rgb(15 12 29 / .42), 0 8px 18px -12px rgb(15 12 29 / .2);
+  box-shadow: 0 28px 56px -30px rgb(0 0 0 / calc(.42 * var(--sk))), 0 8px 18px -12px rgb(0 0 0 / calc(.2 * var(--sk)));
 }
-.card { box-shadow: 0 1px 0 var(--line), 0 24px 50px -34px rgb(15 12 29 / .3); }
+.card { box-shadow: 0 1px 0 var(--line), 0 24px 50px -34px rgb(0 0 0 / calc(.3 * var(--sk))); }
 .card .card-img { box-shadow: none; }
 /* eyebrow: a short gold rule leads into the label */
 .eyebrow::before { width: 28px; height: 2px; border-radius: 2px; background: var(--gold); }
 :is(.phero, .exp-p, .band, .about) .eyebrow::before { background: currentColor; opacity: .6; }
 /* buttons glow softly in their own colour */
-.btn:not(.still) { box-shadow: 0 16px 32px -14px rgb(15 12 29 / .55); }
-:is(.problem, .dark, .foot) .btn:not(.still) { box-shadow: 0 16px 34px -12px rgb(255 194 74 / .55); }
+.btn:not(.still) { box-shadow: 0 16px 32px -14px rgb(0 0 0 / calc(.55 * var(--sk))); }
+:is(.problem, .dark, .foot) .btn:not(.still) { box-shadow: 0 16px 34px -12px rgb(234 198 78 / .22); }
 
 /* expertise cards: reading sizes (overrides the old full-screen panel sizes) */
 .exp .exp-b h3 { font-size: var(--h3); line-height: 1.25; letter-spacing: -.015em; margin-bottom: 10px; }

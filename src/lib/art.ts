@@ -2,19 +2,19 @@
 export type ArtKey = 'google' | 'search' | 'branding' | 'funnel' | 'performance' | 'seo' | 'paid' | 'web' | 'social' | 'curious' | 'contact' | 'blog' | 'track';
 
 export const ART: Record<ArtKey, { bg: string; fg: string; deep: string; light: string }> = {
-  google: { bg: '#0369a1', fg: '#ffffff', deep: '#075985', light: '#d6ecfd' },
-  search: { bg: '#0369a1', fg: '#ffffff', deep: '#075985', light: '#d6ecfd' },
-  branding: { bg: '#db2777', fg: '#ffffff', deep: '#be185d', light: '#f9cce0' },
-  funnel: { bg: '#db2777', fg: '#ffffff', deep: '#be185d', light: '#fad0e2' },
-  performance: { bg: '#7c3aed', fg: '#ffffff', deep: '#6d28d9', light: '#e4d3ff' },
-  seo: { bg: '#0369a1', fg: '#ffffff', deep: '#075985', light: '#d6ecfd' },
-  paid: { bg: '#db2777', fg: '#ffffff', deep: '#be185d', light: '#fbd5e6' },
-  web: { bg: '#7c3aed', fg: '#ffffff', deep: '#6d28d9', light: '#d6ecfd' },
-  social: { bg: '#be185d', fg: '#ffffff', deep: '#9d174d', light: '#f9cbdf' },
-  curious: { bg: '#7c3aed', fg: '#ffffff', deep: '#6d28d9', light: '#f4cfe2' },
-  contact: { bg: '#0369a1', fg: '#ffffff', deep: '#075985', light: '#d6ecfd' },
-  blog: { bg: '#a21caf', fg: '#ffffff', deep: '#86198f', light: '#fbd5e6' },
-  track: { bg: '#7c3aed', fg: '#ffffff', deep: '#6d28d9', light: '#f4cfe2' },
+  google: { bg: '#c9a227', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  search: { bg: '#eac64e', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  branding: { bg: '#c9a227', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  funnel: { bg: '#eac64e', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  performance: { bg: '#c9a227', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  seo: { bg: '#eac64e', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  paid: { bg: '#c9a227', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  web: { bg: '#eac64e', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  social: { bg: '#c9a227', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  curious: { bg: '#eac64e', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  contact: { bg: '#c9a227', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  blog: { bg: '#eac64e', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
+  track: { bg: '#c9a227', fg: '#000000', deep: '#c9a227', light: 'var(--s4)' },
 };
 /** Which scenes are rendered in the sky-blue set. */
 export const SKY: ArtKey[] = ['google', 'search', 'seo', 'web', 'contact'];

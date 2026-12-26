@@ -1,13 +1,13 @@
 /* ---------- split page hero: copy on clean colour, an animated stage on the right ---------- */
-.phero.split { min-height: min(90svh, 880px); background: radial-gradient(80% 70% at 82% 28%, color-mix(in srgb, var(--ac) 80%, #fff) 0%, transparent 62%), var(--ac); }
+.phero.split { min-height: min(90svh, 880px); background: radial-gradient(80% 70% at 82% 28%, color-mix(in srgb, var(--ac) 80%, var(--card)) 0%, transparent 62%), var(--ac); }
 .phero.split .phero-in { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-content: center; align-items: center; gap: clamp(32px, 5vw, 80px); padding-top: clamp(112px, 9vw, 136px); padding-bottom: clamp(40px, 5vw, 72px); }
 .phero.split .phero-c { max-width: 640px; }
 .phero.split .phero-strip { grid-column: 1 / -1; }
 
 .stage { position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; justify-self: end; }
-.stage-frame { position: absolute; inset: 0; border-radius: clamp(24px, 2.6vw, 40px); overflow: hidden; background: var(--ac-deep); box-shadow: 0 50px 90px -46px rgb(5 3 16 / .55), inset 0 0 0 1px rgb(255 255 255 / .12); transform-style: preserve-3d; will-change: transform; }
+.stage-frame { position: absolute; inset: 0; border-radius: clamp(24px, 2.6vw, 40px); overflow: hidden; background: var(--ac-deep); box-shadow: 0 50px 90px -46px rgb(0 0 0 / calc(.55 * var(--sk))), inset 0 0 0 1px rgb(255 255 255 / .036); transform-style: preserve-3d; will-change: transform; }
 .stage-frame :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: 74% 56%; display: block; }
-.stage-ball { position: absolute; left: -22px; bottom: 12%; width: clamp(48px, 5vw, 72px); height: auto; filter: drop-shadow(0 16px 18px rgb(0 0 0 / .3)); animation: bob 5.5s ease-in-out infinite; }
+.stage-ball { position: absolute; left: -22px; bottom: 12%; width: clamp(48px, 5vw, 72px); height: auto; filter: drop-shadow(0 16px 18px rgb(0 0 0 / calc(.3 * var(--sk)))); animation: bob 5.5s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-18px) rotate(160deg); } }
 
 /* zoom: the still breathes in and out */
@@ -47,7 +47,7 @@
 
 /* trust bar: partner badges on a white bar that overlaps the hero's lower edge */
 .trustbar { position: relative; z-index: 3; margin-top: -54px; }
-.trustbar ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; background: #fff; border-radius: 26px; box-shadow: 0 30px 60px -28px rgb(15 12 29 / .32), 0 2px 0 var(--line); overflow: hidden; }
+.trustbar ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; background: #fff; border-radius: 26px; box-shadow: 0 30px 60px -28px rgb(0 0 0 / calc(.32 * var(--sk))), 0 2px 0 var(--line); overflow: hidden; }
 .trustbar li { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: 18px 22px; }
 .trustbar li + li { border-left: 1px solid var(--line); }
 .trustbar img { max-height: 64px; width: auto; max-width: 100%; object-fit: contain; transition: transform .5s var(--out); }
@@ -66,9 +66,9 @@
 
 /* layered stage: a photo of people at work, the 3D scene floating over its corner */
 .stage { max-width: 540px; }
-.stage-frame { inset: 0 0 12% 12%; border-radius: clamp(22px, 2.4vw, 34px); background: #fff; box-shadow: 0 50px 90px -40px rgb(5 3 16 / .6), 0 0 0 8px rgb(255 255 255 / .9); }
+.stage-frame { inset: 0 0 12% 12%; border-radius: clamp(22px, 2.4vw, 34px); background: var(--card); box-shadow: 0 50px 90px -40px rgb(0 0 0 / calc(.6 * var(--sk))), 0 0 0 8px var(--line); }
 .stage-frame img { object-position: 50% 40%; animation: breathe 18s ease-in-out infinite alternate; transform-origin: 50% 40%; }
-.stage-badge { position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--ac-deep); box-shadow: 0 30px 60px -24px rgb(5 3 16 / .65), 0 0 0 7px #fff; animation: badge 9s ease-in-out infinite; }
+.stage-badge { position: absolute; left: 0; bottom: 0; width: 46%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--ac-deep); box-shadow: 0 30px 60px -24px rgb(0 0 0 / calc(.65 * var(--sk))), 0 0 0 7px var(--line); animation: badge 9s ease-in-out infinite; }
 .stage-badge :is(img, video) { width: 100%; height: 100%; object-fit: cover; object-position: 72% 55%; display: block; }
 .stage-badge img { transform: scale(1.7); transform-origin: 74% 58%; }
 @keyframes badge { 50% { transform: translateY(-12px) rotate(-3deg); } }
@@ -79,16 +79,16 @@
 .fx-orbit .stage-ring { inset: -4% -4% 8% 8%; width: 96%; height: 96%; left: 8%; }
 .fx-orbit .stage-ball { left: 56%; top: 44%; right: auto; }
 .fx-clip .stage-frame { animation: none; }
-@media (max-width: 900px) { .stage { width: min(86vw, 420px); } .stage-badge { box-shadow: 0 20px 40px -20px rgb(5 3 16 / .6), 0 0 0 5px #fff; } }
+@media (max-width: 900px) { .stage { width: min(86vw, 420px); } .stage-badge { box-shadow: 0 20px 40px -20px rgb(0 0 0 / calc(.6 * var(--sk))), 0 0 0 5px var(--line); } }
 
 /* ---------- dark page hero: the page's colour glows behind one framed 3D card ---------- */
-.phero.split { color: #fff; background:
+.phero.split { color: #ffffff; background:
   radial-gradient(46% 60% at 76% 50%, color-mix(in srgb, var(--ac) 55%, transparent) 0%, transparent 72%),
-  radial-gradient(30% 40% at 12% 100%, color-mix(in srgb, var(--ac) 22%, transparent) 0%, transparent 70%), #0d0a1c; }
-.phero.split .chips li { border-color: rgb(255 255 255 / .35); }
-.phero.split .lede, .phero.split .copy { color: #d9d6e6; }
+  radial-gradient(30% 40% at 12% 100%, color-mix(in srgb, var(--ac) 22%, transparent) 0%, transparent 70%), #000000; }
+.phero.split .chips li { border-color: rgb(255 255 255 / .175); }
+.phero.split .lede, .phero.split .copy { color: #f6eeba; }
 .stage { max-width: 580px; }
-.stage-frame { inset: 0; border-radius: clamp(24px, 2.6vw, 36px); background: var(--ac); box-shadow: 0 60px 100px -50px color-mix(in srgb, var(--ac) 70%, #000), 0 0 0 1px rgb(255 255 255 / .1); }
+.stage-frame { inset: 0; border-radius: clamp(24px, 2.6vw, 36px); background: var(--ac); box-shadow: 0 60px 100px -50px color-mix(in srgb, var(--ac) 70%, rgb(0 0 0 / calc(1 * var(--sk)))), 0 0 0 1px rgb(255 255 255 / .03); }
 .stage-frame :is(img, video) { object-position: 70% 55%; }
 .fx-clip .stage-frame video { object-position: 50% 50%; }
 .stage-frame img { animation: none; }

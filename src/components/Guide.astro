@@ -4,16 +4,16 @@ const { id = 'g' } = Astro.props as { id?: string };
 ---
 <svg class="guide" viewBox="0 0 220 400" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id={`${id}-top`} x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ec4899" /><stop offset=".6" stop-color="#a855f7" /><stop offset="1" stop-color="#7c3aed" /></linearGradient>
-    <linearGradient id={`${id}-leg`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4c3a8f" /><stop offset="1" stop-color="#352869" /></linearGradient>
-    <radialGradient id={`${id}-ball`} cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#e0f2fe" /><stop offset=".5" stop-color="#38bdf8" /><stop offset="1" stop-color="#0369a1" /></radialGradient>
+    <linearGradient id={`${id}-top`} x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#eac64e" /><stop offset=".6" stop-color="#c9a227" /><stop offset="1" stop-color="#c9a227" /></linearGradient>
+    <linearGradient id={`${id}-leg`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a2b2b" /><stop offset="1" stop-color="#2a2b2b" /></linearGradient>
+    <radialGradient id={`${id}-ball`} cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#f1eee2" /><stop offset=".5" stop-color="#eac64e" /><stop offset="1" stop-color="#c9a227" /></radialGradient>
   </defs>
   <ellipse class="g-shadow" cx="110" cy="392" rx="56" ry="7" />
   <g class="g-body">
     <rect x="86" y="258" width="23" height="122" rx="11" fill={`url(#${id}-leg)`} />
     <rect x="111" y="258" width="23" height="122" rx="11" fill={`url(#${id}-leg)`} />
-    <rect x="76" y="371" width="36" height="15" rx="7.5" fill="#fff" stroke="#f1d6e6" /><rect x="76" y="381" width="36" height="5" rx="2.5" fill="#ec4899" />
-    <rect x="108" y="371" width="36" height="15" rx="7.5" fill="#fff" stroke="#f1d6e6" /><rect x="108" y="381" width="36" height="5" rx="2.5" fill="#ec4899" />
+    <rect x="76" y="371" width="36" height="15" rx="7.5" fill="#fff" stroke="#f1eee2" /><rect x="76" y="381" width="36" height="5" rx="2.5" fill="#eac64e" />
+    <rect x="108" y="371" width="36" height="15" rx="7.5" fill="#fff" stroke="#f1eee2" /><rect x="108" y="381" width="36" height="5" rx="2.5" fill="#eac64e" />
     <g class="g-arm g-arm-l">
       <rect x="64" y="160" width="22" height="88" rx="11" fill={`url(#${id}-top)`} />
       <circle cx="75" cy="254" r="10.5" fill="#e9b48f" /><rect x="71" y="257" width="8" height="18" rx="4" fill="#e9b48f" />
@@ -32,7 +32,7 @@ const { id = 'g' } = Astro.props as { id?: string };
       <path d="M76 102 C72 70 96 56 114 58 C136 59 150 74 145 100 C139 86 127 80 112 81 C97 81 85 88 76 102 Z" fill="#43263a" />
       <g class="g-eyes"><circle cx="98" cy="107" r="3.8" fill="#43263a" /><circle cx="122" cy="107" r="3.8" fill="#43263a" /></g>
       <path d="M92 97 q6 -4 12 0 M116 97 q6 -4 12 0" fill="none" stroke="#43263a" stroke-width="2.4" stroke-linecap="round" />
-      <circle cx="90" cy="118" r="5" fill="#ec4899" opacity=".22" /><circle cx="130" cy="118" r="5" fill="#ec4899" opacity=".22" />
+      <circle cx="90" cy="118" r="5" fill="#eac64e" opacity=".22" /><circle cx="130" cy="118" r="5" fill="#eac64e" opacity=".22" />
       <path d="M100 120 Q110 129 120 120" fill="none" stroke="#b04f5a" stroke-width="3" stroke-linecap="round" />
     </g>
   </g>

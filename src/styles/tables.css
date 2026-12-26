@@ -8,7 +8,7 @@
 /* ---------- roadmap: a photo melting into the page, the marble rolling down the steps ---------- */
 .road { position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .road-img { position: sticky; top: 100px; aspect-ratio: 4 / 5; max-height: 76vh; border-radius: var(--r); overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, #000 55%, transparent), linear-gradient(#000 70%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #000 55%, transparent) intersect, linear-gradient(#000 70%, transparent); }
+  -webkit-mask: linear-gradient(90deg, #000000 55%, transparent), linear-gradient(#000000 70%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #000000 55%, transparent) intersect, linear-gradient(#000000 70%, transparent); }
 .road-img img { width: 100%; height: 100%; object-fit: cover; }
 .steps-wrap { position: relative; }
 .steps { position: relative; padding-left: 46px; }
@@ -18,15 +18,15 @@
 .steps li { position: relative; }
 .steps li + li { margin-top: 14px; }
 .steps-dot { position: absolute; left: -39px; top: 26px; width: 15px; height: 15px; border-radius: 50%; background: var(--paper); border: 3px solid var(--ac); }
-.steps-card { padding: clamp(18px, 1.8vw, 28px); border-radius: 18px; background: #fff; box-shadow: 0 1px 0 var(--line); }
+.steps-card { padding: clamp(18px, 1.8vw, 28px); border-radius: 18px; background: var(--card); box-shadow: 0 1px 0 var(--line); }
 .steps-card h3 { margin: 6px 0 10px; }
 .steps-card p + .lab { margin-top: 12px; }
-.pill { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 5px 12px; border-radius: 20px; background: var(--ac); color: var(--ac-fg); font-size: .9rem; margin-bottom: 6px; }
+.pill { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 5px 12px; border-radius: 20px; background: var(--ac); color: #000; font-size: .9rem; margin-bottom: 6px; }
 .pill span { opacity: .75; }
 .steps li.on .steps-dot { background: var(--ac); }
 @media (max-width: 860px) {
   .road { grid-template-columns: minmax(0, 1fr); }
-  .road-img { position: relative; top: 0; aspect-ratio: 16 / 10; max-height: none; -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); margin-bottom: -20%; }
+  .road-img { position: relative; top: 0; aspect-ratio: 16 / 10; max-height: none; -webkit-mask: linear-gradient(#000000 45%, transparent); mask: linear-gradient(#000000 45%, transparent); margin-bottom: -20%; }
 }
 
 /* ---------- compare rows ---------- */
@@ -49,8 +49,8 @@
 /* ---------- table rows as labelled cards ---------- */
 .tcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 18px); }
 .tcards.n4, .tcards.n5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tcards article { display: flex; flex-direction: column; padding: 14px 14px clamp(18px, 1.8vw, 26px); border-radius: 20px; background: #fff; }
-.tcards article:nth-child(3n + 1) { background: var(--ac); color: var(--ac-fg); }
+.tcards article { display: flex; flex-direction: column; padding: 14px 14px clamp(18px, 1.8vw, 26px); border-radius: 20px; background: var(--card); }
+.tcards article:nth-child(3n + 1) { background: var(--ac); color: #000; }
 .tcards-img { width: 100%; height: 120px; object-fit: cover; border-radius: 12px; margin-bottom: 16px; background: var(--ac); }
 .tcards .lab, .tcards h3, .tcards dl { padding-inline: 8px; }
 .tcards h3 { margin: 4px 0 12px; }
@@ -65,7 +65,7 @@
 .talk-img { grid-column: 2; grid-row: 1 / span 3; align-self: stretch; border-radius: 999px 999px var(--r) var(--r); overflow: hidden; min-height: 440px; }
 .talk-img img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
 .talk-ring .doubts { display: contents; }
-.talk-ring .doubts li { position: relative; grid-column: 1; padding: 18px 22px; border-radius: 24px 24px 6px 24px; background: #fff; color: var(--ink); font-size: clamp(1rem, .92rem + .35vw, 1.2rem); font-weight: 560; line-height: 1.35; letter-spacing: -.01em; border: 0; max-width: none; transform-origin: 100% 100%; }
+.talk-ring .doubts li { position: relative; grid-column: 1; padding: 18px 22px; border-radius: 24px 24px 6px 24px; background: var(--card); color: var(--ink); font-size: clamp(1rem, .92rem + .35vw, 1.2rem); font-weight: 560; line-height: 1.35; letter-spacing: -.01em; border: 0; max-width: none; transform-origin: 100% 100%; }
 .talk-ring .doubts li:nth-child(even) { grid-column: 3; border-radius: 24px 24px 24px 6px; background: var(--gold); transform-origin: 0 100%; }
 .talk-ring .doubts li::after { content: ''; position: absolute; bottom: 10px; right: -9px; width: 18px; height: 18px; background: inherit; clip-path: polygon(0 0, 100% 100%, 0 100%); }
 .talk-ring .doubts li:nth-child(even)::after { right: auto; left: -9px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
@@ -112,9 +112,9 @@
 .hub-map { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 360px) minmax(0, 1fr); gap: 18px 28px; align-items: center; }
 .hub-map ul { display: contents; }
 .hub-img { grid-column: 2; grid-row: 2 / span 2; position: relative; aspect-ratio: 1; border-radius: 50%; overflow: visible; }
-.hub-img > img:first-child { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 10px #fff, 0 0 0 11px var(--line), 0 40px 70px -40px rgb(5 3 16 / .5); }
+.hub-img > img:first-child { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 10px var(--line), 0 0 0 11px var(--line), 0 40px 70px -40px rgb(0 0 0 / calc(.5 * var(--sk))); }
 .hub-ball { position: absolute; right: 6%; top: 4%; width: 54px; animation: bob 5s ease-in-out infinite; }
-.hub-map li { position: relative; padding: 18px 20px 18px 50px; border-radius: 18px; background: #fff; font-size: 1rem; line-height: 1.5; box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgb(5 3 16 / .35); }
+.hub-map li { position: relative; padding: 18px 20px 18px 50px; border-radius: 18px; background: var(--card); font-size: 1rem; line-height: 1.5; box-shadow: 0 1px 0 var(--line), 0 18px 40px -30px rgb(0 0 0 / calc(.35 * var(--sk))); }
 .hub-map li::before { content: ''; position: absolute; left: 18px; top: 21px; width: 18px; height: 18px; background: url(/v2/ball.webp) center / contain; }
 /* points on every side: top, left, right, bottom (then more left/right rows) */
 .hub-map li { grid-column: 1; grid-row: 2; }

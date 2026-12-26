@@ -12,6 +12,7 @@ import '../styles/scale.css';
 import '../styles/mockup.css';
 import '../styles/theme.css';
 import '../styles/v3.css';
+import '../styles/brand.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Popup from '../components/Popup.astro';
@@ -45,7 +46,7 @@ const ld = schema(path, { ...own, title, description: desc, image, canonical, no
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} Feed`} href="/feed.xml" />
     {SEO.site.googleVerification && <meta name="google-site-verification" content={SEO.site.googleVerification} />}
     {SEO.site.bingVerification && <meta name="msvalidate.01" content={SEO.site.bingVerification} />}
-    <meta name="theme-color" content={ART[art].bg} />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={title} />
