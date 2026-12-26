@@ -33,7 +33,8 @@ npm run preview   # serves dist/
 | All other motion | `src/scripts/main.js`, `src/scripts/v3.js` (reveals, scroll presenter, typed hero labels) |
 | Site images | `public/media/` |
 | Brand colours (black, gold, white) | `src/styles/brand.css` (loaded last); `src/middleware.ts` gives each section a black (`dim`) or white (`lit`) ground |
-| Fonts, shadows, layout details | `src/styles/theme.css`, `src/styles/v3.css` (cards, collages, presenter, heroes) |
+| Poppins (the brand font) | `src/styles/fonts.css` |
+| Shadows, layout details | `src/styles/theme.css`, `src/styles/v3.css` (cards, collages, presenter, heroes) |
 | Code-drawn UI mockups | `src/components/Mockup.astro`, `src/styles/mockup.css` |
 | Home page guide robot | `src/components/Robot.astro` |
 | 3D scenes | `public/v2/`, rendered with Blender from `tools/scenes.py` + `tools/scenes-pink.py` |

@@ -2,12 +2,9 @@
  * Theme details for every page. The colours themselves live in brand.css (black, gold and white, per the brand guidelines).
  * Gold surfaces carry black text.
  */
-/* stand-ins shown for the moment before the fonts arrive, sized to match so nothing moves */
-@font-face { font-family: 'Sora Stand-in'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Arial'); size-adjust: 106.1%; ascent-override: 91.4%; descent-override: 27.3%; line-gap-override: 0%; font-weight: 100 900; }
-@font-face { font-family: 'Manrope Stand-in'; src: local('Arial'), local('ArialMT'), local('Roboto'); size-adjust: 103.6%; ascent-override: 103.3%; descent-override: 29%; line-gap-override: 0%; }
 :root {
-  --display: 'Sora Variable', 'Sora Stand-in', 'Sora', 'Segoe UI', system-ui, sans-serif;
-  --body: 'Manrope Variable', 'Manrope Stand-in', 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --display: 'Poppins', 'Poppins Stand-in', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Poppins Text', 'Poppins Text Stand-in', 'Segoe UI', system-ui, sans-serif;
   --font: var(--body);
 }
 html, body { background: var(--paper); color: var(--ink); }
