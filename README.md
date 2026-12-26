@@ -32,7 +32,8 @@ npm run preview   # serves dist/
 | Home hero slides (people over pastel shapes; slide timing in `src/scripts/trivision.js`) | `src/pages/index.astro` |
 | All other motion | `src/scripts/main.js`, `src/scripts/v3.js` (reveals, scroll presenter, typed hero labels) |
 | Site images | `public/media/` |
-| Colours, fonts, shadows | `src/styles/theme.css` (pink, sky and violet), `src/styles/v3.css` (cards, collages, presenter, heroes; loaded last) |
+| Brand colours (black, gold, white) | `src/styles/brand.css` (loaded last); `src/middleware.ts` gives each section a black (`dim`) or white (`lit`) ground |
+| Fonts, shadows, layout details | `src/styles/theme.css`, `src/styles/v3.css` (cards, collages, presenter, heroes) |
 | Code-drawn UI mockups | `src/components/Mockup.astro`, `src/styles/mockup.css` |
 | Home page guide robot | `src/components/Robot.astro` |
 | 3D scenes | `public/v2/`, rendered with Blender from `tools/scenes.py` + `tools/scenes-pink.py` |
