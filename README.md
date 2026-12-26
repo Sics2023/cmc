@@ -1,22 +1,26 @@
 # Curiousmind Consulting website
 
-A static site built with [Astro](https://astro.build), GSAP and Lenis. The words come from cmcpros.in; the design, artwork and code are new.
+Built with [Astro](https://astro.build), GSAP and Lenis, with a dashboard at `/admin/` to edit everything (setup: [ADMIN.md](ADMIN.md)). The words come from cmcpros.in; the design, artwork and code are new.
 
 ## Run it
 
 ```
 npm install
 npm run dev       # http://localhost:4321
-npm run build     # writes the finished site to dist/
-npm run preview   # serves dist/
+npm run build     # writes the ready-made site to dist/ and the server's pages to dist-server/
+npm start         # the website with its dashboard (needs the settings in .env.example)
+npm run preview   # serves dist/ only
 ```
 
-`dist/` is plain HTML, CSS and JS, so it can be hosted anywhere (Netlify, Vercel, Cloudflare Pages, cPanel).
+`dist/` is plain HTML, CSS and JS, so it can still be hosted anywhere; the dashboard and the enquiry inbox need the server.
+
+What is saved in the dashboard lies on top of the files below, so a text changed there no longer follows a change in the file.
 
 ## Where things are
 
 | What | Where |
 | --- | --- |
+| Dashboard | `src/admin/` (screens), `server/` and `server.mjs` (sign-in, database, uploads, enquiries) |
 | Page text | `src/data/pages.json` |
 | Blog posts | `src/data/posts.json` |
 | Menu, footer, contact links | `src/lib/data.ts` |
@@ -29,7 +33,7 @@ npm run preview   # serves dist/
 | Animated topic scenes (search results, magnifier, growth chart) | `src/components/Scene.astro` |
 | Footer live chart and social reactions | `src/scripts/footviz.js` |
 | Hero descriptions added for Contact, Blog and archives (not from cmcpros.in) | `src/lib/extra.ts` |
-| Home hero slides (people over pastel shapes; slide timing in `src/scripts/trivision.js`) | `src/pages/index.astro` |
+| Home page texts, hero slides and order | `src/lib/home.ts`, `src/lib/home-pics.ts` (slide timing in `src/scripts/trivision.js`) |
 | All other motion | `src/scripts/main.js`, `src/scripts/v3.js` (reveals, scroll presenter, typed hero labels) |
 | Site images | `public/media/` |
 | Brand colours (black, gold, white) | `src/styles/brand.css` (loaded last); `src/middleware.ts` gives each section a black (`dim`) or white (`lit`) ground |
@@ -46,7 +50,7 @@ URLs match the current site, so existing links and search rankings carry over.
 
 ## SEO
 
-Everything is in one file, `src/data/seo.json`:
+The dashboard has all of this under SEO. The starting values are in one file, `src/data/seo.json`:
 
 | To change | Edit |
 | --- | --- |
@@ -61,6 +65,6 @@ A new page or post works without an entry (it uses its own title and description
 
 Built from that file on every build: meta, Open Graph and Twitter tags, schema.org data (`src/lib/seo.ts`), `sitemap_index.xml`, `feed.xml`, `llms.txt` and `.htaccess` (redirects, caching, 404; `tools/htaccess.mjs`). Tracking runs only on cmcpros.in. Share pictures (1200x630) are in `public/og/`.
 
-## Before going live: connect the forms
+## Enquiry forms
 
-Copy `.env.example` to `.env` and set `PUBLIC_FORM_ENDPOINT` to any service that accepts a JSON POST (Formspree, FormSubmit, your CRM, your own API). Until then, a form opens the visitor's email app with the message filled in and addressed to dipeeka@cmcpros.in.
+With the server, enquiries go into the database and show in the dashboard, and by email when `SMTP_USER` and `SMTP_PASSWORD` are set. Without it, a form is sent to `PUBLIC_FORM_ENDPOINT`, or opens the visitor's email app when that is empty.

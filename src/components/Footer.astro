@@ -7,22 +7,22 @@ const ext = (h: string) => (h.startsWith('http') ? { target: '_blank', rel: 'noo
   <div class="wrap foot-grid">
     <div class="foot-main">
       <img class="foot-logo" src="/v2/logo.webp" width="368" height="94" alt={SITE.name} loading="lazy" />
-      <h2 data-words>Questions? Reach us<br />Monday – Saturday from 9:30 am to 6:30 pm</h2>
-      <p>House No. 2, Bylane 2, GS Rd, Ananda Nagar, Guwahati, Assam 781005</p>
-      <p><a class="ul" href="tel:+919678398869">+91-96783 98869, +91-6003922482</a></p>
+      <h2 data-words set:html={SITE.footer.title} />
+      <p set:html={SITE.footer.address} />
+      <p><a class="ul" href={SITE.footer.phoneLink}>{SITE.footer.phone}</a></p>
     </div>
     <div>
-      <h3>Connect With Us</h3>
+      <h3>{SITE.footer.socialTitle}</h3>
       <ul>{SITE.footer.social.map(([t, h]) => <li><a class="roll" href={h} {...ext(h)}><span data-t={t}>{t}</span></a></li>)}</ul>
     </div>
     <div>
-      <h3>Company</h3>
+      <h3>{SITE.footer.companyTitle}</h3>
       <ul>{SITE.footer.company.map(([t, h]) => <li><a class="roll" href={h} {...ext(h)}><span data-t={t}>{t}</span></a></li>)}</ul>
     </div>
     <div>
-      <h3>Services</h3>
+      <h3>{SITE.footer.servicesTitle}</h3>
       <ul>{SITE.footer.services.map(([t, h]) => <li><a class="roll" href={h}><span data-t={t}>{t}</span></a></li>)}</ul>
     </div>
   </div>
-  <p class="wrap foot-copy">© Copyright 2023, cmcrpos.in. All Rights Reserved.</p>
+  <p class="wrap foot-copy">{SITE.footer.copyright}</p>
 </footer>

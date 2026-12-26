@@ -3,21 +3,23 @@ import Base from '../../layouts/Base.astro';
 import PostCard from '../../components/PostCard.astro';
 import BlogSide from '../../components/BlogSide.astro';
 import PageHero from '../../components/PageHero.astro';
-import { HERO_NOTE } from '../../lib/extra';
+import { heroNote } from '../../lib/extra';
 import { BLOG_HERO } from '../../lib/pool';
 import { page, POSTS } from '../../lib/data';
-const p = page('blog'); const [a, b] = p.secs[0]; const by = (s: string) => POSTS.find((x) => x.slug === s);
-const listed = a.slugs.map((s: string, i: number) => ({ p: by(s), t: a.titles[i] })).filter((x: any) => x.p);
-const extra = b.slugs.map((s: string, i: number) => ({ p: by(s), t: b.titles[i], ex: b.ex[i] })).filter((x: any) => x.p);
-const more = POSTS.filter((x) => !a.slugs.includes(x.slug) && !b.slugs.includes(x.slug));
+const p = page('blog'), [a, b] = p.secs[0]; const by = (s: string) => POSTS.find((x) => (x.key ?? x.slug) === s);
+// a post changed in the dashboard shows its current title
+const listed = a.slugs.map((s: string, i: number) => ({ p: by(s), t: a.titles[i] })).filter((x: any) => x.p).map((x: any) => (x.p.key ? { p: x.p } : x));
+const extra = b.slugs.map((s: string, i: number) => ({ p: by(s), t: b.titles[i], ex: b.ex[i] })).filter((x: any) => x.p).map((x: any) => (x.p.key ? { ...x, t: undefined } : x));
+const other = POSTS.filter((x) => !a.slugs.includes(x.key ?? x.slug) && !b.slugs.includes(x.key ?? x.slug));
+const fresh = other.filter((x) => x.added && x.iso > (listed[0]?.p.iso ?? '')).map((x) => ({ p: x })), more = other.filter((x) => !fresh.some((f) => f.p === x));
 ---
 <Base title={p.title} desc={p.desc} art="blog" seo={{ posts: POSTS }}>
-  <PageHero s={[]} art="blog" title="Blog" vis={BLOG_HERO} note={HERO_NOTE.blog} />
+  <PageHero s={[]} art="blog" title={p.heading ?? 'Blog'} vis={BLOG_HERO} note={heroNote(p)} />
   <section class="sec blog" data-blog>
     <div class="wrap">
       <form class="find" role="search" onsubmit="return false"><label for="q">Search</label><input id="q" type="search" placeholder="Search..." autocomplete="off" /></form>
       <div class="posts">
-        {listed.map((x: any, i: number) => <PostCard p={x.p} title={x.t} i={i} big={i === 0} top />)}
+        {[...fresh, ...listed].map((x: any, i: number) => <PostCard p={x.p} title={x.t} i={i} big={i === 0} top />)}
         {extra.map((x: any, i: number) => <PostCard p={x.p} title={x.t} ex={x.ex} i={i + 2} top />)}
         {more.map((x, i) => <PostCard p={x} i={i} top />)}
       </div>

@@ -1,10 +1,11 @@
 ---
+import { SITE } from '../lib/data';
 interface Props { fields: { ty: string; label?: string; ph?: string; req?: boolean; opts?: string[] }[]; submit: string; id?: string }
 const { fields, submit, id } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 7);
 const ac: Record<string, string> = { email: 'email', tel: 'tel' };
 ---
-<form class="form" id={id} data-form data-endpoint={import.meta.env.PUBLIC_FORM_ENDPOINT || ''}>
+<form class="form" id={id} data-form data-to={SITE.formEmails.join(',')} data-endpoint={import.meta.env.PUBLIC_FORM_ENDPOINT || ''}>
   {fields.map((f, i) => {
     const n = f.label || f.ph || `Field ${i + 1}`; const fid = `f${uid}${i}`;
     return (

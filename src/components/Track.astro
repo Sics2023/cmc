@@ -1,9 +1,9 @@
 ---
 /** Tag Manager, Analytics and Clarity, as on the old site. They run only on the real domain, after the page has loaded, so test copies never count as visits. */
 import { SEO } from '../lib/seo';
-const { gtm, ga4, clarity, trackOn } = SEO.site;
+const { gtm, ga4, clarity, trackOn, pixel = '' } = SEO.site;
 ---
-<script is:inline define:vars={{ gtm, ga4, clarity, trackOn }}>
+<script is:inline define:vars={{ gtm, ga4, clarity, trackOn, pixel }}>
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
   if (location.hostname === trackOn || location.hostname === 'www.' + trackOn) addEventListener('load', function () {
@@ -11,5 +11,6 @@ const { gtm, ga4, clarity, trackOn } = SEO.site;
     if (gtm) { window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); add('https://www.googletagmanager.com/gtm.js?id=' + gtm); }
     if (ga4) { window.gtag('js', new Date()); window.gtag('config', ga4, { link_attribution: true }); add('https://www.googletagmanager.com/gtag/js?id=' + ga4); }
     if (clarity) { window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); }; add('https://www.clarity.ms/tag/' + clarity); }
+    if (pixel) { window.fbq = function () { window.fbq.callMethod ? window.fbq.callMethod.apply(window.fbq, arguments) : window.fbq.queue.push(arguments); }; window.fbq.push = window.fbq; window.fbq.loaded = true; window.fbq.version = '2.0'; window.fbq.queue = []; add('https://connect.facebook.net/en_US/fbevents.js'); window.fbq('init', pixel); window.fbq('track', 'PageView'); }
   });
 </script>

@@ -1,7 +1,8 @@
 ---
 import Archive from '../../components/Archive.astro';
 import { CATS, POSTS, SITE } from '../../lib/data';
-export const getStaticPaths = () => CATS.map((c) => ({ params: { path: c.path.replace(/^\/category\/|\/$/g, '') }, props: { c } }));
-const { c } = Astro.props;
+export const getStaticPaths = () => CATS.map((c) => ({ params: { path: c.path.replace(/^\/category\/|\/$/g, '') } }));
+const c = CATS.find((x) => x.path === `/category/${Astro.params.path}/`);
+if (!c) return new Response(null, { status: 404 });
 ---
 <Archive akey={'c:' + c.slug} kind="category" name={c.name} title={`${c.name} category`} meta={`${c.name.replace('&amp;', '&')} - ${SITE.name}`} posts={POSTS.filter((p) => p.cats.includes(c.slug))} />

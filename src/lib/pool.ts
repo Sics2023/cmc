@@ -5,10 +5,12 @@
  * each spot gets an unused image of the kind it asks for, preferring photos whose topic suits the page.
  * When a kind runs out the spot falls back to another kind, and finally to no image (the layouts cope).
  */
-import { PAGES } from './data';
+import { BASE_PAGES, PAGES } from './data';
+import { derive, keys } from './content';
 import { parts } from './page';
 import { plan, type Want } from './layout';
-import type { ArtKey } from './art';
+import { strip, type ArtKey } from './art';
+import { smallOf } from './img';
 import PHOTOS from '../data/photos.json';
 import CUTS from '../data/cutouts.json';
 import ICONS3D from '../data/icons3d.json';
@@ -17,19 +19,8 @@ import { CATS, TAGS, months } from './data';
 
 export type Visual = { type: 'img'; src: string; small: string; w: number; h: number; kind: '3d' | 'photo' } | { type: 'mock'; kind: ArtKey };
 
-/** 3D scenes the home page shows itself (billboard, burn section, expertise cards) */
-export const HOME_3D: ArtKey[] = ['google', 'search', 'branding', 'funnel', 'track', 'performance', 'seo', 'paid', 'curious', 'web', 'social'];
-/** the blog index opens on this one */
-export const BLOG_3D: ArtKey = 'blog';
-/** 3D icons the home page shows itself */
-export const HOME_ICONS = ['rocket-violet-b', 'chart-sky-b', 'chat-violet-d', 'bulb-pink-d',
-  'megaphone-pink-c', 'coin-sky-c', 'search-violet-c', 'cursor-pink-c', 'bulb-fuchsia-c', 'star-sky-c', 'target-rose-c', 'chart-violet-c'];
-/** stock photos for the home expertise cards, in card order: performance, SEO, paid ads, digital marketing, web, social */
-export const HOME_PHOTOS = ['a29da56619', '53828222b7', 'c64077879d', '5e89d564eb', 'b937d1860e', '66de44b2a6'];
-/** the two photos in the home 'burn your competition' section */
-export const HOME_BURN = ['5e6907b827', '97882914b7'];
-/** people cut out for the four home hero slides (Google Ads, Search & Display, Branding, Digital Marketing) */
-export const HOME_CUTS = [{ id: 'ecb66f5384', w: 617, h: 883 }, { id: '3168b62fd8', w: 804, h: 932 }, { id: 'fdfea2fc1c', w: 705, h: 857 }, { id: 'f594afd6ee', w: 566, h: 740 }];
+import { HOME_3D, BLOG_3D, HOME_ICONS, HOME_PHOTOS, HOME_BURN } from './home-pics';
+
 const ALL_3D: ArtKey[] = ['google', 'search', 'branding', 'funnel', 'performance', 'seo', 'paid', 'web', 'social', 'curious', 'contact', 'blog', 'track'];
 const MOCKS: ArtKey[] = ['performance', 'seo', 'paid', 'web', 'social', 'branding', 'funnel', 'google', 'search', 'curious', 'track', 'contact', 'blog'];
 const FIT: Record<ArtKey, string[]> = {
@@ -49,7 +40,7 @@ const FIT: Record<ArtKey, string[]> = {
 };
 const prio = (slug: string) => (/^about/.test(slug) ? 1 : /thank/.test(slug) ? 4 : /-in-/.test(slug) ? 3 : /(^|-)lp|landing|seo-services|real-estate/.test(slug) ? 2 : 1);
 
-const used = new Set<string>([...HOME_3D.map((k) => '3d:' + k), '3d:' + BLOG_3D, ...HOME_ICONS.map((k) => 'i:' + k), ...HOME_PHOTOS.map((k) => 'p:' + k), ...HOME_BURN.map((k) => 'p:' + k)]);
+let used = new Set<string>([...HOME_3D.map((k) => '3d:' + k), '3d:' + BLOG_3D, ...HOME_ICONS.map((k) => 'i:' + k), ...HOME_PHOTOS.map((k) => 'p:' + k), ...HOME_BURN.map((k) => 'p:' + k)]);
 const photos = PHOTOS as { id: string; topic: string; w: number; h: number }[];
 const img3d = (k: ArtKey): Visual => ({ type: 'img', src: `/v2/${k}.webp`, small: `/v2/${k}-s.webp`, w: 1600, h: 900, kind: '3d' });
 const imgPhoto = (p: { id: string; w: number; h: number }): Visual => ({ type: 'img', src: `/v2/s/${p.id}.webp`, small: `/v2/s/${p.id}-s.webp`, w: p.w, h: p.h, kind: 'photo' });
@@ -123,7 +114,7 @@ export type Alloc = { hero: Hero | null; secs: (Visual | null)[][] };
 const ALLOC = new Map<string, Alloc>();
 /** one shared photo for the site-wide enquiry popup */
 export const POPUP: Visual | null = pick('photo', 'contact');
-const order = PAGES.filter((p: any) => p.slug !== 'index' && p.slug !== 'blog').map((p: any, k: number) => ({ p, k })).sort((a, b) => prio(a.p.slug) - prio(b.p.slug) || a.k - b.k);
+const order = BASE_PAGES.filter((p: any) => p.slug !== 'index' && p.slug !== 'blog').map((p: any, k: number) => ({ p, k })).sort((a, b) => prio(a.p.slug) - prio(b.p.slug) || a.k - b.k);
 /* pass 1: every page's hero; pass 2..n: the first picture of every section site-wide, then the second, and so on */
 const work = order.map(({ p }) => { const pr = parts(p); return { p, ...pr, plans: pr.S.map((s, i) => plan(s, i, i === pr.lastText)) }; });
 for (const w of work) {
@@ -145,16 +136,46 @@ for (const group of [work.filter((w) => prio(w.p.slug) === 1), work.filter((w) =
   }
 }
 
-export const allocFor = (slug: string): Alloc => ALLOC.get(slug) ?? { hero: null, secs: [] };
 
 /* blog index and archive pages: a hero like the home page, each with its own picture */
 export const BLOG_HERO: Hero = { variant: 'blog', main: null, back: null, cut: { src: '/v2/c/c28cacf349.webp', w: 1000, h: 682 }, icons: [`/v2/i/${HOME_ICONS[2]}.webp`, `/v2/i/${HOME_ICONS[3]}.webp`] };
 const ARCH = new Map<string, Hero>();
-for (const key of [...CATS.map((c) => 'c:' + c.slug), ...TAGS.map((t) => 't:' + t.slug), ...months.map((m) => 'm:' + m)]) {
-  const main = pickComp('blog') ?? pick('icon', 'blog');
-  ARCH.set(key, { variant: 'blog', main, back: null, cut: null, icons: pickIcons('blog', 2) });
-}
-export const archiveHero = (key: string): Hero | null => ARCH.get(key) ?? null;
+const archives = (into: Map<string, Hero>) => {
+  for (const key of [...CATS.map((c) => 'c:' + c.slug), ...TAGS.map((t) => 't:' + t.slug), ...months.map((m) => 'm:' + m)]) {
+    if (ARCH.has(key) || into.has(key)) continue;
+    const main = pickComp('blog') ?? pick('icon', 'blog');
+    into.set(key, { variant: 'blog', main, back: null, cut: null, icons: pickIcons('blog', 2) });
+  }
+};
+archives(ARCH);
+
+/* ---------- pages changed in the dashboard ----------
+   The built-in pages above keep their pictures whatever happens. A changed page keeps the pictures of every section it
+   still has (found by heading and layout); only new sections take an unused one. */
+const settled = { used: new Set(used), heroTurn };
+const mark = (s: any[], pl: { kind: string; variant: string }) => `${pl.kind}|${pl.variant}|${strip(s.find((b) => b.k === 'head')?.title ?? s.find((b) => b.title)?.title ?? '')}`;
+const own = (i: { u: string; w: number; h: number }): Visual => ({ type: 'img', src: i.u, small: smallOf(i.u), w: i.w, h: i.h, kind: 'photo' });
+let CHANGED = new Map<string, Alloc>(), ARCH_NEW = new Map<string, Hero>();
+derive(() => {
+  used = new Set(settled.used); heroTurn = settled.heroTurn; CHANGED = new Map(); ARCH_NEW = new Map();
+  for (const key of keys('page/').sort()) {
+    const id = key.slice(5), p = PAGES.find((x) => (x.key ?? x.slug) === id); if (!p || id === 'index' || id === 'blog') continue;
+    const pr = parts(p), plans = pr.S.map((s, i) => plan(s, i, i === pr.lastText)), was = ALLOC.get(id), old = work.find((w) => w.p.slug === id);
+    const left = new Map<string, (Visual | null)[][]>();
+    old?.S.forEach((s, i) => { const m = mark(s, old.plans[i]); left.set(m, [...(left.get(m) ?? []), was!.secs[i]]); });
+    // same layout under a new heading: the pictures of a section that is gone from this page
+    const mine = pr.S.map((s, i) => left.get(mark(s, plans[i]))?.shift() ?? null);
+    const spare = [...left.values()].flat().filter((v) => v.length);
+    const secs = plans.map((pl, i) => { const keep = mine[i] ?? (pl.wants.length ? spare.shift() : null) ?? []; return pl.wants.map((w, n) => (keep[n] !== undefined ? keep[n] : pick(w, pr.art))); });
+    let hero = pr.stage ? was?.hero ?? pickHero(p.slug, pr.art) : null;
+    if (hero && p.pic) hero = { variant: 'stack', main: own(p.pic), back: p.pic2 ? own(p.pic2) : null, cut: null, icons: hero.icons, deco: hero.deco };
+    if (hero && !hero.deco) hero.deco = pickIcons(pr.art, 2, hero.icons);
+    CHANGED.set(id, { hero, secs });
+  }
+  archives(ARCH_NEW);
+});
+export const allocFor = (slug: string): Alloc => CHANGED.get(slug) ?? ALLOC.get(slug) ?? { hero: null, secs: [] };
+export const archiveHero = (key: string): Hero | null => ARCH.get(key) ?? ARCH_NEW.get(key) ?? null;
 /** hands out a section's reserved images in the order its layout asks for them */
 export const taker = (list: (Visual | null)[] = []) => { let c = 0; return () => list[c++] ?? null; };
 export const stats = () => ({ used: used.size, photos: photos.length, photosUsed: [...used].filter((x) => x.startsWith('p:')).length });

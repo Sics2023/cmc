@@ -429,6 +429,11 @@ if (hover) document.addEventListener('mouseout', (e) => { if (e.relatedTarget ||
 $$('[data-form]').forEach((f) => f.addEventListener('submit', async (e) => {
   e.preventDefault();
   const msg = $('.form-msg', f), data = Object.fromEntries(new FormData(f)), url = f.dataset.endpoint;
+  // the website's own server keeps the enquiry for the dashboard; on hosting without it, the form works as below
+  const r = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: data, page: location.pathname, ms: Math.round(performance.now()) }) }).catch(() => null);
+  const own = r?.headers.get('content-type')?.includes('json') ? await r.json().catch(() => null) : null;
+  if (own?.ok && !url) { msg.textContent = 'Thank you! Your message has been sent.'; f.reset(); return; }
+  if (r?.status === 429 || (r?.status === 400 && own)) { msg.textContent = own.error; return; }
   if (url) {
     msg.textContent = 'Sending…';
     try {
@@ -439,7 +444,7 @@ $$('[data-form]').forEach((f) => f.addEventListener('submit', async (e) => {
     return;
   }
   const body = Object.entries(data).filter(([, v]) => v).map(([k, v]) => `${k.replace(/&amp;/g, '&')}: ${v}`).join('\n');
-  location.href = `mailto:dipeeka@cmcpros.in,curiousmind18@gmail.com?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
+  location.href = `mailto:${f.dataset.to}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
   msg.textContent = 'Your email app is opening with your message ready to send.';
 }));
 

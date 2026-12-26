@@ -77,7 +77,8 @@ export function promote(s: B[]): B[] {
 }
 
 export function sections(page: any): B[][] {
-  const all: B[][] = page.secs.flatMap((s: B[]) => {
+  // a copy: grouping below adds to these lists, and a page may be laid out many times
+  const all: B[][] = (structuredClone(page.secs) as B[][]).flatMap((s: B[]) => {
     const raw = s.find((b) => b.k === 'raw');
     return raw ? explode(raw.b) : [promote(s)];
   });

@@ -1,0 +1,20 @@
+---
+/** The dashboard. Everything happens in the browser (src/admin/) and on the server (server/); see ADMIN.md. */
+import '../../admin/admin.css';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Website dashboard</title>
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>The dashboard needs JavaScript.</noscript>
+    <script>import '../../admin/app.js';</script>
+  </body>
+</html>

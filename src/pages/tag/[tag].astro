@@ -1,7 +1,8 @@
 ---
 import Archive from '../../components/Archive.astro';
 import { TAGS, POSTS, SITE } from '../../lib/data';
-export const getStaticPaths = () => TAGS.filter((t) => POSTS.some((p) => p.tags.includes(t.slug))).map((t) => ({ params: { tag: t.slug }, props: { t } }));
-const { t } = Astro.props;
+export const getStaticPaths = () => TAGS.filter((t) => POSTS.some((p) => p.tags.includes(t.slug))).map((t) => ({ params: { tag: t.slug } }));
+const t = TAGS.find((x) => x.slug === Astro.params.tag && POSTS.some((p) => p.tags.includes(x.slug)));
+if (!t) return new Response(null, { status: 404 });
 ---
 <Archive akey={'t:' + t.slug} kind="tag" name={t.name} title={t.name} meta={`${t.name.replace('&amp;', '&')} - ${SITE.name}`} posts={POSTS.filter((p) => p.tags.includes(t.slug))} />

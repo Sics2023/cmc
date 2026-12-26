@@ -5,8 +5,8 @@ const links = [...SITE.nav.filter((n) => n.h.startsWith('/')), ...SITE.services]
 ---
 <Base title={`Page not found - ${SITE.name}`} noindex>
   <section class="sec lost"><div class="wrap">
-    <h1>This page has <span class="tone">moved or no longer exists</span></h1>
-    <p>Try one of these instead:</p>
+    <h1 set:html={SITE.lost.title} />
+    <p set:html={SITE.lost.text} />
     <ul>{links.map((l) => <li><a href={l.h}>{l.t}</a></li>)}</ul>
   </div></section>
 </Base>

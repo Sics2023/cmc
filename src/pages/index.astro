@@ -1,5 +1,5 @@
 ---
-import { small } from '../lib/img';
+import { small, smallOf } from '../lib/img';
 import { tone } from '../lib/tone';
 import Base from '../layouts/Base.astro';
 import Quotes from '../components/Quotes.astro';
@@ -8,19 +8,16 @@ import PostCard from '../components/PostCard.astro';
 import Pic from '../components/Pic.astro';
 import Robot from '../components/Robot.astro';
 import Run from '../components/Run.astro';
-import { HOME_ICONS, HOME_CUTS, HOME_PHOTOS, HOME_BURN } from '../lib/pool';
+import Section from '../components/Section.astro';
+import { HOME } from '../lib/home';
 import { page, POSTS } from '../lib/data';
 import { artStyle, ART, type ArtKey } from '../lib/art';
-const p = page('index');
-const [s0, s1, s2, s3, s4, s5, s6] = p.secs as any[][];
-const hero = s0[0]; const g = (s: any[], k: string) => s.find((b) => b.k === k);
-const slides = hero.b[0].h.split('<br>').map((x: string) => x.trim());
-const arts: ArtKey[] = ['google', 'search', 'branding', 'funnel'];
-const trust = g(s1, 'trusted').b.map((x: any) => x.h); const burn = g(s1, 'head'); const pts = g(s1, 'imgbox');
-const exp = s2.filter((b) => b.k === 'card'); const expArt: ArtKey[] = ['performance', 'seo', 'paid', 'curious', 'web', 'social'];
-const expHref = ['/performance-marketing-agency/', '/seo-agency/', '/paid-ads-agency/', '/digital-marketing-agency/', '/web-development-agency/', '/social-media-marketing-agency/'];
-const wins = g(s3, 'slides').items; const cases = g(s4, 'slides').items;
-const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.webp`;
+const p = page('index'), H = HOME;
+const { slides } = H.hero;
+const KEYS: ArtKey[] = ['google', 'search', 'branding', 'funnel', 'performance', 'seo', 'paid', 'web']; const arts = slides.map((_, i) => KEYS[i % KEYS.length]);
+const expArt: ArtKey[] = ['performance', 'seo', 'paid', 'curious', 'web', 'social'];
+const C2 = ['#c9a227', '#f6eeba', '#eac64e', '#c9a227'], C3 = ['#eac64e', '#c9a227', '#f6eeba', '#eac64e'];
+const news = (H.news.slugs.length ? H.news.slugs.map((s) => POSTS.find((x) => (x.key ?? x.slug) === s)).filter(Boolean) : POSTS).slice(0, 3);
 ---
 <Base title={p.title} desc={p.desc} art="google">
   <Robot />
@@ -29,10 +26,10 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
   <section class="hero hero2" data-hero style={artStyle('google')} data-slides={JSON.stringify(arts.map((a) => ({ a, bg: ART[a].light, fg: '#ffffff' })))}>
     <div class="wrap hero-in">
       <div class="hero-copy">
-        <h1 class="hero-t" data-hero-title set:html={tone(hero.title)} />
+        <h1 class="hero-t" data-hero-title set:html={tone(H.hero.title)} />
         <div class="hero-type" aria-hidden="true"><span class="ht-ic"></span><span class="ht-t"><b></b><i class="ht-caret"></i></span><span class="ht-n">01 / {String(slides.length).padStart(2, '0')}</span></div>
         <div class="hero-tabs" role="group" aria-label="Slides">
-          {slides.map((t: string, i: number) => <button data-go={i} aria-pressed={i === 0 ? 'true' : 'false'}><i></i><span set:html={t} /></button>)}
+          {slides.map((s, i) => <button data-go={i} aria-pressed={i === 0 ? 'true' : 'false'}><i></i><span set:html={s.t} /></button>)}
         </div>
         <div class="hero-ctl">
           <p class="hero-count" aria-hidden="true"><b>01</b> / {String(slides.length).padStart(2, '0')}</p>
@@ -44,66 +41,70 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        {HOME_CUTS.map((c, i) => (
-          <div class:list={['ha-slide', { on: i === 0 }]} style={`--c1:${ART[arts[i]].light};--c2:${['#c9a227', '#f6eeba', '#eac64e', '#c9a227'][i]};--c3:${['#eac64e', '#c9a227', '#f6eeba', '#eac64e'][i]}`}>
+        {slides.map((c, i) => (
+          <div class:list={['ha-slide', { on: i === 0 }]} style={`--c1:${ART[arts[i]].light};--c2:${C2[i % 4]};--c3:${C3[i % 4]}`}>
             <span class="ha-blob"></span><span class="ha-circle"></span><span class="ha-dot d1"></span><span class="ha-dot d2"></span><span class="ha-grid"></span>
-            <img class="ha-person" src={`/v2/c/${c.id}.webp`} srcset={small(`/v2/c/${c.id}.webp`, c.w)} sizes="(max-width: 860px) 260px, 620px" width={c.w} height={c.h} alt="" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} />
-            <img class="ha-ic a" src={`/v2/i/${HOME_ICONS[4 + i * 2]}.webp`} width="360" height="360" alt="" loading={i === 0 ? 'eager' : 'lazy'} />
-            <img class="ha-ic b" src={`/v2/i/${HOME_ICONS[5 + i * 2]}.webp`} width="360" height="360" alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+            <img class="ha-person" src={c.img.u} srcset={small(c.img.u, c.img.w)} sizes="(max-width: 860px) 260px, 620px" width={c.img.w} height={c.img.h} alt="" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? 'eager' : 'lazy'} />
+            {c.a?.u && <img class="ha-ic a" src={c.a.u} width="360" height="360" alt="" loading={i === 0 ? 'eager' : 'lazy'} />}
+            {c.b?.u && <img class="ha-ic b" src={c.b.u} width="360" height="360" alt="" loading={i === 0 ? 'eager' : 'lazy'} />}
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <div class="wrap trustbar">
+  {H.badges.length > 0 && <div class="wrap trustbar">
     <ul>
-      <li><img src="/media/0f01dd8-gads-partner.webp" width="598" height="571" alt="Google Partner" /></li>
-      <li><img src="/media/6897611-meta-business-partner.webp" width="1040" height="647" alt="Meta Business Partner" /></li>
-      <li><img src="/media/ff59adf-facebook.webp" width="147" height="143" alt="Facebook Blueprint Certification" /></li>
-      <li><img src="/media/14f5f8f-verified-agency-v1.webp" width="300" height="78" alt="Verified Agency, DesignRush.com" /></li>
+      {H.badges.map((x) => <li><img src={x.u} width={x.w} height={x.h} alt={x.alt} /></li>)}
     </ul>
-  </div>
+  </div>}
 
-  <!-- 02 trust -->
+  {/* the order, and what is switched off, come from the dashboard */}
+  {H.order.filter((x) => x.on).map(({ id, blocks }, n) => <Fragment>
+    {/* 02 trust */}
+    {id === 'trust' && (
   <section class="sec trust">
     <div class="wrap trust-grid">
-      <div class="t-biz"><p set:html={trust[0]} /><h2 data-count set:html={trust[1]} /><div class="faces">{[0, 9, 7, 20, 23].map((k) => g(s5, 'logos').imgs[k]).filter(Boolean).map((x: any) => <Pic i={x} />)}</div></div>
-      <div class="t-person"><img src={badge('person')} width="420" height="601" alt="" loading="lazy" data-rise /></div>
-      <div class="t-rate"><h3 set:html={trust[2]} /></div>
-      <div class="t-traf"><div><h3 set:html={trust[3]} /><p class="num" data-count set:html={trust[4]} /><p set:html={trust[5]} /></div>
+      <div class="t-biz"><p set:html={H.trust.small} /><h2 data-count set:html={H.trust.big} /><div class="faces">{H.trust.faces.map((x) => <Pic i={x} />)}</div></div>
+      <div class="t-person"><img src={H.trust.photo.u} width={H.trust.photo.w} height={H.trust.photo.h} alt={H.trust.photo.alt || ''} loading="lazy" data-rise /></div>
+      <div class="t-rate"><h3 set:html={H.trust.rating} /></div>
+      <div class="t-traf"><div><h3 set:html={H.trust.traffic} /><p class="num" data-count set:html={H.trust.number} /><p set:html={H.trust.label} /></div>
         <svg viewBox="0 0 600 260" preserveAspectRatio="none" aria-hidden="true" data-graph><defs><clipPath id="graph-done"><rect x="0" y="-20" width="600" height="300" /></clipPath></defs><path clip-path="url(#graph-done)" d="M0 238C60 232 84 196 140 200S210 232 262 170S330 120 380 138S458 118 492 66S560 30 600 14" fill="none" /></svg><img class="t-ball" src="/v2/ball.webp" width="44" height="44" alt="" loading="lazy" /></div>
     </div>
   </section>
+    )}
 
-  <!-- 03 burn your competition: framed picture left, copy and points right -->
+    {/* 03 burn your competition: framed picture left, copy and points right */}
+    {id === 'burn' && (
   <section class="burn burn2" style={artStyle('track')}>
     <div class="wrap burn-grid">
       <div class="burn-media">
-        <figure class="burn-img" data-reveal="wipe"><img src={`/v2/s/${HOME_BURN[0]}.webp`} srcset={`/v2/s/${HOME_BURN[0]}-s.webp 640w, /v2/s/${HOME_BURN[0]}.webp 1200w`} sizes="(max-width: 860px) 92vw, 46vw" width="1200" height="800" alt="" loading="lazy" /></figure>
-        <figure class="burn-img2" data-reveal="rise"><img src={`/v2/s/${HOME_BURN[1]}-s.webp`} width="640" height="427" alt="" loading="lazy" /></figure>
-        <span class="burn-badge" aria-hidden="true"><b>10+</b><small>years</small></span>
+        <figure class="burn-img" data-reveal="wipe"><img src={H.burn.img1.u} srcset={small(H.burn.img1.u, H.burn.img1.w)} sizes="(max-width: 860px) 92vw, 46vw" width={H.burn.img1.w} height={H.burn.img1.h} alt={H.burn.img1.alt || ''} loading="lazy" /></figure>
+        <figure class="burn-img2" data-reveal="rise"><img src={smallOf(H.burn.img2.u)} width="640" height="427" alt={H.burn.img2.alt || ''} loading="lazy" /></figure>
+        {H.burn.badge && <span class="burn-badge" aria-hidden="true"><b>{H.burn.badge}</b><small>{H.burn.badgeText}</small></span>}
       </div>
       <div class="burn-copy">
-        <p class="eyebrow" set:html={burn.eyebrow} />
-        <h2 data-fill set:html={tone(burn.title)} />
-        <p class="lede" set:html={burn.b[0].h} />
-        <Run items={pts.b.map((x: any) => x.h)} cls="burn-run" />
+        <p class="eyebrow" set:html={H.burn.eyebrow} />
+        <h2 data-fill set:html={tone(H.burn.title)} />
+        <p class="lede" set:html={H.burn.text} />
+        <Run items={H.burn.points} cls="burn-run" />
       </div>
     </div>
   </section>
+    )}
 
-  <!-- 04 expertise: six sets, one marble run -->
+    {/* 04 expertise: six sets, one marble run */}
+    {id === 'exp' && (
   <section class="exp" data-exp>
     <div class="exp-pin">
-      <div class="wrap exp-top"><h2 data-words set:html={tone(g(s2, 'head').title)} /><p class="exp-count" aria-hidden="true"><b>01</b> / {String(exp.length).padStart(2, '0')}</p></div>
+      <div class="wrap exp-top"><h2 data-words set:html={tone(H.exp.title)} /><p class="exp-count" aria-hidden="true"><b>01</b> / {String(H.exp.items.length).padStart(2, '0')}</p></div>
       <div class="exp-rail">
         <div class="exp-row">
-          {exp.map((c, i) => (
-            <article class="exp-p" style={artStyle(expArt[i])}>
-              <a href={expHref[i]}>
-                <div class="exp-img"><img src={`/v2/s/${HOME_PHOTOS[i]}-s.webp`} srcset={`/v2/s/${HOME_PHOTOS[i]}-s.webp 640w, /v2/s/${HOME_PHOTOS[i]}.webp 1200w`} sizes="420px" width="640" height="427" alt="" loading="lazy" /></div>
-                <div class="exp-b"><h3 set:html={c.title} /><p set:html={c.b[0].h} /><span class="exp-go" aria-hidden="true"></span></div>
+          {H.exp.items.map((c, i) => (
+            <article class="exp-p" style={artStyle(expArt[i % 6])}>
+              <a href={c.href}>
+                <div class="exp-img"><img src={smallOf(c.img.u)} srcset={small(c.img.u, c.img.w)} sizes="420px" width="640" height="427" alt={c.img.alt || ''} loading="lazy" /></div>
+                <div class="exp-b"><h3 set:html={c.title} /><p set:html={c.text} /><span class="exp-go" aria-hidden="true"></span></div>
               </a>
             </article>
           ))}
@@ -113,38 +114,49 @@ const grid = g(s6, 'postgrid'); const badge = (n: string) => `/media/hero/${n}.w
       </div>
     </div>
   </section>
+    )}
 
-  <!-- 05 achievements -->
+    {/* 05 achievements */}
+    {id === 'wins' && (
   <section class="sec wins" data-wins>
     <div class="wrap wins-grid">
-      <div class="wins-img">{wins.map((w: any, i: number) => <figure class:list={{ on: i === 0 }}><Pic i={w.img} /></figure>)}</div>
+      <div class="wins-img">{H.wins.imgs.map((w, i) => <figure class:list={{ on: i === 0 }}><Pic i={w} /></figure>)}</div>
       <div class="wins-b">
-        <h2 data-words set:html={tone(wins[0].b.find((x: any) => x.t === 'h').h)} />
-        <div class="copy">{wins[0].b.filter((x: any) => x.t === 'p').flatMap((x: any) => x.h.split(/(?:<br>\s*)+/)).map((t: string) => <p set:html={t} />)}</div>
+        <h2 data-words set:html={tone(H.wins.title)} />
+        <div class="copy">{H.wins.text.map((t) => <p set:html={t} />)}</div>
         <div class="arrows"><button data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M19 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button><button data-next aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h14m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button></div>
       </div>
     </div>
   </section>
+    )}
 
-  <!-- 06 case studies: draggable arc -->
+    {/* 06 case studies: draggable arc */}
+    {id === 'cases' && (
   <section class="cases" data-arc>
-    <div class="wrap cases-h"><h2 data-words set:html={tone(g(s4, 'head').title)} />
+    <div class="wrap cases-h"><h2 data-words set:html={tone(H.cases.title)} />
       <div class="arrows"><button data-prev aria-label="Previous case"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M19 12H5m6-7-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button><button data-next aria-label="Next case"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h14m-6-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></button></div>
     </div>
     <div class="arc" tabindex="0" role="group" aria-label="Case Studies">
-      {cases.map((c: any) => <article class="case"><Pic i={c.img} /><div><h3 set:html={c.b.find((x: any) => x.t === 'h').h} /><p set:html={c.b.find((x: any) => x.t !== 'h').h} /></div></article>)}
+      {H.cases.items.map((c: any) => <article class="case"><Pic i={c.img} /><div><h3 set:html={c.name} /><p set:html={c.text} /></div></article>)}
     </div>
   </section>
+    )}
 
-  <!-- 07 clients -->
-  <Quotes title={s5[0]} items={g(s5, 'quotes').items} />
-  <Logos title={s5.filter((b) => b.k === 'head')[1]} imgs={g(s5, 'logos').imgs} />
+    {/* 07 clients */}
+    {id === 'quotes' && <Quotes title={H.quotes} items={H.quotes.items} />}
+    {id === 'logos' && <Logos title={H.logos} imgs={H.logos.imgs} />}
 
-  <!-- 08 journal -->
+    {/* 08 journal */}
+    {id === 'news' && (
   <section class="sec news">
     <div class="wrap">
-      <h2 data-words set:html={tone(g(s6, 'head').title)} />
-      <div class="posts three">{grid.slugs.map((s: string, i: number) => { const q = POSTS.find((x) => x.slug === s); return q && <PostCard p={{ ...q, author: '' }} title={grid.titles[i]} i={i} />; })}</div>
+      <h2 data-words set:html={tone(H.news.title)} />
+      <div class="posts three">{news.map((q, i) => <PostCard p={{ ...q, author: '' }} i={i} />)}</div>
     </div>
   </section>
+    )}
+
+    {/* a section added in the dashboard */}
+    {blocks && blocks.length > 0 && <Section s={blocks} i={n} art={arts[n % arts.length] ?? 'funnel'} />}
+  </Fragment>)}
 </Base>
